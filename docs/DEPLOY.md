@@ -26,3 +26,14 @@ deploy/azure-destroy.sh    # deletes the resource group (everything, including d
 - After the data has loaded, let the app sleep when idle: `az containerapp update -g nirmaan-rg -n nirmaan-one --min-replicas 0`.
   The first request after a quiet spell then takes 10-30 s.
 - Production builds hide the login page's one-click test accounts; `VITE_SHOW_TEST_ACCOUNTS=1` brings them back.
+
+## Current deployment (Dec 2026)
+
+- URL: https://nirmaan-one.blackwave-f731c660.uaenorth.azurecontainerapps.io
+- Subscription: Azure for Students; region UAE North; resource group `nirmaan-rg`.
+- Scales to zero when idle (`minReplicas: 0`, `maxReplicas: 1`).
+- Budgets can't be created on this subscription through the API, so watch the remaining credit at
+  https://www.microsoftazuresponsorships.com/balance.
+- Two things only showed up on Azure: the subscription blocks ACR Tasks (so the image is built locally), and the
+  temporary beneficiary ID was longer than its column, which PostgreSQL enforces and SQLite does not (fixed in
+  `matching/masters.py`). Test PostgreSQL-specific changes against a local `postgres:16` container before deploying.
