@@ -17,3 +17,11 @@ Decisions made where the plan was silent. Newest at the bottom of each section.
 - **Ground-truth eligibility** (`datagen/truth_rules.py`) is computed independently from noise-free data using the same rule semantics as the seeded app rules; "education" is the highest level any program recorded (what a perfect linker could know).
 - **Synthetic identifiers.** Aadhaar-like numbers use prefix `00` (never valid for real Aadhaar); emails use `example.*` domains.
 - Status mix is per final enrollment (65/20/15); intermediate enrollments of multi-stage journeys are completed by construction, so the overall mix is ~79/13/8.
+
+## Normalization
+- **Double Metaphone** comes from the `metaphone` package (jellyfish only ships single Metaphone).
+- **Education ordinal scale:** Class N -> N, ITI -> 11, Diploma -> 13, Graduate -> 15, Post-graduate -> 16.
+- **Age-only DOB:** approximate birth year from the record's reference date (start/joining date, else ingestion date); stored as July 1 of that year with `dob_precision=age_only`.
+- **Two-digit years** pivot on the current year (`yy <= current yy` -> 20yy).
+- **Aadhaar:** only 12-digit length is validated (the synthetic `00` prefix would fail real Verhoeff checks). Raw values are masked to `XXXX-XXXX-1234` in `raw_json`, previews and error CSVs; only the salted hash and last 4 are kept.
+- **District gazetteer** is the 31 Karnataka districts with old names/HQ city aliases; unknown districts are kept title-cased. Hiring-portal `City` is used as the district when nothing else is known.

@@ -18,3 +18,8 @@
 - Alembic initial migration for all tables; `python -m app.cli migrate` / `seed-reference` (idempotent).
 - Seeded: 3 portals (field schemas, hashed API keys), 3 programs (SA, SD, IH), 3 default eligibility rules, 4 templates x 3 channels x 3 languages (en/hi/kn), default column mappings, admin user.
 - Tests: upgrade on SQLite and PostgreSQL (`PG_TEST_URL`), schema == models (autogenerate diff is empty), seeding idempotent.
+
+## Milestone 3 — Normalization library
+- `app/normalize`: names (honorifics, s/o-d/o noise, initials, transliteration variant map + phonetic simplification, sorted-token key, Double Metaphone), phones (+91/0 prefixes, numeric cells, scientific notation, fake numbers), email, DOB (day-first, 2-digit years, Excel serials/cells, year-only, age-only), gender, district gazetteer (fuzzy), village canonical form, free-text address parsing, Aadhaar (salted SHA-256 + last 4 only), education ordinal scale, status vocabularies.
+- `normalize_record` produces `normalized_json` plus row warnings/errors.
+- 174 table-driven tests; 94% line coverage of `app/normalize`.
