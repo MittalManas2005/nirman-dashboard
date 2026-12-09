@@ -236,13 +236,13 @@ function Journey({ enrollments }: { enrollments: any[] }) {
         const es = enrollments.filter((e) => e.program === code);
         return (
           <div key={code} className="flex items-center gap-2 flex-1">
-            <div className={`flex-1 rounded-lg border p-3 ${es.length ? "border-transparent text-white" : "border-dashed border-slate-300 text-slate-400"}`}
-              style={es.length ? { background: PROGRAM_COLORS[code] } : {}}>
+            <div className={`flex-1 rounded-lg border p-3 ${es.length ? "border-slate-200 bg-white text-slate-700 border-t-4" : "border-dashed border-slate-300 text-slate-400"}`}
+              style={es.length ? { borderTopColor: PROGRAM_COLORS[code] } : {}}>
               <div className="text-xs font-semibold uppercase">{names[code]}</div>
               {es.length === 0 ? <div className="text-xs mt-1">Not enrolled</div> : es.map((e) => (
                 <div key={e.id} className="text-xs mt-1">
                   {e.status.replace("_", " ")} · {fmtDate(e.start_date)}{e.exit_date ? ` → ${fmtDate(e.exit_date)}` : ""}
-                  {e.outcome && <div className="opacity-90">{e.outcome}</div>}
+                  {e.outcome && <div className="text-slate-500">{e.outcome}</div>}
                 </div>
               ))}
             </div>

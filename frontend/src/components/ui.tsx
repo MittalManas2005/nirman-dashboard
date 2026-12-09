@@ -66,11 +66,15 @@ export function StatusBadge({ status }: { status?: string | null }) {
   return <Badge tone={STATUS_TONE[status] || "gray"}>{status.replace(/_/g, " ")}</Badge>;
 }
 
-export const PROGRAM_COLORS: Record<string, string> = { SA: "#6366f1", SD: "#0ea5e9", IH: "#10b981" };
+// Validated categorical slots (dataviz reference palette 1-3): CVD-safe as a set. Orange and aqua sit below
+// 3:1 on white, so a program colour is always shown next to its name, never alone.
+export const PROGRAM_COLORS: Record<string, string> = { SA: "#257de0", SD: "#f47230", IH: "#00b894" };
+export const PROGRAM_NAMES: Record<string, string> = { SA: "School Adoption", SD: "Skill Development", IH: "Impact Hiring" };
 
 export function ProgramChip({ code }: { code: string }) {
   return (
-    <span className="badge text-white" style={{ background: PROGRAM_COLORS[code] || "#64748b" }}>
+    <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-0.5 text-xs font-medium text-slate-700" title={PROGRAM_NAMES[code]}>
+      <span className="h-2 w-2 rounded-full" style={{ background: PROGRAM_COLORS[code] || "#64748b" }} />
       {code}
     </span>
   );

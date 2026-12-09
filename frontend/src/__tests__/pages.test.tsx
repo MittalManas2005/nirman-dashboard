@@ -40,7 +40,7 @@ function renderAt(path: string, route: string, el: ReactElement) {
 }
 
 const CASES: [string, string, string, ReactElement, RegExp][] = [
-  ["dashboard", "/", "/", <Dashboard />, /Unique beneficiaries/],
+  ["dashboard", "/", "/", <Dashboard />, /The journey/],
   ["beneficiaries", "/beneficiaries", "/beneficiaries", <Beneficiaries />, /NOP-\d+/],
   ["profile", "/beneficiaries/12", "/beneficiaries/:id", <Profile />, /Journey across programs/],
   ["review", "/review", "/review", <ReviewQueue />, /Evidence/],
