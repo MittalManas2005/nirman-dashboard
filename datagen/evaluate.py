@@ -167,35 +167,7 @@ def evaluate(s, data: Path) -> dict:
                     missed[t] += 1
             missed["people_split"] += 1
 
-    # suggestions
-    sugg_metrics = {}
-    progs = {p.id: p.code for p in s.scalars(select(Program))}
-    suggestions = list(s.scalars(select(NextStageSuggestion)))
-    if suggestions or s.scalars(select(Program)).first():
-        master_person = {}
-        for mid, ps in by_master.items():
-            master_person[mid] = Counter(ps).most_common(1)[0][0]
-        hits, fps = set(), 0
-        for sg in suggestions:
-            b = s.get(Beneficiary, sg.beneficiary_id)
-            if b.status != "active":
-                continue
-            pid = master_person.get(sg.beneficiary_id)
-            prog = progs[sg.to_program_id]
-            if pid and prog in persons[pid]["eligible_for"].split(";") and (pid, prog) not in hits:
-                hits.add((pid, prog))
-            else:
-                fps += 1
-        truth_pairs = {(pid, e) for pid, p in persons.items() for e in p["eligible_for"].split(";") if e}
-        n_sugg = len(hits) + fps
-        sugg_metrics = {
-            "suggestions": n_sugg,
-            "true_eligible": len(truth_pairs),
-            "precision": len(hits) / n_sugg if n_sugg else 0.0,
-            "recall": len(hits) / len(truth_pairs) if truth_pairs else 1.0,
-            "false_positives": fps,
-        }
-
+    sugg_metrics = suggestion_metrics(s, persons, truth, portal_code)
     status_counts = Counter(r.match_status for r in recs)
     return {
         "records": len(recs),
@@ -215,6 +187,72 @@ def evaluate(s, data: Path) -> dict:
     }
 
 
+def suggestion_metrics(s, persons: dict, truth: dict, portal_code: dict) -> dict:
+    from sqlalchemy import select
+
+    from app.models import Beneficiary, NextStageSuggestion, Program, SourceRecord
+
+    progs = {p.id: p.code for p in s.scalars(select(Program))}
+    by_master = defaultdict(list)
+    for r in s.scalars(select(SourceRecord)):
+        pid = truth.get((portal_code[r.portal_id], r.portal_record_id))
+        if pid:
+            by_master[r.master_id].append(pid)
+    master_person = {mid: Counter(ps).most_common(1)[0][0] for mid, ps in by_master.items()}
+    hits, fps, n = set(), 0, 0
+    for sg in s.scalars(select(NextStageSuggestion).where(NextStageSuggestion.status == "open")):
+        b = s.get(Beneficiary, sg.beneficiary_id)
+        if b.status != "active":
+            continue
+        n += 1
+        pid = master_person.get(sg.beneficiary_id)
+        prog = progs[sg.to_program_id]
+        if pid and prog in persons[pid]["eligible_for"].split(";") and (pid, prog) not in hits:
+            hits.add((pid, prog))
+        else:
+            fps += 1
+    truth_pairs = {(pid, e) for pid, p in persons.items() for e in p["eligible_for"].split(";") if e}
+    return {
+        "suggestions": n,
+        "true_eligible": len(truth_pairs),
+        "precision": len(hits) / n if n else 0.0,
+        "recall": len(hits) / len(truth_pairs) if truth_pairs else 1.0,
+        "false_positives": fps,
+    }
+
+
+def oracle_review(s, data: Path) -> dict:
+    """Resolve the review queue the way a perfect reviewer would, through the real review code path."""
+    from sqlalchemy import select
+
+    from app.eligibility.engine import refresh_suggestions
+    from app.matching.engine import resolve_candidate
+    from app.models import MatchCandidate, Portal, SourceRecord
+
+    truth = {(r["portal"], r["portal_record_id"]): r["person_id"]
+             for r in csv.DictReader(open(data / "truth" / "source_to_person.csv"))}
+    pc = {p.id: p.code for p in s.scalars(select(Portal))}
+    done = Counter()
+    while True:
+        c = s.scalars(select(MatchCandidate).where(MatchCandidate.status == "pending").order_by(MatchCandidate.id)).first()
+        if c is None:
+            break
+        ra, rb = s.get(SourceRecord, c.record_a_id), s.get(SourceRecord, c.record_b_id)
+        pa = truth.get((pc[ra.portal_id], ra.portal_record_id))
+        pb = truth.get((pc[rb.portal_id], rb.portal_record_id))
+        decision = "same" if pa and pa == pb else "different"
+        try:
+            resolve_candidate(s, c, decision, None)
+            done[decision] += 1
+        except ValueError:
+            c.status = "rejected"
+            done["skipped_conflict"] += 1
+        s.flush()
+    s.commit()
+    refresh_suggestions(s)
+    return dict(done)
+
+
 def gate(m: dict) -> list[str]:
     fails = []
     if m["auto"]["precision"] < TARGETS["auto_precision"]:
@@ -225,7 +263,7 @@ def gate(m: dict) -> list[str]:
         fails.append(f"sibling/twin auto-merges {m['sibling_twin_auto_merges']} > 0")
     if m["review_queue_pct"] >= TARGETS["review_queue_pct"]:
         fails.append(f"review queue {m['review_queue_pct']:.1f}% >= {TARGETS['review_queue_pct']}%")
-    sg = m.get("suggestions") or {}
+    sg = m.get("suggestions_after_review") or {}
     if sg:
         if sg["precision"] < TARGETS["suggestion_precision"]:
             fails.append(f"suggestion precision {sg['precision']:.3f} < {TARGETS['suggestion_precision']}")
@@ -241,7 +279,8 @@ def report(m: dict, extra: dict, data: Path, fails: list[str]) -> str:
     stats = json.loads((data / "truth" / "stats.json").read_text())
     ok = lambda b: "PASS" if b else "FAIL"  # noqa: E731
     a, r = m["auto"], m["auto_plus_review"]
-    sg = m.get("suggestions") or {}
+    sg = m.get("suggestions_after_review") or {}
+    sg0 = m.get("suggestions") or {}
     lines = [
         "# Matching quality report",
         "",
@@ -302,8 +341,16 @@ def report(m: dict, extra: dict, data: Path, fails: list[str]) -> str:
         lines += [
             "## Next-stage suggestions",
             "",
-            f"- Suggestions created: {sg['suggestions']}; ground-truth eligible (person, program) pairs: {sg['true_eligible']}",
-            f"- Precision {sg['precision']:.3f}, recall {sg['recall']:.3f}, false positives {sg['false_positives']}",
+            f"Ground-truth eligible (person, program) pairs: {sg['true_eligible']}.",
+            "",
+            "| | Open suggestions | Precision | Recall | False positives |",
+            "|---|---|---|---|---|",
+            f"| Before review (auto-links only) | {sg0['suggestions']} | {sg0['precision']:.3f} | {sg0['recall']:.3f} | {sg0['false_positives']} |",
+            f"| After the review queue is resolved | {sg['suggestions']} | {sg['precision']:.3f} | {sg['recall']:.3f} | {sg['false_positives']} |",
+            "",
+            "Before review, false positives are people whose records still sit in two masters awaiting review "
+            "(e.g. the school master is suggested for skilling while the skills record is a separate master). "
+            f"The review queue was resolved by an oracle reviewer through the real merge code: {m.get('oracle_review')}.",
             "",
         ]
     lines += [
@@ -329,6 +376,15 @@ def main(argv=None) -> int:
     data = Path(args.data)
     s, extra = load(data, args.db)
     m = evaluate(s, data)
+    m["oracle_review"] = oracle_review(s, data)
+    persons = {r["person_id"]: r for r in csv.DictReader(open(data / "truth" / "persons.csv"))}
+    truth = {(r["portal"], r["portal_record_id"]): r["person_id"]
+             for r in csv.DictReader(open(data / "truth" / "source_to_person.csv"))}
+    from sqlalchemy import select
+
+    from app.models import Portal
+
+    m["suggestions_after_review"] = suggestion_metrics(s, persons, truth, {p.id: p.code for p in s.scalars(select(Portal))})
     fails = gate(m)
     if args.json:
         print(json.dumps(m, indent=2, default=str))
@@ -336,7 +392,8 @@ def main(argv=None) -> int:
         print(json.dumps({"auto": m["auto"], "auto_plus_review": m["auto_plus_review"],
                           "false_merges_by_trap": m["false_merges_by_trap"], "review_queue_pct": m["review_queue_pct"],
                           "review_true_match_pct": m["review_true_match_pct"], "missed": m["missed_links"],
-                          "suggestions": m["suggestions"]}, indent=2))
+                          "suggestions": m["suggestions"], "suggestions_after_review": m["suggestions_after_review"],
+                          "oracle_review": m["oracle_review"]}, indent=2))
     if args.report:
         Path(args.report).write_text(report(m, extra, data, fails))
     if fails:

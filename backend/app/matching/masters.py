@@ -145,7 +145,16 @@ def rebuild_master(db: Session, ben: Beneficiary, programs: dict[int, Program] |
             r.id,
         ))
         grp_ids = [r.id for r in grp]
-        enr = db.scalars(select(Enrollment).where(Enrollment.source_record_id.in_(grp_ids))).first()
+        found = list(db.scalars(select(Enrollment).where(Enrollment.source_record_id.in_(grp_ids)).order_by(Enrollment.id)))
+        enr = found[0] if found else None
+        for dup in found[1:]:  # two masters holding the same portal record were merged: collapse
+            for ev in db.scalars(select(Event).where(Event.enrollment_id == dup.id)):
+                ev.enrollment_id = enr.id
+            for sg in db.scalars(select(NextStageSuggestion).where(NextStageSuggestion.from_enrollment_id == dup.id)):
+                sg.from_enrollment_id = enr.id
+            db.delete(dup)
+        if found[1:]:
+            db.flush()
         e = latest.normalized_json["enrollment"]
         if enr is None:
             enr = Enrollment(beneficiary_id=ben.id, program_id=prog.id)

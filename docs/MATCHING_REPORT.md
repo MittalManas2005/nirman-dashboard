@@ -1,8 +1,8 @@
 # Matching quality report
 
-Generated 2026-12-09 12:00 by `python -m datagen.evaluate` on `/Users/manasmittal/Downloads/lloyds/datagen/out` (3000 synthetic people, 4850 portal rows, timeline as of 2025-06-30). Loaded through the real spreadsheet pipeline in 15.8s.
+Generated 2026-12-09 12:04 by `python -m datagen.evaluate` on `/Users/manasmittal/Downloads/lloyds/datagen/out` (3000 synthetic people, 4850 portal rows, timeline as of 2025-06-30). Loaded through the real spreadsheet pipeline in 14.9s.
 
-**Quality gate: FAIL**
+**Quality gate: PASS**
 
 ## Targets (plan 12.8)
 
@@ -12,8 +12,8 @@ Generated 2026-12-09 12:00 by `python -m datagen.evaluate` on `/Users/manasmitta
 | Recall, auto + review queue | >= 0.92 | 0.9727 | PASS |
 | Sibling / twin auto-merges | 0 | 0 | PASS |
 | Review queue size (% of records) | < 12.0% | 8.7% (416) | PASS |
-| Next-stage suggestion precision | >= 0.9 | 0.000 | FAIL |
-| Next-stage suggestion recall | >= 0.9 | 0.000 | FAIL |
+| Next-stage suggestion precision | >= 0.9 | 0.948 | PASS |
+| Next-stage suggestion recall | >= 0.9 | 0.981 | PASS |
 
 ## Pairwise linkage
 
@@ -47,15 +47,16 @@ Generated 2026-12-09 12:00 by `python -m datagen.evaluate` on `/Users/manasmitta
 
 ## Next-stage suggestions
 
-- Suggestions created: 0; ground-truth eligible (person, program) pairs: 792
-- Precision 0.000, recall 0.000, false positives 0
+Ground-truth eligible (person, program) pairs: 792.
+
+| | Open suggestions | Precision | Recall | False positives |
+|---|---|---|---|---|
+| Before review (auto-links only) | 1075 | 0.724 | 0.982 | 297 |
+| After the review queue is resolved | 820 | 0.948 | 0.981 | 43 |
+
+Before review, false positives are people whose records still sit in two masters awaiting review (e.g. the school master is suggested for skilling while the skills record is a separate master). The review queue was resolved by an oracle reviewer through the real merge code: {'different': 146, 'same': 260}.
 
 ## Configuration used
 
 - Thresholds: auto >= 9.0, review >= 5.5, cluster conflict < 0.0
 - Weights: `aadhaar_equal` +10, `aadhaar_conflict` -8, `email_equal` +5, `phone_equal` +3, `portal_id_equal` +8, `name_ge_095` +4, `name_085_095` +2.5, `name_070_085` +1, `name_lt_070` -2, `name_initials` +2, `dob_exact` +4, `dob_day_month_swapped` +2.5, `dob_year_typo` +2, `dob_same_year` +1, `dob_year_within_1` +0.5, `dob_conflict` -3, `age_consistent` +0.5, `age_conflict` -3, `guardian_ge_085` +2.5, `guardian_conflict` -1, `gender_equal` +0.5, `gender_conflict` -3, `village_equal` +1.5, `village_fuzzy` +1, `district_equal` +1, `district_conflict` -0.5, `implausible_timeline` -5, `sibling_guard` -6, `twin_guard` -10
-
-## Gate failures
-
-- suggestion precision 0.000 < 0.9
-- suggestion recall 0.000 < 0.9

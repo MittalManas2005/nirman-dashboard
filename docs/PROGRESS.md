@@ -37,3 +37,9 @@
 - Golden record rebuild with survivorship, identifiers with first/last seen, one enrollment per portal record ID, derived timeline events. Merge (snapshot) / unmerge / unlink, all audited.
 - APIs: review queue (side-by-side, field status, evidence, same/different/skip), beneficiaries (typo-tolerant search, profile, timeline, merge, undo, unlink, audited reveal/export, manual enrollment).
 - `datagen/evaluate.py` + `docs/MATCHING_REPORT.md`: auto precision 0.9994, recall (auto+review) 0.973, 0 sibling/twin auto-merges, review queue 8.7%.
+
+## Milestone 6 — Eligibility engine and suggestions
+- `app/eligibility/evaluator.py`: safe JSON rule evaluator (all/any/not, 14 operators, dotted field paths, validation, per-leaf trace). No `eval`.
+- `app/eligibility/engine.py`: context per beneficiary (age as of `AS_OF_DATE`, education ordinal, district, gender, enrollments per program, current enrollment of the rule's source program, months since exit, certification, program data); idempotent refresh (one live suggestion per beneficiary + target program; open suggestions update in place on rule version changes; auto-closed when the person enrolls; auto-dismissed when no longer eligible); human-readable reasons; `suggested` timeline events. Runs on demand, after every ingestion job, after merges, and nightly via the worker.
+- API: `GET /api/suggestions`, `POST /api/suggestions/refresh`, `PATCH /api/suggestions/{id}` (workflow transitions; `enrolled` prompts enrollment creation), `GET/PUT/POST /api/eligibility-rules`, `POST /api/eligibility-rules/test`. Reasons hidden without cross-program consent.
+- Evaluation now replays an oracle reviewer through the real review/merge code. Suggestions after review: precision 0.948, recall 0.981 (before review 0.724 / 0.982: false positives are people still split across two masters). This exposed and fixed a bug collapsing duplicate enrollments when two masters holding the same portal record are merged.
