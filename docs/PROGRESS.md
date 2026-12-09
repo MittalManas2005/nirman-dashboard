@@ -79,3 +79,9 @@
 - API: `GET /api/settings/programs` (programs + portals), `PUT /api/settings/programs/{id}`, `POST /api/settings/portals/{code}/rotate-key` (shown once, stored hashed), `GET/PUT/DELETE /api/settings/matching` (thresholds, weights, guards as runtime overrides with validation; reset to file defaults), `GET/PUT/DELETE /api/settings/mappings`, `GET /api/audit-log` (filters: action, entity, user, date range).
 - UI: Settings tabs — programs & portals (API key rotation), eligibility rules editor (JSON with validation, versioning, active toggle, "test against beneficiary" with per-condition trace, re-run suggestions), matching thresholds and weights, message templates per channel/language, saved column mappings. Audit-log viewer with filters and links to the affected records.
 - Fix: matching overrides saved in a fresh session were not visible until flushed.
+
+## Milestone 13 — Hardening and docs
+- Login throttling (10 failures / 5 min per email), security headers and `no-store` on API responses, startup warning when development secrets are in use.
+- `README.md`, `docs/DEMO.md` (the plan's 8-step demo against the seeded data), `make demo-pointers` (prints the exact records to open per step), `make ocr-eval`.
+- Final quality gate on N=3000: auto precision 0.9994, recall 0.973, 0 sibling/twin auto-merges, review queue 8.7%, suggestions precision 0.948 / recall 0.981 after review — all PASS (`docs/MATCHING_REPORT.md`).
+- Not built: Playwright end-to-end tests (optional in the plan); the API is covered by pytest integration tests and the UI by type-checking, Vitest unit tests and a manual run.

@@ -9,7 +9,7 @@ N ?= 3000
 AS_OF_DATE ?= 2025-06-30
 export AS_OF_DATE
 
-.PHONY: install dev backend frontend migrate seed datagen fixtures scans test test-backend test-frontend test-quality eval e2e clean
+.PHONY: install dev backend frontend migrate seed datagen fixtures scans test test-backend test-frontend test-quality eval ocr-eval demo-pointers clean
 
 install:
 	@test -x $(PY) || uv venv --python 3.11 .venv || python3 -m venv .venv
@@ -26,7 +26,8 @@ datagen:
 fixtures:
 	$(PY) -m datagen.generate --seed $(SEED) --n 200 --out datagen/fixture
 
-# Fresh demo database: generate synthetic data, migrate, seed reference data, load all portal files
+# Fresh demo database: generate synthetic data + scans, migrate, seed reference data, load the portal files.
+# Two files (school_portal_2024.csv, skills_portal_batchB.csv) are held back for the live demo upload (docs/DEMO.md).
 seed: datagen
 	rm -f backend/nirmaan.db backend/nirmaan.db-wal backend/nirmaan.db-shm
 	$(MAKE) migrate
@@ -59,8 +60,13 @@ test-quality:
 eval:
 	$(PY) -m datagen.evaluate --data datagen/out --report docs/MATCHING_REPORT.md
 
-e2e:
-	cd frontend && npx playwright test
+# Field-level accuracy of real Tesseract on the synthetic scans (report only)
+ocr-eval:
+	$(PY) -m datagen.ocr_eval --report docs/OCR_REPORT.md
+
+# Concrete records to open for each step of docs/DEMO.md
+demo-pointers:
+	$(PY) -m datagen.demo_pointers
 
 clean:
 	rm -rf backend/nirmaan.db* backend/storage frontend/dist

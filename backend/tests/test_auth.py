@@ -15,3 +15,15 @@ def test_requires_token(client):
 
 def test_health(client):
     assert client.get("/api/health").json() == {"ok": True}
+
+
+def test_login_throttle_and_headers(client):
+    from app.api import auth as a
+
+    a._FAILS.clear()
+    for _ in range(10):
+        assert client.post("/api/auth/login", json={"email": "x@y.z", "password": "bad"}).status_code == 401
+    assert client.post("/api/auth/login", json={"email": "x@y.z", "password": "bad"}).status_code == 429
+    a._FAILS.clear()
+    r = client.get("/api/health")
+    assert r.headers["X-Content-Type-Options"] == "nosniff" and r.headers["Cache-Control"] == "no-store"

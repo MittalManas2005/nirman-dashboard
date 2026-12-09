@@ -1,6 +1,6 @@
 # Matching quality report
 
-Generated 2026-12-09 12:04 by `python -m datagen.evaluate` on `/Users/manasmittal/Downloads/lloyds/datagen/out` (3000 synthetic people, 4850 portal rows, timeline as of 2025-06-30). Loaded through the real spreadsheet pipeline in 14.9s.
+Generated 2026-12-09 12:32 by `python -m datagen.evaluate` on `datagen/out` (3000 synthetic people, 4850 portal rows, timeline as of 2025-06-30). Loaded through the real spreadsheet pipeline in 15.5s.
 
 **Quality gate: PASS**
 
