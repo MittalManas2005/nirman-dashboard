@@ -115,6 +115,30 @@ PORTALS = [
             ],
         },
     },
+    {
+        # People entered by hand who are not (yet) in any program portal. No program is attached, so a
+        # record here adds identity details only; it still goes through matching like any other record.
+        "code": "DIRECT",
+        "name": "Direct entry",
+        "id_prefix": "MAN-",
+        "field_schema": {
+            "id_label": "Reference (optional)",
+            "fields": [
+                F("portal_record_id", "Reference (optional)"),
+                F("full_name", "Full name", required=True),
+                F("gender", "Gender", "select", options=["Male", "Female", "Other"]),
+                F("dob", "Date of birth", "date"),
+                F("phone", "Mobile", "phone"),
+                F("email", "Email", "email"),
+                F("guardian_name", "Guardian name"),
+                F("guardian_phone", "Guardian mobile", "phone"),
+                F("education", "Education"),
+                F("village", "Village / town"),
+                F("district", "District"),
+                F("aadhaar", "Aadhaar", "aadhaar"),
+            ],
+        },
+    },
 ]
 
 PROGRAMS = [

@@ -3,6 +3,7 @@ import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, download } from "../lib/api";
 import { normalizeRole, useOptionalAuth } from "../lib/auth";
+import { AddPersonButton, BulkUploadButton } from "../components/AddData";
 import { Card, Empty, ErrorBox, Pagination, ProgramChip, Spinner, fmtDate, useDebounced } from "../components/ui";
 
 type Item = {
@@ -41,11 +42,15 @@ export default function Beneficiaries() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h1 className="h1">Beneficiaries</h1>
-        {canExport && (
-          <button className="btn-secondary" onClick={() => download(`/api/beneficiaries-export.csv?program=${program}&district=${encodeURIComponent(district)}`, "beneficiaries.csv")}>
-            Export CSV
-          </button>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {canExport && (
+            <button className="btn-secondary" onClick={() => download(`/api/beneficiaries-export.csv?program=${program}&district=${encodeURIComponent(district)}`, "beneficiaries.csv")}>
+              Export CSV
+            </button>
+          )}
+          <BulkUploadButton />
+          <AddPersonButton />
+        </div>
       </div>
       <Card>
         <div className="flex flex-wrap gap-2 mb-3">

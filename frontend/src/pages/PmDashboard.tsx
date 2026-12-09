@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "../lib/api";
+import { AddPersonButton, BulkUploadButton } from "../components/AddData";
 import { Badge, Card, Empty, ErrorBox, ProgramChip, Spinner, Stat, fmtDate, fmtDateTime } from "../components/ui";
 
 export default function PmDashboard() {
@@ -35,6 +36,8 @@ export default function PmDashboard() {
           <p className="text-xs text-slate-500">Managed projects, pending merge approvals, project funnels, dropouts, and eligibility alerts</p>
         </div>
         <div className="flex gap-2">
+          <BulkUploadButton />
+          <AddPersonButton className="btn-secondary" />
           <Link to="/projects" className="btn-primary">Create / Manage Projects</Link>
           <Link to="/merge-requests" className="btn-secondary">All Merge Requests</Link>
         </div>

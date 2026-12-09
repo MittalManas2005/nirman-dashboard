@@ -37,7 +37,7 @@ def _check(url: str) -> None:
         seed_reference(s)
         seed_reference(s)  # idempotent
         assert s.execute(text("select count(*) from program")).scalar() == 3
-        assert s.execute(text("select count(*) from portal")).scalar() == 3
+        assert s.execute(text("select count(*) from portal")).scalar() == 4  # 3 program portals + DIRECT
         assert s.execute(text("select count(*) from eligibility_rule")).scalar() == 3
         assert s.execute(text("select count(*) from message_template")).scalar() == 36
     eng.dispose()

@@ -7,6 +7,7 @@ import { AuthProvider, homeRouteForRole, normalizeRole, useAuth } from "./lib/au
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 
+const Dashboard = lazy(() => import("./pages/Dashboard"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const PmDashboard = lazy(() => import("./pages/PmDashboard"));
 const FieldDashboard = lazy(() => import("./pages/FieldDashboard"));
@@ -69,7 +70,8 @@ createRoot(document.getElementById("root")!).render(
               <Route path="/login" element={<Login />} />
               <Route element={<RequireAuth><Layout /></RequireAuth>}>
                 <Route index element={<RoleRedirect />} />
-                <Route path="dashboard/admin" element={<RequireRole roles={["admin"]}><AdminDashboard /></RequireRole>} />
+                <Route path="dashboard/admin" element={<RequireRole roles={["admin"]}><Dashboard /></RequireRole>} />
+                <Route path="admin" element={<RequireRole roles={["admin"]}><AdminDashboard /></RequireRole>} />
                 <Route path="dashboard/pm" element={<RequireRole roles={["project_manager", "admin"]}><PmDashboard /></RequireRole>} />
                 <Route path="dashboard/field" element={<RequireRole roles={["field_operator", "admin"]}><FieldDashboard /></RequireRole>} />
                 <Route path="users" element={<RequireRole roles={["admin"]}><Users /></RequireRole>} />

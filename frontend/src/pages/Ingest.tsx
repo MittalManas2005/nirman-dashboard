@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, download } from "../lib/api";
 import { Badge, Card, Empty, ErrorBox, Pagination, Spinner, StatusBadge, fmtDateTime, useDebounced } from "../components/ui";
@@ -29,7 +29,7 @@ export default function Ingest() {
         <Link to="/ocr" className="px-3 py-2 text-sm text-slate-500 hover:text-slate-700">Scanned forms (OCR) →</Link>
       </div>
       <ErrorBox error={portals.error} />
-      {portals.data && tab === "spreadsheet" && <SpreadsheetWizard portals={portals.data} />}
+      {portals.data && tab === "spreadsheet" && <SpreadsheetWizard portals={portals.data} initialPortal={sp.get("portal")} />}
       {portals.data && tab === "manual" && <ManualEntry portals={portals.data} />}
       {tab === "jobs" && <JobHistory />}
     </div>
@@ -38,9 +38,11 @@ export default function Ingest() {
 
 // ------------------------------------------------------------------ spreadsheet
 
-function SpreadsheetWizard({ portals }: { portals: Portal[] }) {
-  const [portal, setPortal] = useState(portals[0]?.code || "");
-  const [file, setFile] = useState<File | null>(null);
+function SpreadsheetWizard({ portals, initialPortal }: { portals: Portal[]; initialPortal?: string | null }) {
+  const location = useLocation();
+  const handedFile: File | null = (location.state as any)?.file instanceof File ? (location.state as any).file : null;
+  const [portal, setPortal] = useState(portals.some((p) => p.code === initialPortal) ? initialPortal! : portals[0]?.code || "");
+  const [file, setFile] = useState<File | null>(handedFile);
   const [preview, setPreview] = useState<any>(null);
   const [mapping, setMapping] = useState<Record<string, string | null>>({});
   const [saveName, setSaveName] = useState("");
@@ -67,6 +69,16 @@ function SpreadsheetWizard({ portals }: { portals: Portal[] }) {
     }),
     onSuccess: (d) => setJobId(d.job_id),
   });
+  // a file chosen in the "Bulk upload" dialog goes straight to the column-matching step
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (handedFile && !autoStarted.current) {
+      autoStarted.current = true;
+      window.history.replaceState({ ...window.history.state, usr: undefined }, "");
+      doPreview.mutate({});
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const reset = () => { setFile(null); setPreview(null); setMapping({}); setJobId(null); setSaveName(""); doPreview.reset(); commit.reset(); };
 
   const used = useMemo(() => {

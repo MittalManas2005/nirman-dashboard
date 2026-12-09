@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Sankey, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "../lib/api";
+import { AddPersonButton, BulkUploadButton } from "../components/AddData";
 import { ErrorBox, PROGRAM_COLORS, PROGRAM_NAMES, Spinner, fmtDateTime } from "../components/ui";
 
 const CODES = ["SA", "SD", "IH"];
@@ -44,12 +45,18 @@ export default function Dashboard() {
   return (
     <div className={`mx-auto max-w-7xl space-y-6 transition-opacity ${q.isFetching ? "opacity-80" : ""}`}>
       {/* header */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Overview</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            {fmt(k.beneficiaries)} people from {fmt(k.source_records)} records across {Object.keys(k.records_per_portal).length} portals
-          </p>
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-semibold text-slate-900">Overview</h1>
+            <p className="text-sm text-slate-500 mt-0.5">
+              {fmt(k.beneficiaries)} people from {fmt(k.source_records)} records across {Object.values(k.records_per_portal).filter((n: any) => n > 0).length} sources
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <BulkUploadButton />
+            <AddPersonButton />
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Select value={program} onChange={setProgram} label="Program"
@@ -342,7 +349,7 @@ function DataHealth({ q }: { q: any }) {
         <table className="w-full mt-2">
           <thead><tr className="text-slate-400"><th className="text-left font-medium py-1">Portal</th><th className="text-right font-medium">No phone</th><th className="text-right font-medium">No DOB</th><th className="text-right font-medium">No guardian</th></tr></thead>
           <tbody className="tabular-nums text-slate-600">
-            {Object.entries(q.per_portal).map(([p, v]: any) => (
+            {Object.entries(q.per_portal).filter(([, v]: any) => v.records > 0).map(([p, v]: any) => (
               <tr key={p} className="border-t border-slate-100"><td className="py-1">{p}</td><td className="text-right">{v.missing_phone_pct}%</td><td className="text-right">{v.missing_dob_pct}%</td><td className="text-right">{v.missing_guardian_pct}%</td></tr>
             ))}
           </tbody>

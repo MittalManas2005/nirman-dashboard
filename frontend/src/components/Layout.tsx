@@ -4,7 +4,8 @@ import { Badge } from "./ui";
 
 const NAV_BY_ROLE: Record<string, { to: string; label: string; end?: boolean }[]> = {
   admin: [
-    { to: "/dashboard/admin", label: "Admin Dashboard", end: true },
+    { to: "/dashboard/admin", label: "Dashboard", end: true },
+    { to: "/admin", label: "Admin console" },
     { to: "/users", label: "User Management" },
     { to: "/projects", label: "Projects & Cohorts" },
     { to: "/merge-requests", label: "Merge Approvals" },

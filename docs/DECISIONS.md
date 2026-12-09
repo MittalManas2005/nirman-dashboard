@@ -44,3 +44,10 @@ Decisions made where the plan was silent. Newest at the bottom of each section.
 - **Scanned records get synthetic portal IDs** `SCAN-<document>-<row>` under the portal of the program written on the form (the reviewer can change it). They have no portal ID in common with spreadsheets, so they link only through name/DOB/phone/guardian/village evidence, exactly like a real paper form would.
 - **Greyscale, not binarized, input to Tesseract**; ruling lines are painted out. Register rows come from detected horizontal ruling lines when present, falling back to text-line grouping.
 - **If Tesseract is not installed** the app falls back to the mock engine with a warning (unknown images then extract nothing and are typed in on the verification screen).
+
+## Roles merge and direct entry (Dec 2026)
+
+- **Role-based commit (df283d4) merged without its unrelated changes.** The root `package.json` was dropped (`make` stays the one entry point; role data is `make seed-local`, which `make seed` also runs). `.env.example` keeps SQLite as the default. `SECRET_KEY` stays the only name for the JWT secret.
+- **Admin landing page is the simplified Overview** (`/dashboard/admin`). The role commit's admin page, with user, project and merge-request governance, is now the **Admin console** at `/admin`.
+- **"Direct entry" source (`DIRECT` portal) for people who are in no program yet.** It has no program attached, so its records add identity details but create no enrollment. They still go through matching, so a later school, skills or hiring record links to the same person.
+- **Add person / Bulk upload buttons.** They are on Beneficiaries, the Overview and the PM dashboard. Add person is a single form with a live "already in the system?" panel; Field Operators must pick one of their projects. Bulk upload (Admin and PM only) asks for a program and a file, offers a blank template, and goes straight to the column-matching step of the existing import wizard.

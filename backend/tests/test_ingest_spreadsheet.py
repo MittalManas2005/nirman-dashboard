@@ -147,3 +147,18 @@ def test_manual_entry_with_live_duplicate_hint(client, auth):
     assert hits and hits[0]["beneficiary_id"] == first
     r = client.post("/api/ingest/manual", headers=auth, json={"portal_code": "SCHOOL", "fields": {"full_name": ""}})
     assert r.status_code == 422
+
+
+def test_direct_entry_without_a_program(client, auth):
+    """A person who is in no portal can be added directly; a later portal record links to them."""
+    person = {"full_name": "Shruthi Hegde", "dob": "11/07/2006", "phone": "9845022222", "village": "Sirsi",
+              "district": "Uttara Kannada", "gender": "Female", "guardian_name": "Ganapati Hegde"}
+    r = client.post("/api/ingest/manual", headers=auth, json={"portal_code": "DIRECT", "fields": person})
+    assert r.status_code == 200, r.text
+    bid = r.json()["beneficiary_id"]
+    assert r.json()["match_status"] == "new_master"
+    prof = client.get(f"/api/beneficiaries/{bid}", headers=auth).json()
+    assert prof["full_name"] == "Shruthi Hegde" and prof["enrollments"] == []
+    later = {**person, "portal_record_id": "SKL40001", "full_name": "Shruti Hegde", "phone": "+91 98450 22222"}
+    r = client.post("/api/ingest/manual", headers=auth, json={"portal_code": "SKILLS", "fields": later})
+    assert r.json()["match_status"] == "auto_linked" and r.json()["beneficiary_id"] == bid
