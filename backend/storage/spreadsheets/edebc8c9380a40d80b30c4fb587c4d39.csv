@@ -1,0 +1,695 @@
+Skills Portal Candidate Export (Batch B),,,,,,,,,,,,,,,,
+
+Candidate ID,Full Name,Sex,Date of Birth,Mobile,Email,Qualification,Course,Batch,Certified (Y/N),Score,Address,Aadhaar,Guardian Name,Batch Start,Batch End,Status
+SKL96708,Saranya,Female,2006,7014896780,,10th Pass,Healthcare Assistant,HCA-2023-B21,Y,77,"#46, Temple Street, Kora, Tumkur",, Muthusamy  ,01-09-2023,2024-02-01,Completed
+SKL96186,B Tejas,Male,2006-09-17,8457694757,tejaspoojary481@example.in,SSLC,Retail,RET-2024-B09,Y,62,"#66, Main Road, Peresandra, Chikkaballapura",,Boregowda,01-02-2024,01/08/2024,Completed
+,,,,,,,,,,,,,,,,
+SKL30811,Kowsayla,Female,15-07-05,  6324707308 ,kowsalyav81@example.in,ITI,IT-ITES,ITS-2023-B03,Y,79,"#93, Near Bus Stand, Raibag, Belagavi Dist",003757454517,,01/12/2023,01-06-2024,Completed
+SKL82395,Suresh,Male,14-02-04,7014811604,nandishgowda657@example.com,Diploma (Mech),Electrician,ELE-2023-B28,Y,81,"#140, Main Road, Bilikere, Mysuru",,,01-02-2023,01-05-2023,Completed
+SKL60258,Sravani Rao,Female,26-01-06,6728642136,sravanirao117@example.in,12th,Logistics,LOG-2024-B25,Y,95,"#230, Near Bus Stand, Gokak, Belagavi Dist",,,01/11/2024,01/03/2025,Completed
+SKL78462,Vasuki V,Female,1996-02-27,+91 94721 30742,vasukiv897@example.in,10th,Healthcare Assistant,HCA-2025-B08,N,,"#305, Near Bus Stand, Jigani, Bengaluru Urban Dist",,,01-04-2025,,Ongoing
+SKL71883,Nawaz Raj Sheikh,Male,2004,7005195675,,Diploma,Healthcare Assistant,HCA-2024-B20,N,81,"#231, Near Bus Stand, Koratagere, Tumakuru",,,2024-09-01,01/03/2025,Completed
+SKL95019,Syed Ali Pasha,Male,2001-07-21,9820385285,,PUC,Electrician,ELE-2025-B16,N,," #367, Ward 4, Koppa, Mandya  ",,,01/03/2025,,Ongoing
+ SKL75125  ,Shahin Pasha,Female,25-09-01,9523777296,,SSLC,Hospitality,HOS-2025-B10,N,,"#236, Main Road, Gauribidanur, Chikkaballapura",,,01/06/2025,,Ongoing
+ SKL38678  ,RAMYA,Female,11-05-07,8341952814,,10th Pass,Retail,RET-2024-B03,Y,89,"#274, Main Road, Chintamani, Chikkaballapur Dist",,Siddappa Gowda,01-10-2024,01/01/2025,Completed
+SKL78394,Ramesh  Prasad Kumar,Male,07-10-04,6842906969,rameshkumar733@example.in,SSLC,Healthcare Assistant,HCA-2025-B14,N,,"#199, 2nd Cross, Vemagal, Kolar",002066754905,,01/03/2025,,Ongoing
+SKL98152,Girish Rao, Male  ,2006-03-27,9701524244,GIRISHRAO46@EXAMPLE.COM,SSLC,Healthcare Assistant,HCA-2025-B28,N,,"#238, 2nd Cross, Gubbi, Tumakuru",,,01/02/2025,,Ongoing
+SKL58454,Kavitha N,Female,2007-08-21,+91 71036 74009,kavithanaik748@example.in,SSLC,Retail,RET-2024-B22,N,73,"#169, Temple Street, Besagarahalli, Mandya Dist",,Narayana Naik,01/10/2024,01/02/2025,Completed
+SKL74688,Mohammed Asif Ahmed,Male,07-08-98,6827578685,,Diploma,Tailoring,TLR-2023-B29,Y,83,"#264, Main Road, Kengere, Bengaluru",0074 8846 7482,,01/11/2023,01/04/2024,Completed
+SKL93473,D R.,Male,1997-04-21,9314109244,RAGHAVENDRAPATIL600@EXAMPLE.IN,ITI,IT-ITES,ITS-2024-B12,Y,93,"#90, Near Bus Stand, Anekal, Bengaluru Urban Dist",,,01/10/2024,01/03/2025,Completed
+SKL22490,R Shwetha,Female,29-12-94,+91 71764 84673,,ITI,Logistics,LOG-2023-B12,Y,88,"#80, Main Road, Bannur, Mysuru Dist",,,01-02-2023,01-08-2023,Completed
+SKL60631,Sridhar Varma,Male,22-04-07,095615-47055,,10th Pass,Beauty & Wellness,BNW-2023-B07,N,50,"#309, Ward 4, Kyalanur, Kolar",,S/o Gangadhar Rao,01/09/2023,15-10-2023,Dropped
+SKL13028,Mahesh Raj Achar,Male,1998-02-13,6498359005,,10th,Electrician,ELE-2025-B04,N,,"#384, Ward 4, Anekal, Bangalore Dist",,,01/04/2025,,Ongoing
+SKL22786,Shalini Sharma,Female,11-05-08,9719619971,,SSLC,Hospitality,HOS-2024-B30,Y,71," #164, Main Road, Varuna, Mysuru Dist  ",,Gopal Krishna Sharma,01/09/2024,2025-02-01,Completed
+SKL30857,Smt Ayesha  Shariff,Female,28-04-06,+91 61737 02153,,Diploma,Healthcare Assistant,HCA-2024-B17,Y,83,"#143, 2nd Cross, Varuna, Mysuru Dist",,,01/06/2024,01/11/2024,Completed
+SKL39583,U Nandini,Female,30-06-99,6355996731,,Diploma (Mech),Healthcare Assistant,HCA-2024-B20,Y,90,"#221, Ward 4, Kittur, Belagavi Dist",,,01/08/2024,01/02/2025,Completed
+SKL60375,Kavya P,Other,2005-08-02,7621539440,,ITI,Healthcare Assistant,HCA-2024-B27,N,80,"#224, Main Road, Hukkeri, Belagavi Dist",0046 1205 8498,,01-02-2024,01/05/2024,Completed
+SKL45813,Geetha Poojary,Female,24-12-00,7593939427,,10th Pass,Beauty & Wellness,BNW-2024-B08,Y,76,"#376, Temple Street, Sarjapura, Bengaluru Urban Dist",,,01/04/2024,01/09/2024,Completed
+SKL99647,Anju Menon,Female,2002-01-20,6631560450,anjumenon607@example.com,SSLC,Hospitality,HOS-2023-B13,Y,89,"#386, Ward 4, Koratagere, Tumakuru",,,01/07/2023,01/12/2023,Completed
+SKL52916,Tabassum Pasha,Female,27 yrs,8603186865,,SSLC,Tailoring,TLR-2024-B14,N,23,"#377, 2nd Cross, Nanjangud, Mysuru Dist",,,01/01/2024,27/04/2024,Dropped
+SKL96389,Prasanna V,Female,28-12-05,+91 79645 48277,prasannachowdary751@mail.example.org,12th,IT-ITES,ITS-2024-B01,Y,59,"#181, Ward 4, Sira, Tumakuru Dist",,,01-06-2024,2024-11-01,Completed
+SKL49062,M Usha,Female,12-09-94,,,12th,Hospitality,HOS-2025-B15,N,,"#51, Ward 4, Besagarahalli, Mandya",,,01/05/2025,,Ongoing
+SKL22473,Basavaraj S,Male,31-05-08,9447563651,,SSLC,Hospitality,HOS-2024-B21,Y,90,"#95, Temple Street, Srirangapatna, Mandya",007047023712,Siddappa Achar,01/06/2024,01/10/2024,Completed
+SKL66744,Manu Varghese,Male,2006-11-10,8945466345,,9th,Logistics,LOG-2023-B16,Y,94,"#372, Near Bus Stand, Gudibande, Chikkaballapura Dist",,Devassy Varghese,01/06/2023,01/11/2023,Completed
+SKL76835, Sunita  ,Female,1997-07-29,9439464088,,ITI,Retail,RET-2024-B30,Y,69,"#171, Ward 4, Vemagal, Kolar",,,01/01/2024,01-05-2024,Completed
+SKL54009,Kiran Prasad,Female,2004-06-04,,,SSLC,Logistics,LOG-2025-B11,N,,"#154, Near Bus Stand, Maddur, Mandya Dist",000548729129,,01/04/2025,,Ongoing
+SKL18184,Manoj P,Male,2003-05-01,6435312794,,12th,Beauty & Wellness,BNW-2024-B28,Y,83,"#204, Near Bus Stand, Yelahanka, Bengaluru Urban",,,01/04/2024,01/08/2024,Completed
+SKL52133,Chowdary Prasad,Male,09-05-96,9359570861,,12th,Healthcare Assistant,HCA-2024-B19,Y,57,"#136, Temple Street, Jayapura, Mysuru Dist",,,01/09/2024,01/12/2024,Completed
+SKL93838,Ramya, Female  ,2006-02-25,6366386026,,10th,Electrician,ELE-2023-B27,Y,90,"#119, Main Road, Raibag, Belgaum Dist",,Kariyappa,01/07/2023,01/12/2023,Completed
+SKL59306,Vikas Kumar,Male,18-01-97,+91 60852 94690,,ITI,Beauty & Wellness,BNW-2025-B09,N,,"#5, Near Bus Stand, Kora, Tumakuru Dist",,,2025-04-01,,Ongoing
+ SKL49942  ,Shaehen,Female,2004-03-08,6974644071,,ITI,Beauty & Wellness,BNW-2023-B18,Y,86,"#18, Ward 4, Kyalanur, Kolara",,,01/04/2023,2023-08-01,Completed
+SKL47211,Rambabu,Male,2003-03-20,6169515223,,ITI,Beauty & Wellness,BNW-2024-B11,Y,58,"#113, Temple Street, Srirangapatna, Mandya",,,01/06/2024,01-10-2024,Completed
+SKL85678,Manjunatha H,Male,2007-01-10,+91 73328 29302,,ITI,IT-ITES,ITS-2024-B16,Y,65,"#313, Main Road, Jigani, Bengaluru Urban",,Halappa Rao,01/10/2024,01/04/2025,Completed
+SKL80017,Rizwan Sariff,Male,2001-05-18,7246155224,,II PUC,Electrician,ELE-2024-B11,N,83,"#185, Ward 4, Bengaluru Urban",003414812689,,01/05/2024,01/10/2024,Completed
+SKL84976,Amit,Male,15-06-00,8151494007,amitkumar840@example.in,ITI,Healthcare Assistant,HCA-2024-B25,Y,72,"#276, Temple Street, Sarjapura, Bengaluru Urban Dist",,,01/04/2024,01-10-2024,Completed
+SKL21106,Lakshmi Y,Other,18-12-07,6964598724,lakshmichowdary771@example.in,10th,Healthcare Assistant,HCA-2024-B07,N,41,"#81, Main Road, Hebbur, Tumakuru Dist",,Yellaiah Chowdary,01/05/2024,2024-06-04,Dropped
+SKL98635,Tamilarasi P,Female,10-04-05,8460688958,,SSLC,Tailoring,TLR-2023-B18, N  ,89,"#88, Temple Street, Jigani, Blore",,,01/10/2023,01/02/2024,Completed
+SKL46001,SANA DEVI S.,Female,10-03-06,062435-09476,sanashariff708@mail.example.org,SSLC,Healthcare Assistant,HCA-2023-B29,Y,68,"#352, Ward 4, Sidlaghatta, Chikkaballapur Dist",,Imtiyaz Ahmed Shariff,01/05/2023,01/11/2023,Completed
+SKL11276,Jincy Pillai,Female,01-04-04,9240441631,,10th,Hospitality,HOS-2024-B14,Y,59,"#170, 2nd Cross, Kunigal, Tumakuru Dist",,,01/05/2024,01-10-2024,Completed
+SKL79685,Arun S,Male,1996-07-08,082777-52259,,Graduate,Electrician,ELE-2025-B08,N,,"#50, 2nd Cross, Jigani, Bengaluru Urban",,,01/03/2025,,Ongoing
+SKL85999,K Manikanddan,Male,07-07-96,7059229411,,PUC,Logistics,LOG-2024-B15,Y,86," #195, Main Road, Hunasuru, Mysore Dist  ",003379047421,,01/10/2024,01/02/2025,Completed
+SKL48535,Manjunath,Male,2005-09-15,7871053031,,PUC,IT-ITES,ITS-2024-B01,N,35,"#218, Temple Street, Hebbur, Tumakuru Dist",,,01/02/2024,14/03/2024,Dropped
+SKL10469, Y Sai Kumaar  ,Male,2006-06-02,9722694673,saichowdary323@mail.example.org,10th,IT-ITES,ITS-2024-B13,Y,68,"#43, Main Road, Sarjapura, Bengaluru Urban",,Yadagiri,01/04/2024,01/10/2024,Completed
+SKL24916,Baig Asma,Female,31-05-02,+91 95424 38269,,SSLC,Electrician,ELE-2024-B02,Y,87,"#318, Near Bus Stand, Saundatti, Belagavi Dist",,,01/01/2024,01/05/2024, Completed  
+SKL89508,K KALAISELVI,Female,17 yrs,6851331380,,SSLC,Electrician,ELE-2024-B14,Y,62,"#241, Temple Street, Hampapura, Mysuru",,Karuppusamy,01/05/2024,01/09/2024,Completed
+SKL41009,S Yogesh,Male,2005-11-19,9348130043,,II PUC,Beauty & Wellness,BNW-2025-B19,N,,"#121, Temple Street, Narasapura, Kolar Dist",,,01/06/2025,,Ongoing
+SKL73133,Anju Nair,Female,1996-01-20,066901-49711,,10th Pass,Retail,RET-2023-B12,Y,84,"#324, Ward 4, Huthur, Kolar Dist",,,01/10/2023,01/01/2024,Completed
+SKL17026,Shaheen,Female,2001-06-25,094457-76262,,10th,Tailoring,TLR-2025-B29,N,,"#38, Main Road, Sira, Tumakuru Dist",,,01/06/2025,,Ongoing
+SKL26140,Santosh C,Male,2007-01-02,6089452072,,10th Pass,Healthcare Assistant,HCA-2024-B22,Y,76,"#128, 2nd Cross, Huthur, Kolar Dist",,Chndrappa Rao,02/01/2024,02/06/2024,Completed
+SKL60709, Chaittra Naik  ,Female,2002-05-10,9494133098,,SSLC,Logistics,LOG-2025-B22,N,,"#109, Temple Street, Bengaluru Urban",,,01/06/2025,,Ongoing
+SKL44154,Bhavya Reddy,Female,1997-08-01,6854880644,,PUC,Logistics,LOG-2023-B12,Y,60,"#181, 2nd Cross, Nanjangud, Mysuru",,,01/12/2023,01/03/2024,Completed
+SKL38611,Anitha Hegde,Female,2001-05-24,,anithahegde915@example.com,SSLC,Beauty & Wellness,BNW-2025-B06,N,,"#218, Ward 4, Kyalanur, Kolar",,,01/02/2025,,Ongoing
+SKL10948,Sowmya Sri Patil,Female,19-01-08,8586133330,sowmyapatil102@mail.example.org,10th Pass,IT-ITES,ITS-2024-B19,Y,78,"#126, Near Bus Stand, Sidlaghatta, Chikkaballapura Dist",,Revanna Patil,01-05-2024,01/08/2024,Completed
+SKL12592,Basavaraj Patil,Other,15-06-97,7622132041,basavarajpatil494@mail.example.org,PUC,Tailoring,TLR-2025-B06,N,,"#116, Temple Street, T Narasipura, Mysuru",,,01/05/2025,,Ongoing
+,,,,,,,,,,,,,,,,
+SKL82509,Ayesha Banu S.,Female,2006-06-03,063594-41023,,SSLC,Logistics,LOG-2023-B18,Y,86,"#124, Main Road, Koratagere, Tumakuru",,Mehaboob Basha Sheikh,01-05-2023,01/08/2023,Completed
+SKL57276,P Balaji,Male,18 yrs,7195973091,,SSLC,Beauty & Wellness,BNW-2023-B05,Y,75,"#303, Temple Street, Malur, Kolar",,,01/12/2023,01/04/2024,Completed
+SKL55809,Faizan,Male,14-04-08,8182991267,,SSLC,Retail,RET-2025-B24,N,,"#35, Ward 4, Sarjapura, Bengaluru Urban Dist",,Zakir Hussain,01-04-2025,,Ongoing
+SKL29854,Abirami P,Female,23-07-06,6669100822,abiramip690@mail.example.org,ITI,Beauty & Wellness,BNW-2025-B01, N  ,,"#356, Temple Street, Malavalli, Mandya Dist",,,01/02/2025,,Ongoing
+SKL95799,G Selvi,Female,13-11-04,9061140223,,10th,Logistics,LOG-2023-B06,Y,59,"#65, Main Road, Nanjangud, Mysore Dist",,,01-07-2023,01/01/2024,Completed
+SKL58418,Vipin Nair,Male,24-03-05,8769509041,,PUC,Beauty & Wellness, BNW-2025-B21  ,N,,"#6, 2nd Cross, Vemagal, Kolar Dist",005855229509,,01-03-2025,,Ongoing
+SKL54043,Jithin Thomas,Male,1996-05-27, +91 60768 62763  ,jithinthomas668@example.com,10th,Tailoring,TLR-2023-B26,N,24,"#210, Near Bus Stand, Chikkodi, Belagavi",,,01-09-2023,16/10/2023,Dropped
+SKL74798,Farheen Sri Pasha,Female,2007-07-08,,,10th Pass,Electrician, ELE-2024-B04  ,N,23,"#367, Temple Street, Mandikal, Chikkaballapura Dist",,Nazeer Ahmed Pasha,01/08/2024,29/08/2024,Dropped
+SKL85722,Mr  Ramesh,Male,05-09-96,8097055501,,BA,Tailoring,TLR-2023-B08,Y,58,"#105, 2nd Cross, Besagarahalli, Mandya Dist",,,01/10/2023,01-03-2024,Completed
+SKL80504,Ayesha Pasha,Female,2004-09-15,7431727496,,PUC,Healthcare Assistant,HCA-2023-B13,Y,87,"#114, Near Bus Stand, Hebbur, Tumakuru",0085 3402 6101,,01/03/2023,01/06/2023,Completed
+SKL23708,P Savitha,Female,29-09-94,8263231078,,B.Com,Electrician,ELE-2025-B19,N,,"#240, Near Bus Stand, Kunigal, Tumakuru",,,01/04/2025,,Ongoing
+SKL19019,Nazia Baig,Female,06-03-07,8928974874,,10th,IT-ITES,ITS-2024-B06,N,78," #90, Temple Street, Mysuru  ",004793198071,Tajudidn Baig,01/10/2024,01/03/2025,Completed
+SKL80203,Rizwan Hussain,Male,23 yrs,079907-47296,,12th,Beauty & Wellness,BNW-2025-B09,N,,"#260, 2nd Cross, Koppa, Mandya Dist",,,01/06/2025,,Ongoing
+SKL26699,Mujeeb,Male,12-02-08,6421099798,,10th,Hospitality,HOS-2024-B23,Y,68,"#89, Ward 4, Gubbi, Tumakuru",,Syed Ahmed,01/10/2024,01/01/2025,Completed
+SKL67808, Shahid Hussain  ,Male,2008-02-28,080215-53830,,10th,Electrician,ELE-2024-B13,N,68,"#140, Main Road, Srirangapatna, Mandya",,Hafiz Khan Hussain,01/08/2024,01/12/2024,Completed
+SKL48525,Janani,Female,2004-06-16,6798338101,, PUC  ,IT-ITES,ITS-2023-B24,N,41,"#106, 2nd Cross, Kengeri, Bengaluru Urban Dist",,,01/12/2023,23/12/2023,Dropped
+SKL40286,Mr Nagaraj Achar,Male,28 yrs,8563225054,,SSLC,Tailoring,TLR-2024-B02,Y,68,"#308, Temple Street, Hebbur, Tumakuru",,,01/09/2024,01/03/2025,Completed
+SKL32825,Mr S Harish,Male,27-08-05,6115477349,,SSLC,Healthcare Assistant,HCA-2023-B03,N,67,"#58, Temple Street, Kunigal, Tumkuru",,,01/11/2023,01-02-2024,Completed
+ SKL75751  ,Raghavendra D,Male,18 yrs,9022247032,,10th,IT-ITES,ITS-2024-B18,Y,84,"#233, Ward 4, Sira, Tumakuru Dist",,,01/07/2024,01/01/2025,Completed
+SKL10240,Nethu Joseph,,2001-11-28,7780068409,,SSLC,Logistics,LOG-2024-B04,Y,69,"#184, 2nd Cross, Sarjapura, Bengaluru Urban Dist",,,01/06/2024,01/12/2024,Completed
+SKL54814,Nagaraju,Male,29-07-04,7611978925,,SSLC,Retail,RET-2024-B13,Y,68,"#14, Temple Street, Yelahanka, Bengaluru Urban",,,01/12/2024,01/05/2025,Completed
+SKL55617,Selvi,Female,31-12-04,6928605210,,II PUC,Beauty & Wellness,BNW-2025-B27,N,,"#13, Main Road, Koratagere, Tumakuru",,,01/05/2025,,Ongoing
+SKL84831,Mehrunnisa Kumari Khan,Female,2006,6082484581,,SSLC,IT-ITES,ITS-2023-B01,N,57,"#63, Temple Street, Hampapura, Mysuru Dist",,MOHAMMED YUSUF,01-11-2023,01/05/2024,Completed
+SKL64813,Abdul Rahman Sheikh,Male,2006-05-20,  9034251970 ,,SSLC,Electrician,ELE-2023-B14,Y,93,"#368, Temple Street, Mulbagal, Kolar Dist",, Abdul Khader Sheikh  ,01/02/2023,01/06/2023,Completed
+SKL46453,Tejaswini Naik,Female,23-10-05,8882064562,,PUC,Electrician,ELE-2023-B05,Y,91,"#262, Ward 4, Bagepalli, Chikkaballapura",000983273652,,2023-12-01,01/06/2024,Completed
+SKL60975,Ramana  Venkata,Male,2006-05-28,9887861920,,10th Pass,Retail,RET-2023-B13,Y,93,"#355, Main Road, Jigani, Bangalore Dist",,Srinivasulu,01/01/2023,01/04/2023,Completed
+SKL19022,Ravi,Male,07-12-95,6156225848,ravigowda775@example.com,SSLC,Healthcare Assistant,HCA-2024-B13,Y,73,"#8, Temple Street, Hampapura, Mysuru Dist",,,01/01/2024,01/04/2024,Completed
+SKL53841,Roopa R,Female,29-11-04,6980425542,roopakumar680@mail.example.org,10th Pass,Electrician,ELE-2024-B20,Y,87,"#216, Near Bus Stand, Narasapura, Kolar Dist",,,01/02/2024,01/06/2024,Completed
+SKL37249,Hemanth S,Male,2001-02-11,9735928396,,SSLC,Logistics,LOG-2025-B13,N,,"#189, Ward 4, Jigani, Bangalore Urban Dist",,,2025-05-01,,Ongoing
+,,,,,,,,,,,,,,,,
+SKL70668,Priyanka Singh,Female,2007-04-24,076500-32990,priyankasingh839@example.in,10th Pass,Healthcare Assistant,HCA-2023-B03,Y,61,"#182, Main Road, Kolar",,Om Prakash Singh,01/08/2023,2024-02-01,Completed
+SKL28565,Kum. Manjula D,Female,08-05-06,9576406336,,SSLC,IT-ITES, ITS-2023-B22  ,Y,57,"#269, Ward 4, Hampapura, Mysuru Dist",,Doddanna,2023-01-01,01/06/2023,Completed
+SKL28488,Heena P,Female,25-04-95,9025512827,,BCA,Electrician,ELE-2025-B02,N,,"#112, Main Road, Nanjangud, Mysore Dist Dist",0079 4774 1733,,01/04/2025,,Ongoing
+SKL26533,G Bharath,Male,24-06-01,+91 98676 05345,bharathkumar337@mail.example.org,Diploma (Mech),Hospitality,HOS-2023-B18,Y,80,"#120, Ward 4, Bengaluru Urban Dist",,,01/12/2023,01/04/2024,Completed
+SKL73672,Vasuki S,,2006-11-21,6199255125,,SSLC,Hospitality,HOS-2024-B15,N,84,"#16, Main Road, Bilikere, Mysuru Dist",,Sivakumar,01/01/2024,01/04/2024,Completed
+SKL89203,Gowtam D,Male,2004-06-05,9977143360,,Diploma,Beauty & Wellness,BNW-2025-B26,N,,"#176, Temple Street, Besagarahalli, Mandya Dist",0073 6656 6739,,01/03/2025,,Ongoing
+SKL74628,Vignesh,Male,21-06-98,8022612349,,SSLC,Hospitality,HOS-2025-B01,N,,"#294, Main Road, Bilikere, Mysuru",,,01/04/2025,,Ongoing
+SKL40406,Hema,Female,2003-10-14,6533470474,hemanaik269@mail.example.org,SSLC,Logistics,LOG-2025-B20,N,,"#22, 2nd Cross, Belagavi",,,01/02/2025,,Ongoing
+SKL51533,Smt Kowsalya R,Female,2001-01-07,8549836714,kowsalyar736@example.com,10th,Retail,RET-2023-B03,N,38,"#390, Ward 4, Nandi, Chikkaballapura",,,01/02/2023,11/04/2023,Dropped
+SKL49539,Master D,Male,2006-07-28,8778982767,,SSLC,Hospitality,HOS-2023-B07,Y,82,"#300, Ward 4, Srinivasapura, Kolara",,,01/09/2023,01/01/2024,Completed
+SKL80101,Kum. D Dhanalakshmi,Female,07-04-06,7976738872,dhanalakshmid44@example.com,PUC,Retail,RET-2024-B22, Y  ,70,"#278, 2nd Cross, Gokak, Belgavi Dist",0089 7586 3804,,01/09/2024,01-01-2025,Completed
+SKL81113,Ravi Teja Goud,Male,2005-10-18,095213-83507,,ITI,IT-ITES,ITS-2025-B14,N,,"#69, 2nd Cross, Narasapura, Kolar Dist",,,01/05/2025,,Ongoing
+SKL78173,Gopi  Reddi,Male,11-07-05,9884479098,,SSLC,Healthcare Assistant,HCA-2023-B28,Y,72,"#320, Main Road, Bagepalli, Chikkaballapura Dist",,,01/10/2023,01/02/2024,Completed
+SKL13183,B Shweta,Female,1999-02-02,+91 61814 05132,shwethashetty77@example.in,PUC,Logistics,LOG-2025-B14,N,,"#69, Ward 4, Bannur, Mysore Dist",,,01/04/2025,,Ongoing
+SKL56876,S Kalaiselvi,Female,1999-07-21,+91 90326 75318,,PUC,Beauty & Wellness,BNW-2024-B03,Y,95," #249, 2nd Cross, Athani, Belagavi  ",,,01/02/2024,01/05/2024,Completed
+SKL14395,Rakesh Verma,Male,2004-08-17,6013231230,rakeshverma409@example.in,10th,Logistics,LOG-2024-B12,N,46,"#166, Temple Street, Chikkaballapura",,,01/05/2024,31/05/2024,Dropped
+SKL37973,Neha Paswan,Female,27 yrs,8851168839,nehapaswan833@example.com,SSLC,Logistics,LOG-2025-B02,N,,"#362, Near Bus Stand, Bilikere, Mysuru Dist",,,01-04-2025,, Ongoing  
+SKL22268,Rizwan P., Male  ,2008-01-13,9417613023,rizwanpasha822@mail.example.org,SSLC,IT-ITES,ITS-2024-B06,N,63,"#254, Temple Street, Hebbagodi, Bengaluru Urban",,Mehabub Basa Pasa,01/11/2024,2025-03-01,Completed
+SKL14326,Mohammed Asif Baig,Male,2006-04-13,9766829300,,ITI,Retail,RET-2023-B21,Y,85,"#269, Ward 4, Hosaholalu, Mandya Dist",000387746438,Abdul Gafoor,2023-05-01,01/08/2023,Completed
+SKL62507,TEST,Male,17-12-94,9999999999,,Diploma,Electrician,ELE-2025-B06,N,,"#148, Near Bus Stand, Hosakote, Bengaluru Urban",0024 4574 3425,,2025-03-01,,Ongoing
+SKL61163,Mahesh  Shetty,Male,15-10-06,9409805877,,SSLC,Healthcare Assistant,HCA-2023-B11,N,39,"#397, 2nd Cross, Hebbagodi, Bengaluru Urban",,Kariyappa,01/05/2023,14/06/2023,Dropped
+SKL46807,Remya,Female,2006-05-03,9737939579,,9th,Retail,RET-2023-B18,Y,85,"#257, Temple Street, Besagarahalli, Mandya Dist Dist",,Unnikrishnan Thomas,01/07/2023,01/01/2024,Completed
+SKL29681,Ravi Kumar Kumar,Male,27-10-05,7207201970,,10th,Retail,RET-2023-B03, Y  ,95,"#162, Ward 4, Saundatti, Belagavi",004914808745,Vinod Kumar,01/02/2023,01-07-2023,Completed
+SKL23697,Reshma Sheikh,Female,2006-06-18,9667360321,reshmasheikh693@mail.example.org,PUC,Tailoring,TLR-2024-B06,Y,95,"#98, Ward 4, Belagavi Dist",0058 6154 7998,,01-12-2024,01/05/2025,Completed
+SKL68689,Master Naveen Shetty,Male,24-05-07,8296280924,naveenshetty272@mail.example.org,SSLC,Logistics,LOG-2024-B08,Y,66,"#366, Temple Street, Hunsur, Mysuru",, Parameshwarappa  ,01/01/2024,01/05/2024,Completed
+SKL30903,Ajay Sharma,Male,25-05-99,9131525523,ajaysharma613@mail.example.org,Diploma,Logistics,LOG-2023-B17,Y,80,"#345, Temple Street, Hosaholalu, Mandya",,,2023-03-01,01/07/2023,Completed
+SKL58901,Asha,Female,07-07-05,  8459205596 ,ashanaik280@example.com,10th,Logistics,LOG-2023-B29,Y,71,"#374, Near Bus Stand, Hebbagodi, Bengaluru Urban Dist",,Mhaadevappa,01/06/2023,01/09/2023,Completed
+SKL18057,Ms Joseph,Female,22-03-00,,,10th,Electrician,ELE-2024-B04,Y,77,"#20, Main Road, Vemagal, Kolara Dist",0057 8437 1171,,01/06/2024,01-11-2024,Completed
+SKL92877,Ms K Rekha, Female  ,12-06-05,8681993978,,10th,Hospitality,HOS-2023-B09,Y,75," #297, Ward 4, Pandavapura, Mandya Dist  ",,,01/12/2023,01/03/2024,Completed
+SKL67457,E Praveen,Male,17-03-96,9770612988,,BCA,Healthcare Assistant,HCA-2024-B20,Y,57,"#388, 2nd Cross, Gudibande, Chikkaballapur Dist",,,01/03/2024,01/08/2024,Completed
+SKL61395,Spoorthi Murthy,Female,2008-04-26,8440547553,spoorthimurthy116@example.com,10th Pass,Beauty & Wellness,BNW-2025-B06,N,,"#34, Main Road, Bangarapet, Kolar Dist",,Umapathi,01/06/2025,,Ongoing
+SKL24665,Rekha E,Female,2007,8535279111,rekhamurthy489@example.com,10th Pass,Electrician,ELE-2024-B07,Y,72,"#153, Near Bus Stand, Hosaholalu, Mandya",,,01/08/2024,01/01/2025,Completed
+SKL74510,Soumya Tomas,Female,13-11-02,+91 79878 19214,soumyathomas691@example.com,ITI,Beauty & Wellness,BNW-2024-B11,Y,81,"#327, 2nd Cross, Jigani, Blore Dist",,,01/03/2024,01/08/2024,Completed
+SKL49721,K Vignesh,Male,2005-01-10,6213807828,vigneshk945@mail.example.org,Diploma,Beauty & Wellness,BNW-2024-B22,Y,94,"#53, Temple Street, Anekal, Bengaluru Urban",,,01/08/2024,2024-12-01,Completed
+SKL64652,Ilango A,Male,19-07-07,6288669059,,10th,Hospitality,HOS-2024-B11,Y,90,"#334, Ward 4, Tipturu, Tumkur",,Arumugam,12/04/2024,12/10/2024,Completed
+SKL13038,Nagendra,Male,19-05-03,7036686427,,12th,Electrician,ELE-2023-B29,Y,89,"#372, Main Road, Yelahanka, Bengaluru Urban Dist",,,01/12/2023,01/05/2024,Completed
+SKL52371,Kiran  B,Male,1996-06-27,7884987455,kiranreddy11@example.in,10th,Retail,RET-2025-B25,N,,"#121, Ward 4, Nanjangud, Mysuru",,,01-05-2025,,Ongoing
+SKL46652,Ms Dhanalakshmi P, Female  ,2003-09-09,7009322064,,PUC,Logistics,LOG-2025-B29,N,,"#179, Temple Street, Bangarpet, Kolar Dist",,,01/03/2025,,Ongoing
+SKL88285,M Arun,Male,28-07-04,6915386028,,10th,Logistics,LOG-2023-B14,N,60,"#396, Main Road, Hebbagodi, Bengaluru Urban",0082 9638 0264,Mariappan,01-05-2023,07/06/2023,Dropped
+SKL12029,Lokesh T,Male,1995-07-08,7319057720,,B.Com,Tailoring,TLR-2024-B16,N,94,"#151, Temple Street, Saundatti, Belagavi",,,01/04/2024,01-10-2024,Completed
+SKL44017,Nithya A,Female,09-04-08,7912489558,,SSLC,Retail, RET-2025-B07  ,N,,"#266, Near Bus Stand, Sira, Tumakuru",,ANNAMALAI,01/03/2025,,Ongoing
+ SKL44267  ,M KUMARAN,Male,2007-04-17,9836368123,kumaranm708@example.com,SSLC,Hospitality,HOS-2023-B13,Y,69," #119, Main Road, Vemagal, Kolar  ",005260011812,Murugesan,01/09/2023,01-01-2024,Completed
+SKL95639,Bhayva,Female,23-03-99,8990047941,,PUC,Healthcare Assistant,HCA-2025-B06,N,,"#341, Main Road, T Narasipura, Mysuru", 001045141468  ,,01-02-2025,,Ongoing
+SKL51696,Mr K Tejas,Male,2003-09-29,9720200953,tejasreddy954@mail.example.org,PUC,Beauty & Wellness,BNW-2025-B08,N,,"#239, Near Bus Stand, Kengeri, Bengaluru Urban",0027 5362 4799,,2025-03-01,,Ongoing
+SKL66606,Asma Hussain,Female,2008-10-28,8523191990,,SSLC,Electrician,ELE-2024-B15,N,47,"#377, Near Bus Stand, Attibele, Bengaluru Urban Dist",,Nazeer Ahmed Hussain,01/09/2024,21/09/2024,Dropped
+SKL83212,Shivakumar Reddy,Male,23-05-03,9650775267,shivakumarreddy381@example.in,SSLC,Logistics,LOG-2025-B13,N,,"#357, Temple Street, Kengeri, Bengaluru Dist",,,01/04/2025,,Ongoing
+SKL74462,Pooja,Female,2005-09-26,8867416371,poojachowdary949@example.in,II PUC,Beauty & Wellness,BNW-2024-B26,Y,64,"#381, 2nd Cross, Hampapura, Mysuru Dist",0094 4692 6626,,01/11/2024,01-02-2025,Completed
+SKL42847,Asha Poojary,Female,08-02-98,7715007488,ashapoojary523@example.com,Diploma,IT-ITES,ITS-2023-B28,N,62,"#356, 2nd Cross, Srinivaspur, Kolar Dist",,,01/07/2023,01/12/2023,Completed
+SKL56379,N Ravi,Male,1995-11-15,9220212372,,SSLC,Tailoring,TLR-2024-B07,N,22,"#23, Main Road, Kittur, Belagavi",,,01/10/2024,2024-11-08,Dropped
+SKL52080,H Geetha,Female,06-11-03,+91 61983 09754,,Diploma (Mech),Logistics,LOG-2024-B21, N  ,41,"#310, 2nd Cross, Hukkeri, Belagavi",008697250069,,01/09/2024,04/10/2024,Dropped
+SKL74831,Shaheen Baig,Female,21-05-07,8383957164,,SSLC,Retail,RET-2024-B02,Y,72,"#382, Temple Street, Malur, Kolar Dist",003151108178,Jaffer Sadiq,01/11/2024,01/04/2025,Completed
+SKL24247,Anusha Reddy,Female,28-03-06,+91 94083 44434,anushareddy908@mail.example.org,SSLC,Hospitality,HOS-2023-B11,N,20,"#62, Ward 4, Malur, Kolar",,Dasaratha,01/05/2023,17/06/2023,Dropped
+SKL96462,K  Geetha,Female,2001-10-05,9717566357,, SSLC  ,Beauty & Wellness,BNW-2025-B06,N,,"#171, Temple Street, Sarjapura, Bengaluru Urban",,,01-04-2025,,Ongoing
+SKL46620,Pooja,Female,19-08-03,6089423403,,SSLC,Tailoring,TLR-2024-B02,N,82,"#340, 2nd Cross, Peresandra, Chikkaballapura Dist",,,01/04/2024,01-08-2024,Completed
+SKL39150,KARTHIKEYAN P,Male,2000-01-24,7845612578,karthikeyanp63@example.com,Graduate,Retail,RET-2023-B28,Y,88,"#194, Temple Street, Bangarapet, Kolara",,,01/05/2023,01-09-2023,Completed
+SKL48925,Mahendra,Male,2006-06-16,8370112699,mahendranaidu624@example.in,10th Pass,Beauty & Wellness,BNW-2024-B22,Y,92,"#220, Temple Street, Kengeri, Bengaluru Urban Dist",,Tirupataiah Naidu,01/06/2024,01/11/2024,Completed
+SKL32570,Rao Praveen,Male,30-10-02,9619348776,praveenrao228@example.com,9th,Beauty & Wellness,BNW-2023-B20,Y,78,"#333, Near Bus Stand, Mandya",0098 6245 3115,,01/11/2023,01-05-2024,Completed
+SKL49650,Mujeeb Shariff,Male,2002-09-23,+91 80321 98596,mujeebshariff968@example.com,I PUC,Retail,RET-2024-B08,Y,86,"#23, Main Road, Hebbagodi, Bengaluru Urban",,,01/06/2024,01/09/2024,Completed
+SKL41584,Haritha Varma,Female,2003-06-21,6608548186,,10th,Tailoring,TLR-2024-B28,N,71,"#388, Ward 4, Koppa, Mandya",,,01/01/2024,01/05/2024,Completed
+SKL74297,Javed Shiekh,Male,02-06-06,9013855002,,ITI,Beauty & Wellness,BNW-2023-B29,N,67,"#27, Main Road, Attibele, Bengaluru Urban",,C/o Abdul Sattar Sheikh,01/12/2023,01/05/2024,Completed
+SKL21911,Sneha O,Female,2004-12-15,099919-62341,,ITI,IT-ITES,ITS-2025-B09,N,,"#144, 2nd Cross, Hosakote, Bengaluru Dist",,,01/03/2025,,Ongoing
+SKL99582,M Ilango,Male,2006-10-07,8935781412,,10th Pass,Retail,RET-2024-B05,Y,73,"#159, Near Bus Stand, Saundatti, Belagavi Dist",,,01/11/2024,01/05/2025,Completed
+SKL50745,Manjunath  Shetty,Male,2004-06-04,6074326284,manjunathshetty983@example.com,SSLC,Healthcare Assistant,HCA-2025-B04,N,,"#43, Near Bus Stand, Hebbur, Tumakuru Dist",,,01-04-2025,,Ongoing
+SKL23694,K Sowmya, Female  ,02-03-06,  7567294424 ,,10th,Tailoring,TLR-2024-B09,N,33,"#362, Temple Street, Bengaluru Urban",002264728333,Kempegowda,01/10/2024,30/10/2024,Dropped
+ SKL94106  ,Usha Naik,Female,23-02-07,+91 85968 89109,,10th Pass,Healthcare Assistant,HCA-2024-B24,Y,84,"#368, Temple Street, Yelahanka, Bengaluru Urban",,Vishwwanath,01-02-2024,01/06/2024,Completed
+SKL72286,Vani O,Female,26-10-07,6958062745,,SSLC,Beauty & Wellness,BNW-2024-B10,Y,67,"#145, Ward 4, Gauribidanur, Chikkaballapura",,Onkarappa Murthy,01/08/2024,01/02/2025,Completed
+ SKL24934  ,Ayesha Banu Khan,Female,1995-02-16,7931165312,,II PUC,Hospitality,HOS-2025-B18,N,,"#284, 2nd Cross, Nanjangud, Mysuru Dist",,,2025-02-01,,Ongoing
+SKL56217,K Manikandan,Male,2006-04-25,6341137320,,SSLC,Retail,RET-2023-B01,Y,62,"#191, Main Road, Malur, Kolar Dist",,Krihsnan,01/08/2023,01-12-2023,Completed
+SKL39067,Kiran Shetti,Male,2004-10-25,6173822606,,Diploma,Healthcare Assistant,HCA-2024-B28,Y,75,"#179, Ward 4, Kunigal, Tumkuru Dist",,,01/10/2024,2025-01-01,Completed
+SKL54111,V V.,Male,2007-06-24,6408783437,,10th,Tailoring,TLR-2024-B17,N,50,"#290, Near Bus Stand, Sarjapura, Bengaluru Urban",,Velusamy,24/06/2024,06-08-2024,Dropped
+SKL80066,Prabhu  S,Male,18-09-02,9.17996E+11,,PUC,Logistics,LOG-2025-B25,N,,"#332, Main Road, Kittur, Belagavi",,,2025-03-01,,Ongoing
+SKL10191,G DINESH,Male,18-09-05,7301376885,,10th Pass,Electrician,ELE-2023-B04,Y,74,"#298, Ward 4, Mysuru",,,01/11/2023,01/04/2024,Completed
+SKL78984,Savitha  Swamy,Female,08-08-05, 8767666082  ,,12th,Tailoring,TLR-2025-B18,N,,"#203, Ward 4, Kengeri, Bengaluru Urban",,,01/05/2025,,Ongoing
+SKL35110,Chaitra Sri Achar,Female,2008-02-06,6119738818,chaitraachar100@example.in,10th,Electrician, ELE-2025-B21  ,N,90,"#54, 2nd Cross, Vemagal, Kolara Dist",,Siddappa Achar,06-02-2025,06-06-2025,Completed
+SKL63760,H Sowmya,Female,30-08-00,8398893903,,SSLC,Retail,RET-2025-B01,N,,"#137, 2nd Cross, Attibele, Bengaluru Urban Dist",,,01-04-2025,,Ongoing
+SKL67882,SATIS R,Male,2006-04-22,9685976646,,10th,Hospitality,HOS-2024-B10,N,45,"#337, Main Road, Koppa, Mandya",,Raghawaiah Goud,01/03/2024,15/05/2024,Dropped
+SKL63561,Shilpa Swamy,Female,26-02-05,,shilpaswamy112@example.com,SSLC,Electrician,ELE-2023-B09,Y,88,"#97, Temple Street, Gauribidanur, Chikkaballapura Dist",,Nanjundappa,01/01/2023,2023-07-01,Completed
+SKL87948,Asha Devi Achar,Other,17-11-95,9290651651,ashaachar411@example.in,10th,Beauty & Wellness,BNW-2023-B23,Y,55,"#228, Temple Street, Hebbagodi, Bengaluru Dist",,,01/08/2023,2024-01-01,Completed
+SKL26603,Smt V Revathi,Female,1997-05-18,6371616088,,SSLC,Beauty & Wellness,BNW-2024-B19,Y,67,"#245, Main Road, Kengeri, Bengaluru Urban",,,01/01/2024,01/07/2024,Completed
+SKL32989,Sanjay  Sharma,Male,2003-07-11,7760207073,,10th,Tailoring,TLR-2024-B11,Y,78,"#64, Temple Street, Vemagal, Kolar Dist",,,01/07/2024,01/12/2024,Completed
+SKL15755,Rekha O,Female,2006-02-20,9797383306,,ITI,Retail,RET-2024-B17,Y,95,"#184, Near Bus Stand, Saundatti, Belagavi",,Onkarappa,01/01/2024,01/04/2024,Completed
+SKL64452,Amiit Kumar,Male,2006-01-04,7644458164,,SSLC,Logistics,LOG-2023-B02,Y,95,"#227, Ward 4, Gudibande, Chikkaballapura Dist",,Prem Shankar,01-01-2023,01-06-2023,Completed
+SKL98666,N. Kavya Kumari,Female,1995-06-15,6567407949,kavyanaik670@mail.example.org,10th,Retail,RET-2024-B03,N,27,"#332, Main Road, Athani, Belgaum",,,01/11/2024,2025-01-07,Dropped
+SKL26057,Pooja,Female,2004-04-14,6273201295,jincypillai17@mail.example.org,II PUC,Logistics,LOG-2024-B26,Y,86,"#382, Ward 4, Bangarapet, Kolar Dist",,,01/08/2024,01/11/2024,Completed
+SKL96312,Sai Kumar S,Male,19 yrs,6021979764,,Diploma,Logistics,LOG-2024-B17,Y,75,"#399, 2nd Cross, Hunasuru, Mysuru Dist",,,01/01/2024,01-05-2024,Completed
+SKL86446,Mohammed  Asif Khan,Male,19-01-08,6368194804,MOHAMMEDKHAN386@EXAMPLE.COM,SSLC,Logistics,LOG-2024-B05,Y,61,"#247, Ward 4, Narasapura, Kolara",,Mohammed Hussain Khan,01/08/2024,01/12/2024,Completed
+SKL58106,Abdul Rehman,Male,11-02-96,9653145134,,12th,Electrician,ELE-2023-B09,Y,74,"#387, Ward 4, Hukkeri, Belgaum",,,01/05/2023,01/08/2023,Completed
+SKL36929,C Karthik,Male,2006-03-28,8559556216,,10th Pass,Retail,RET-2023-B20,Y,77,"#197, Near Bus Stand, Raibag, Belagavi Dist",,Chikkanna,01/12/2023,01/03/2024,Completed
+SKL15268,N Umesh,Male,13-07-06,7952193852,umeshachar947@mail.example.org,10th Pass,Tailoring,TLR-2023-B05,N,95," #231, Near Bus Stand, Kora, Tumakuru Dist  ",,Narayana,01/08/2023,01/11/2023,Completed
+SKL55818,Syed Baig,Male,2000-08-19,8914876427,syedbaig899@example.com,PUC,Tailoring,TLR-2025-B08,N,,"#316, Ward 4, Kora, Tumakuru",,,01/05/2025,,Ongoing
+SKL97774,Sravani A,Female,2007-10-08,084316-11869,,10th,Logistics,LOG-2025-B01,N,,"#100, Near Bus Stand, Jigani, Bengaluru Urban",,Anjaneyulu,01/05/2025,,Ongoing
+ SKL28624  ,Sai  Kumar,Male,2008-02-26,9668118229,,SSLC,Beauty & Wellness,BNW-2024-B04,N,79,"#261, Near Bus Stand, Bangalore Dist",,Yellaiah,01/10/2024,01/04/2025,Completed
+SKL44964,Master Shivakumar Kumar Naik,Male,12-07-05,8653442004,,SSLC,Logistics,LOG-2023-B24,Y,65,"#68, Temple Street, Hebbur, Tumkuru Dist",,Hombalaiah,01/02/2023,2023-05-01,Completed
+SKL59647,S Tamilarasi,Female,2005-12-11,6432298766,tamilarasis497@example.com,SSLC,Logistics,LOG-2023-B22,N,59,"#382, 2nd Cross, Bilikere, Mysore",, Subramani  ,01/01/2023,01/04/2023,Completed
+SKL92052,Manjunath,Male,19 yrs,  7810608917 ,,10th,Hospitality,HOS-2023-B16,Y,87,"#262, Near Bus Stand, Vemagal, Kolar Dist",,,01/10/2023,01/03/2024,Completed
+SKL72916,Priyanka Singh,Female,2006-05-23,8807710912,priyankasingh703@example.in,ITI,Tailoring,TLR-2023-B23,Y,73,"#24, Near Bus Stand, Sidlaghatta, Chikkaballapura Dist",, Lakhan Singh  ,01/11/2023,01/04/2024,Completed
+SKL18052,Preeti,Female,08-04-06,7789615738,preetigupta674@example.in,10th Pass,Tailoring,TLR-2023-B09,Y,58,"#66, Near Bus Stand, Kittur, Belagavi Dist",,Ram Prasad,2023-09-01,01/02/2024,Completed
+SKL41863,Vikas Prasad,Male,1999-02-03,9819662300,vikasprasad455@example.com,10th Pass,IT-ITES,ITS-2024-B12,Y,81,"#372, Near Bus Stand, Kittur, Belagavi",,,01/04/2024,01/09/2024,Completed
+SKL99296,Vivek,Male,08-11-06,6815180778,vivekverma790@example.in,10th Pass,Healthcare Assistant,HCA-2023-B23,Y,77,"#275, Main Road, Hebbagodi, Bangalore Urban Dist",,Shyam Lal,01/12/2023,01/05/2024,Completed
+SKL60755,Harita S,Female,2005-08-23,8377021704,,10th Pass,Tailoring,TLR-2023-B22,Y,59,"#345, Ward 4, Sarjapura, Bengaluru Urban",, Srinivasulu  ,01/05/2023,01/09/2023,Completed
+SKL82808, Sudeep M  , Male  ,2006-02-25,7930105591,,SSLC,Healthcare Assistant, HCA-2023-B13  ,Y,94,"#160, Main Road, Mandya",,Madaiah Rao,01-05-2023,01/08/2023,Completed
+SKL59139,G  Dhanalakshmi,Female,1997-09-18,8714891255,dhanalakshmig101@mail.example.org,II PUC,Electrician,ELE-2025-B29,N,,"#238, 2nd Cross, Hunsur, Mysore",,,01-04-2025,,Ongoing
+SKL25147,K Spoorthi,Female,2004-04-16,9944740158,,II PUC,Retail,RET-2024-B27,Y,91,"#104, Ward 4, Bengaluru",,,2024-11-01,01/02/2025,Completed
+SKL89290,SHABANA HUSSAIN,Female,13-01-04,7719280261,,II PUC,Tailoring,TLR-2023-B23,N,58,"#35, Temple Street, T Narasipura, Mysuru Dist",,,01/01/2023,01-06-2023,Completed
+SKL88569,Kiran S,Male,18-06-07,7281561368,kiranpatil900@example.com,10th Pass,IT-ITES,ITS-2024-B30,Y,70,"#122, Ward 4, Bilikere, Mysuru Dist",,Shivalingaiah,01-07-2024,01-12-2024,Completed
+SKL65596,P Kalaiselvi,Female,08-08-07,6157509272,,10th Pass,Logistics,LOG-2024-B21,Y,72,"#181, 2nd Cross, Bilikere, Mysuru Dist",,Periyasamy,2024-06-01,2024-12-01,Completed
+SKL72012,Shashank Kumar,Male,1997-10-28,6488693205,,10th Pass,IT-ITES,ITS-2024-B30,N,36,"#100, 2nd Cross, Hosaholalu, Mandya",,,01-04-2024,2024-07-05,Dropped
+SKL95950,Bhavya Sri Rao,Female,2007-01-24,,,SSLC,Logistics,LOG-2024-B14,Y,76,"#356, Ward 4, Kunigallu, Tumkur Dist",,Basavaraju,01/03/2024,2024-09-01,Completed
+SKL99813,H Nagaraj,Male,19-03-08,8485120612,,10th Pass,Electrician,ELE-2024-B16,Y,73,"#177, Near Bus Stand, Sidlaghatta, Chikkaballapura",,Hanumanthappa,01/08/2024,01-01-2025,Completed
+SKL11102,Nandini Swamy,Female,27-10-07,8542619038,NANDINISWAMY13@EXAMPLE.COM,SSLC,IT-ITES,ITS-2025-B18,N,,"#191, Temple Street, Koppa, Mandya Dist",,DODDANNA,01-02-2025,,Ongoing
+SKL48771,Sravani Goud,Female,28-06-07,8109361848,,SSLC,Tailoring,TLR-2024-B15,Y,92,"#129, Ward 4, Sarjapura, Bengaluru Urban Dist",,Sambaiah,01/08/2024,2024-12-01,Completed
+ SKL59725  ,Ravi Kumar,Male,1998-07-28,+91 70429 85144,ravikumar677@example.in,10th,Electrician,ELE-2024-B13,Y,59,"#73, Ward 4, Koppa, Mandya",,,01/02/2024,2024-06-01,Completed
+SKL61059,Mujeeb Pasha,Male,19-08-94,6081785221,,II PUC,Tailoring,TLR-2023-B10,Y,72,"#254, 2nd Cross, Koppa, Mandya Dist",,,01/01/2023,01/04/2023,Completed
+SKL58199,NAVEEN,Male,02-01-07,8347433442,,SSLC,Logistics,LOG-2024-B12,N,79,"#298, Near Bus Stand, Bengaluru Urban Dist",,Sivalingaiah Gouda,2024-05-01,01/11/2024,Completed
+SKL14602,Usha Naik,Female,2004-12-05,8764496392,ushanaik569@example.com,SSLC,Electrician,ELE-2024-B20,Y,72,"#269, 2nd Cross, Kengeri, Bengaluru Urban",,,01-05-2024,01/09/2024,Completed
+SKL30616,M Rambabu,Male,07-01-07,8402599851,,10th,IT-ITES,ITS-2024-B19,Y,73,"#125, 2nd Cross, Gokak, Belagavi Dist",,Malakondaiah Naidu,01/06/2024,01/12/2024,Completed
+SKL24209,Dvya,Female,03-05-01,7719540638,,B.Com,Healthcare Assistant,HCA-2025-B28,N,,"#329, Main Road, Hebbagodi, Bengaluru Urban Dist",,,01/05/2025,,Ongoing
+SKL97935,Anil Kurian,Male,28-08-04,9778889221,,SSLC,Healthcare Assistant,HCA-2023-B05,Y,67,"#117, Temple Street, Peresandra, Chikkaballapura Dist",,,01/05/2023,2023-09-01,Completed
+SKL58541,Sheikh Asma,Female,05-09-03,,asmasheikh534@mail.example.org,SSLC,Tailoring,TLR-2024-B13,Y,93,"#317, Near Bus Stand, Maddur, Mandya Dist",,,2024-11-01,01/02/2025,Completed
+SKL28309,Pallavi,Female,1998-06-03,8917003437,,12th,IT-ITES,ITS-2024-B04,Y,70,"#185, 2nd Cross, Kunigallu, Tumkuru",,,01/05/2024,01/08/2024,Completed
+SKL40372,B Geetha,Female,22-07-95,  7904489093 ,,B.Com,Healthcare Assistant,HCA-2025-B15,N,,"#300, 2nd Cross, Saundatti, Belgavi Dist",,,2025-04-01,,Ongoing
+SKL70735,Jijo Thomas,Male,2008-02-05,+91 80793 37731,,10th Pass,Tailoring,TLR-2024-B20,N,43,"#108, Ward 4, Kengere, Blore Dist",,Unnnikrishnan,01/06/2024,26/08/2024,Dropped
+SKL77340,Ayesha Banu,Female,2003-04-02,095175-79032,,Diploma,IT-ITES,ITS-2025-B29,N,," #199, Temple Street, Jigani, Bengaluru Urban  ",003494374750,,01/03/2025,,Ongoing
+SKL59376,Janani A,Female,20-10-04,+91 69226 71317,,ITI,Beauty & Wellness,BNW-2024-B06,Y,66,"#173, Ward 4, Nittur, Tumkur Dist",,,2024-10-01,01/02/2025,Completed
+SKL65523,Tamilarasi A,Female,2002-03-01,9369341152,,10th Pass,Retail,RET-2025-B26,N,,"#157, Ward 4, Sira, Tumakuru",,,01/04/2025,,Ongoing
+SKL43312,Aniil,Male,1998-10-18,6922411771,,SSLC,Electrician,ELE-2024-B19,Y,87,"#116, Ward 4, Tiptur, Tumakuru",,,01/02/2024,01/08/2024,Completed
+SKL86312,Srinivas V,Male,24-06-01,6875692692,,II PUC,Healthcare Assistant,HCA-2024-B17,Y,61,"#362, Ward 4, Pandavapura, Mandya",,,01-02-2024,01/07/2024,Completed
+SKL70820,N T,Male,2008-05-12,7864612096,,ITI,Electrician,ELE-2025-B09,Y,81,"#128, Near Bus Stand, Chikkaballapura Dist",,TIRUPATAIAH,12/05/2025,25/06/2025,Completed
+SKL36781,TEST,Male,30-09-97,0000000000,,10th Pass,Healthcare Assistant,HCA-2025-B17,N,,"#75, 2nd Cross, Koppa, Mandya",,,2025-06-01,,Ongoing
+SKL53434,KUM. JANANI,Female,2007-05-17,8272845397,,SSLC,Beauty & Wellness, BNW-2025-B21  ,N,,"#134, Ward 4, Huthur, Kolar",,Krishnan,01/04/2025,,Ongoing
+SKL46344,Tejas Poojary,Male,18-12-07,  8351454626 ,TEJASPOOJARY352@EXAMPLE.COM,SSLC,Electrician,ELE-2024-B22,Y,93,"#157, 2nd Cross, Varuna, Mysuru",,Dyavappa Poojary,2024-06-01,01/11/2024,Completed
+SKL35856,Yashoda,Female,16-11-06,7682434318,,10th, Beauty & Wellness  ,BNW-2024-B01,N,38,"#257, Temple Street, Koppa, Mandya",, Hombalaiah Naik  ,01-03-2024,17/06/2024,Dropped
+SKL77723,Kum. Manjula K,Female,11-06-08,6022983960,manjulakumar941@mail.example.org,10th,Electrician,ELE-2025-B02,N,44,"#239, Ward 4, Belagavi Dist",,Kumar,05/04/2025,07/05/2025,Dropped
+SKL49663,Vijaya Lakshmi Kumari Varma,,04-07-99,  8281007498 ,,II PUC,IT-ITES,ITS-2023-B23,Y,90,"#247, Main Road, Sira, Tumkur",,,01/06/2023,01/12/2023,Completed
+SKL32145,Srinivas Goud,Male,05-05-01,7625381403,,B.Sc,Retail,RET-2024-B13,Y,95,"#39, Ward 4, T Narasipura, Mysuru",,,01/07/2024,01/11/2024,Completed
+SKL92553,Prasad,Male,2003-10-19,092485-99317,, 10th  ,Retail,RET-2023-B27,N,60,"#303, Main Road, Maddur, Mandya",,,01/08/2023,10/09/2023,Dropped
+ SKL51968  ,Deepak ,,24-07-97,086408-58588,,Graduate,Beauty & Wellness,BNW-2025-B11,N,,"#111, 2nd Cross, Kengere, Bangalore Dist",,,2025-02-01,,Ongoing
+SKL81777,Neethu Devi Kurian,Female,07-09-05,7206591004,,9th,Tailoring,TLR-2023-B29,N,29,"#321, Temple Street, Anekal, Bengaluru Urban",,Joseph,01/04/2023,02-06-2023,Dropped
+SKL82356,Vignesh,Male,2008-04-03,,,10th,Healthcare Assistant,HCA-2025-B05,N,,"#376, 2nd Cross, Kittur, Belagavi Dist",,Arumugam,01/05/2025,,Ongoing
+SKL22497,Balaji,Male,1999-03-10,6898809320,,PUC,Beauty & Wellness,BNW-2023-B09,N,34,"#100, Ward 4, Bilikere, Mysore Dist",,,01/12/2023,12/03/2024,Dropped
+SKL43547,Suresh  Poojary,,18-07-01,6755253912,,SSLC,Tailoring,TLR-2023-B15,Y,69,"#55, Main Road, Srinivaspur, Kolar Dist",,,01/08/2023,01/02/2024,Completed
+SKL85527,Shalini Verma,Female,2006-08-31,9003375229,shaliniverma29@example.com,SSLC,Tailoring,TLR-2023-B21,Y,64,"#176, Temple Street, Nandi, Chikkaballapura",009737602787,Ramesh Kumar,2023-11-01,01-05-2024,Completed
+SKL42502,Amit  P.,Male,11-04-02,7524392295,,10th,Retail,RET-2025-B14,N,,"#234, 2nd Cross, Hosakote, Bangalore Urban Dist",,,01-03-2025,,Ongoing
+SKL60830,Satish Rao,Male,2008-06-27,6947188806,,SSLC,Hospitality,HOS-2025-B07,N,43,"#26, 2nd Cross, Tiptur, Tumakuru",,Raghavaiah,10/04/2025,29/06/2025,Dropped
+SKL33132,Ravi  Teja Kumar Naidu,Male,2006-08-18,9290037247,,SSLC,Healthcare Assistant,HCA-2023-B07,Y,93,"#310, 2nd Cross, Srinivaspur, Kolar Dist",,Malakondaiah Naidu,01/10/2023,01/03/2024,Completed
+SKL28293,Arshad Hussain,Male,2006-08-04,086125-79812,arshadhussain801@example.com,10th Pass,Electrician,ELE-2024-B01,Y,85,"#154, Ward 4, Nanjangud, Mysuru Dist",,Imtiyaz Ahmed,01/04/2024,01/09/2024,Completed
+SKL87448,S Selvi,Female,08-06-00,7563114021,selvis52@mail.example.org,PUC,Hospitality,HOS-2024-B15,Y,65,"#134, Ward 4, Bangarpet, Kolar",,,2024-09-01,01/02/2025,Completed
+SKL19394,N Mohan,Male,11-04-06,8009380834,mohankumar471@example.in,SSLC,Retail,RET-2023-B08,Y,58,"#397, Temple Street, Yelahanka, Bengaluru Urban Dist",007812893323,Ningappa Kumar,01/02/2023,01/05/2023,Completed
+SKL84606,Rukhsar  Shariff,Female,2002-03-10,7022099417,rukhsarshariff435@example.com,10th Pass,Healthcare Assistant,HCA-2025-B13,N,,"#323, Temple Street, Yelahanka, Bengaluru Urban Dist",,,01-03-2025,,Ongoing
+SKL39563,Ravi Teja,Male,2004-04-22,7406511747,,ITI,Logistics,LOG-2023-B26, N  ,60,"#48, Ward 4, Hosakote, Bengaluru Urban",,,01/04/2023,01/07/2023,Completed
+SKL14131,Kum. Deepa,Female,2008-06-10,073804-53478,deepakumar789@example.com,10th,IT-ITES,ITS-2025-B19,Y,86,"#272, Temple Street, Kolar",0021 2610 9061,Shivalingaiah,10/06/2025,25/06/2025,Completed
+SKL49109,Tejas Kumar Murthy,Male,11-05-95,8702409398,tejasmurthy609@example.com,ITI,Tailoring,TLR-2024-B16,Y,61,"#217, Near Bus Stand, Pandavapura, Mandya",,,01/03/2024,01/06/2024,Completed
+SKL26107,Shri  Sachin Swamy,Male,24-06-00,075574-90857,sachinswamy910@example.in,SSLC,Electrician, ELE-2025-B21  ,N,,"#38, Temple Street, Jayapura, Mysore Dist",0071 5564 8964,,01/03/2025,,Ongoing
+SKL14376,Usha Swamy,Female,2005-04-24,7469631815,,ITI,Electrician,ELE-2023-B26,N,28,"#252, Temple Street, Kyalanur, Kolar Dist",,Boregowda Swamy,01-02-2023,22-02-2023,Dropped
+SKL97844,Naveen Kumar,Male,22-06-05,6142156345,,PUC,Healthcare Assistant,HCA-2024-B12,Y,81,"#207, 2nd Cross, Hebbagodi, Bengaluru Urban",,,01/10/2024,01/02/2025,Completed
+SKL27770,Kavya,Female,05-05-08,9015422709,,10th,Hospitality,HOS-2025-B02,N,,"#135, Temple Street, Huthur, Kolar Dist",,S/o Karuppusamy,01/03/2025,,Ongoing
+SKL44189,C Ragavendra, Male  ,1997-05-27,  6825624728 ,, 12th  ,IT-ITES,ITS-2024-B21,Y,73,"#385, 2nd Cross, Jigani, Bengaluru Urban Dist",,,01/03/2024,01/09/2024,Completed
+SKL44502,Naveen Kumar,Male, 2006  ,9620627244,,SSLC,Logistics,LOG-2024-B05,N,84,"#320, Ward 4, Jayapura, Mysuru Dist",0099 6745 0716,,01/10/2024,01/01/2025,Completed
+SKL33714,Bhavani C,Female,12-12-06,074594-08593,bhavaniyadav494@mail.example.org,SSLC,Beauty & Wellness,BNW-2023-B17,Y,78,"#16, 2nd Cross, Malavalli, Mandya Dist",,Chinnaiah,15/04/2023,2023-07-15,Completed
+SKL34849,Shruthi B,Female,06-05-07,8076557374,,SSLC,Retail,RET-2024-B02,Y,95," #299, Ward 4, Koppa, Mandya  ",,Boregowda Hegde,01/08/2024,01-12-2024,Completed
+SKL43308,Senthil K,Male,01-11-03,7890171063,,12th,Logistics,LOG-2023-B25,Y,60,"#400, Main Road, Malur, Kolar Dist",,,2023-03-01,01/09/2023,Completed
+SKL45424,Pavan Rao,Male,02-01-06,8159324269,,SSLC,Healthcare Assistant,HCA-2023-B28,Y,63,"#117, Temple Street, Varuna, Mysuru",,Govindaraju,01/03/2023,01/06/2023,Completed
+SKL38575,Gowda R.,Female,24 yrs,6588704919,roopagowda117@mail.example.org,12th,Tailoring,TLR-2025-B11,N,,"#370, Near Bus Stand, Bilikere, Mysuru",,,01-05-2025,,Ongoing
+SKL65190,P Dinesh,Male,2006-03-17,+91 77880 33183,,10th,Beauty & Wellness,BNW-2023-B17,Y,67,"#64, Temple Street, Chikkaballapura Dist",000470130376,,01-04-2023,01-10-2023,Completed
+SKL10665,Rekha Nair,Female,11-09-03,6258284889,,BCA,Retail,RET-2025-B05,N,,"#399, Main Road, Sira, Tumkur Dist",007094195724,,01-04-2025,,Ongoing
+SKL70936,Nisha Singh,Female,2008-04-20,060255-50193,,10th Pass,Logistics,LOG-2025-B24,Y,75,"#360, Temple Street, Yelahanka, Bengaluru Urban Dist",,Ramesh Kumar,20-04-2025,25-06-2025,Completed
+SKL33988,O Nandini,Female,07-12-05,8242867855,nandinimurthy704@mail.example.org,10th,IT-ITES,ITS-2024-B26,Y,58,"#337, Temple Street, Sarjapur, Bangalore",000799345651,,01/04/2024,01/07/2024,Completed
+SKL25103,Bhagya Kumari Achar,Female,2000-06-02,9997984315,bhagyaachar497@mail.example.org,12th,Beauty & Wellness,BNW-2025-B13,N,,"#105, Temple Street, Vemagal, Kolar Dist",,,01/03/2025,,Ongoing
+SKL99999,Nagendra S,Male,1994-09-16,8704284850,,10th,Logistics,LOG-2025-B19,N,,"#289, Main Road, Attibele, Bangalore",,,2025-02-01,, Ongoing  
+SKL33711,P Satish, Male  ,2006-04-18,+91 69326 94464,satishrao21@example.com,9th,Hospitality, HOS-2024-B07  ,Y,94,"#93, Ward 4, Chikodi, Belgaum",,,01/07/2024,01-12-2024,Completed
+SKL59996,Ms Rinki,Female,05-09-03,6635673577,,PUC,Retail,RET-2024-B19,Y,87,"#67, Near Bus Stand, Tiptur, Tumakuru",,,01/03/2024,01/08/2024,Completed
+SKL38115,Mallikarjun Shetty,Male,28-08-06,8088885037,mallikarjunshetty939@mail.example.org,PUC, IT-ITES  ,ITS-2024-B15,Y,79,"#10, 2nd Cross, Gubbi, Tumakuru Dist",0041 8084 8296,,01/11/2024,01/04/2025,Completed
+SKL45779,Asha,Female,18-02-06,9449132023,ashakumar863@mail.example.org,SSLC,Logistics, LOG-2023-B29  ,Y,73,"#243, Ward 4, Bilikere, Mysuru",0006 5413 9074,Hanmanthappa Kumar,01/11/2023,01/05/2024,Completed
+,,,,,,,,,,,,,,,,
+SKL52682,Yashoda Naik,Female,2006-06-03,+91 70151 49777,yashodanaik916@example.com,10th,Tailoring,TLR-2023-B23,Y,68,"#261, Ward 4, Srinivaspur, Kolar",,Honnappa,01/08/2023,01/12/2023,Completed
+SKL92901,Mahendra Yadav,Male,13-05-96,8185899002,,Diploma (Mech),Beauty & Wellness,BNW-2024-B29,N,75,"#97, Temple Street, Athani, Belagavi Dist",000697775323,,01/08/2024,01/01/2025,Completed
+SKL83483,Mohammed Imran Pasha,Male,11-03-07,+91 93448 36567,,SSLC,Electrician,ELE-2023-B08,N,80,"#248, 2nd Cross, Gubbi, Tumakuru Dist",,Liaykath Ali,01/06/2023,01-12-2023,Completed
+ SKL10882  ,Reddy Jyothi,Female,2005-11-29,9927703893,,SSLC,IT-ITES,ITS-2024-B12,Y,90,"#143, Ward 4, Varuna, Mysuru Dist",,,01/05/2024,01/08/2024,Completed
+,,,,,,,,,,,,,,,,
+SKL13254,SURESH M,Male,2006-11-25,,sureshswamy919@example.in,SSLC, Tailoring  ,TLR-2023-B10,Y,74,"#126, Main Road, Hebbur, Tumakuru",004749079232,Muniyappa,01/05/2023,01/11/2023,Completed
+ SKL55936  ,Mohammed Irfan S.,Male,1999-09-01,7238794026,,10th,Beauty & Wellness,BNW-2023-B17,Y,59,"#25, 2nd Cross, Kunigal, Tumakuru Dist",008585218625,,01/05/2023,01/09/2023,Completed
+SKL37162,Usah Achar, Female  ,28-03-05,6213621178,ushaachar115@example.com,10th,Healthcare Assistant,HCA-2023-B28,N,86,"#380, Main Road, Anekal, Bengaluru Urban",,Kalappa,01/01/2023,01/07/2023,Completed
+SKL57057,RAMESH NAIK,,04-04-03,9186706632,,ITI,IT-ITES,ITS-2023-B17,Y,93,"#339, Temple Street, Peresandra, Chikkaballapura Dist",0073 4571 0717,,01/05/2023,01/09/2023,Completed
+SKL60624, Patil Spoorthi Kumari  ,Female,2005-12-17,077331-07476,spoorthipatil198@example.com,SSLC,Logistics,LOG-2023-B13,Y,63,"#132, Near Bus Stand, Sidlaghatta, Chikkaballapura",,Nagappa Patil,01/05/2023,2023-11-01,Completed
+SKL56566,Anitha R,Female,2003-08-17,081275-79880,ANITHAPOOJARY772@EXAMPLE.COM,10th Pass,Tailoring,TLR-2025-B07,N,,"#10, Ward 4, Hebbagodi, Bengaluru Urban",0093 5251 2098,,01/03/2025,,Ongoing
+SKL77898,G  Gowtham, Male  ,2003-12-14,9284194474,,12th,IT-ITES,ITS-2023-B15,N,38,"#370, Near Bus Stand, Vemagal, Kolar Dist",005792321839,,01-08-2023,12/11/2023,Dropped
+SKL55766,VANI DEVI NAIK,Female,12-12-06,,,SSLC,Beauty & Wellness,BNW-2024-B14,Y,89,"#323, Temple Street, Hampapura, Mysore Dist",,Chikkanna,01/03/2024,2024-08-01,Completed
+SKL79922, Nitin Sharma  ,Male,15-08-07,6583595788,NITINSHARMA546@EXAMPLE.COM,10th Pass,Healthcare Assistant,HCA-2024-B06,N,25,"#24, Near Bus Stand, Vemagal, Kolar",,Jai Prakash Sharma,01/06/2024,19-07-2024,Dropped
+SKL82145,M VINAY,Male,2006-07-13, 9926119809  ,,ITI,Healthcare Assistant,HCA-2024-B01,Y,87,"#383, Ward 4, Nanjangud, Mysuru",,Madaiah Reddy,01/03/2024,2024-08-01,Completed
+SKL67933,Durga Chowdary, Female  ,2000-02-15,9684803163,, ITI  ,Retail,RET-2023-B05,Y,59,"#10, Temple Street, Raibag, Belgaum Dist",0012 0272 2163,,01/01/2023,01/05/2023,Completed
+SKL81284,Venkatesh R,Male,2007-01-19,7764298393,,10th Pass,Tailoring,TLR-2024-B07,Y,93,"#306, Ward 4, Hunsur, Mysuru",,Ramaiah,01/02/2024,01-08-2024,Completed
+SKL59385,T Mahesh,Male,2006-10-23,8329873401,,10th,Healthcare Assistant,HCA-2023-B25,Y,65,"#22, Temple Street, Attibele, Bengaluru Urban Dist",,Tihppeswamy,01/07/2023,01/11/2023,Completed
+SKL47044,Geetha Reddy,Female,23-05-96,8007288959,geethareddy156@mail.example.org,PUC,Beauty & Wellness,BNW-2024-B18,Y,86,"#241, 2nd Cross, Koratagere, Tumakuru Dist",,,01/12/2024,01/04/2025,Completed
+SKL73018,L Roopa,Female,2004-12-26,+91 91276 62080,roopaswamy230@example.com,SSLC,Hospitality, HOS-2024-B23  ,Y,69,"#395, 2nd Cross, Anekal, Bengaluru Urban Dist",,,01/09/2024,01/03/2025,Completed
+SKL18429,Hema Reddy,Other,2007,+91 77995 34205,,ITI,Retail,RET-2024-B21,Y,71,"#123, Temple Street, Hosaholalu, Mandya Dist",,Basavaraju Reddy,01/07/2024,01/10/2024,Completed
+SKL43045,T Kiran,Male,2004-02-09,8113328348,kiranachar368@example.com,10th,Healthcare Assistant,HCA-2025-B11,N,,"#261, Near Bus Stand, Attibele, Bengaluru Urban",,,01/05/2025,,Ongoing
+SKL91647,Manjula  Kumar,Female,25-10-05,095298-05303,,SSLC,Logistics,LOG-2024-B08,Y,59,"#245, 2nd Cross, Hosaholalu, Mandya Dist",000460510019,,01/01/2024,01/05/2024,Completed
+SKL55173,H. Divya Sri,Female,21-01-07,9178058138,divyahegde640@mail.example.org,ITI,Electrician,ELE-2024-B27,Y,85,"#230, Near Bus Stand, Hebbagodi, Bangalore Urban Dist",,Giriyappa Hegde,2024-03-01,01/08/2024,Completed
+SKL57782,Amit,Male,20-02-02,+91 98784 94771,,12th,Retail,RET-2024-B27,N,49,"#54, Near Bus Stand, Belgavi",,,01/10/2024,31-10-2024,Dropped
+SKL68745,Ramesh R,Male,2004-06-20, 8033405081  ,,10th Pass, Healthcare Assistant  ,HCA-2024-B05,Y,82,"#391, Temple Street, Belagavi Dist",,,01/05/2024,01/11/2024,Completed
+SKL82628,Vivek,Male,20 yrs,9661261395,vivekyadav662@example.com,10th,Beauty & Wellness,BNW-2025-B24,N,,"#345, Near Bus Stand, Yelahanka, Bengaluru Urban Dist",,,01-06-2025,,Ongoing
+SKL75821,Tejas,Male,01-11-00,+91 94818 75403,,PUC,Hospitality,HOS-2025-B24,N,,"#284, Near Bus Stand, Bilikere, Mysuru Dist",,,2025-04-01,,Ongoing
+SKL95246,Komal Mishra,Female,12-08-05,8153614518,,10th Pass,Healthcare Assistant,HCA-2023-B01,Y,68,"#393, Ward 4, Hosaholalu, Mandya",003218167049,Kailash Chand,01/08/2023,01/01/2024,Completed
+SKL64238,M Bharath,Male,2007-05-05,+91 77826 01877,BHARATHGOWDA899@EXAMPLE.IN,10th,Healthcare Assistant,HCA-2025-B15,N,,"#320, Temple Street, Mysuru",,Mallesh,01/04/2025,,Ongoing
+SKL26743,SUNIL KUMAR,Male,2004-04-03,9878842047,sunilkumar898@example.com, 10th Pass  ,Logistics,LOG-2023-B19,Y,72,"#150, Main Road, Hebbagodi, Bengaluru Urban",,,01/04/2023,01/10/2023,Completed
+SKL52067, Spoorthi Kumari Gowda  ,,19-06-06,9796263896,,10th,Healthcare Assistant,HCA-2023-B08,Y,71,"#107, Near Bus Stand, Sarjapura, Bengaluru Urban",0075 9933 4582,Parameshwarappa,01-08-2023,01/12/2023,Completed
+SKL30483,Mallikarjun Murthy,Male,2004-04-15,7200810014,mallikarjunmurthy546@example.com,Diploma,Hospitality,HOS-2025-B10,N,,"#121, Temple Street, Kengeri, Bengaluru Urban Dist",,,01/03/2025,,Ongoing
+ SKL71016  ,Shashank,Male,2005-06-16,6447159977,,10th,Tailoring,TLR-2024-B01,N,59,"#383, Near Bus Stand, Jayapura, Mysuru Dist",004459596140,C/o Shivalingaiah Reddy,01-02-2024,06/03/2024,Dropped
+SKL59250,Deepak,Male,12-11-98,7695255876,,SSLC,Logistics,LOG-2023-B28,Y,76,"#366, Temple Street, Yelahanka, Bengaluru Urban",,,01/03/2023,01/06/2023, Completed  
+SKL14075,Aswathy,Female,16 yrs,9055489907,,10th Pass,Tailoring,TLR-2025-B14,Y,77,"#381, Ward 4, Jayapura, Mysore Dist",,Raghawan,2025-04-08,25-06-2025,Completed
+SKL70702,K Arun,Male,1998-02-06,7270697777, arunk546@example.in  ,10th,Healthcare Assistant,HCA-2023-B08,Y,67,"#291, Near Bus Stand, Athani, Belgavi",,,2023-12-01,01/03/2024,Completed
+SKL82918,Kaya,Female,2002-02-20,8072962901,,I PUC,Tailoring,TLR-2025-B19,N,,"#79, Ward 4, Keragodu, Mandya Dist",,,01/03/2025,,Ongoing
+SKL15715,Manu,Male,22 yrs,9825463059,,II PUC,IT-ITES,ITS-2025-B27,N,,"#236, Near Bus Stand, Kittur, Belgaum Dist",008104636320,,01/05/2025,,Ongoing
+SKL90842,D. Prasad,Male,2006-04-30,6536597268,,10th,Tailoring,TLR-2023-B01,N,75,"#289, Main Road, Srinivaspur, Kolar Dist",,Gopl Krishna Prasad,2023-05-01,01/11/2023,Completed
+SKL20739,Swamy Suresh,Male,05-11-01,6672386656,,10th,Healthcare Assistant,HCA-2023-B10,Y,59,"#176, Temple Street, Attibele, Bengaluru Urban Dist",,,01/03/2023,2023-08-01,Completed
+SKL75761,R Yogesh,Male,1995-10-30,084098-52177,yogeshshetty868@mail.example.org,12th,Logistics,LOG-2025-B30,N,,"#298, Main Road, Bannur, Mysuru",,,01/05/2025,,Ongoing
+SKL12695,Divya R,Female,22-09-07,8661340475,divyaachar694@example.in,10th,Logistics,LOG-2024-B10,Y,85,"#178, Temple Street, Chintamani, Chikballapur Dist",,Rangaswamy,01/11/2024,01/04/2025,Completed
+SKL28584,Shashank Kumar,Male,12-10-05,6948962980,shashankkumar309@example.in,I PUC,Electrician,ELE-2024-B25,Y,83,"#141, Temple Street, Kittur, Belagavi",,,01-11-2024,01/05/2025,Completed
+SKL75907,Girish M,Male,1995-09-13,  9069906494 ,GIRISHHEGDE464@EXAMPLE.IN, 9th  ,Tailoring,TLR-2023-B27,Y,89,"#176, Main Road, Bangalore Urban",007667400184,,01/05/2023,01/11/2023,Completed
+SKL87904,Mahesh,Male,04-05-05,6353425556,maheshhegde420@example.in,SSLC,Logistics,LOG-2024-B15,Y,71," #159, Ward 4, Yelahanka, Blore Dist  ",,,01-08-2024,01/11/2024,Completed
+SKL62993,K Nithya,Female,2005-06-17,6893016368,,ITI,IT-ITES,ITS-2023-B22,N,20,"#192, Main Road, Gokak, Belagavi",,Krishnan,2023-01-01,13/04/2023,Dropped
+SKL44925,Farheen Pasha,Female,25-03-98,9880848207,,B.Sc,Electrician,ELE-2023-B15,Y,63,"#38, 2nd Cross, Nandi, Chikkaballapura Dist",,,01/01/2023,01/06/2023,Completed
+SKL17675,G Yogesh,Male,2005-07-06,9958819468,,10th Pass,Beauty & Wellness,BNW-2023-B07,N,57,"#54, Near Bus Stand, Kittur, Belgaum Dist",,Giriyappa,01/04/2023,05/05/2023,Dropped
+SKL76930,Pradeep,Male,2007-11-13,7136757266, pradeepvarma919@mail.example.org  ,SSLC,Beauty & Wellness,BNW-2024-B22,N,44,"#84, 2nd Cross, Keragodu, Mandya Dist",,C/o Jagannadham,01/11/2024,22/11/2024,Dropped
+SKL43508,Anusha Nair,Female,08-09-00,9.17468E+11,,II PUC,Hospitality,HOS-2025-B04,N,," #312, Ward 4, Chikkaballapur Dist  ",,,01-06-2025,,Ongoing
+SKL64612,Santosh Kumar,Male,2007-12-30,7517087165,,10th Pass,IT-ITES,ITS-2024-B24,Y,62,"#5, Ward 4, Yelahanka, Bengaluru",,Gangadhar Rao,01/11/2024,01/03/2025,Completed
+SKL91830,Fathima Hussain,Female,2006-05-29,+91 88387 50077,,10th,Electrician, ELE-2024-B12  ,Y,84,"#53, Near Bus Stand, Maddur, Mandya",,Hafeez Khan,01/05/2024,01/09/2024,Completed
+SKL69258,Heena Baig,Female,04-07-06,7779758870,,SSLC,Retail,RET-2024-B05,Y,86,"#140, Near Bus Stand, Bilikere, Mysuru",008292379259,Nazeer Ahmed,01-04-2024,01/08/2024,Completed
+SKL81539,Balaji P,Male,2003-02-04,6360084380,,10th Pass,IT-ITES,ITS-2025-B13,N,,"#235, Ward 4, Koratagere, Tumkuru Dist",,,01/04/2025,,Ongoing
+SKL35114,Pallavi Murthy,Female,1994-10-09,091702-00555,pallavimurthy908@example.com,10th Pass,Electrician,ELE-2025-B15,N,,"#310, Main Road, Sarjapura, Bengaluru Urban Dist",,,01/02/2025,,Ongoing
+SKL71700,Zainab Hussain,,07-07-05,6789078695,,10th Pass,Logistics,LOG-2023-B23,Y,68,"#229, Main Road, Sira, Tumakuru",,Tajuddin Hussain,01/04/2023,01/07/2023,Completed
+SKL70997,Vinay Devi Naik,Other,2006-10-12,+91 76680 63992,,ITI,IT-ITES,ITS-2025-B10,N,,"#190, 2nd Cross, Koratagere, Tumakuru",,,2025-02-01,,Ongoing
+ SKL84041  ,Sunil,Male,28-02-04,8928223312,sunilsingh274@mail.example.org,SSLC,Logistics,LOG-2025-B27,N,,"#367, Ward 4, Athani, Belagavi",,,01-02-2025,,Ongoing
+SKL42289,Balaji,Male,19-12-05,6993567895,,10th Pass,Beauty & Wellness,BNW-2023-B08, Y  ,75,"#127, Near Bus Stand, Hosakote, Bangalore Urban Dist",,Kaliappan,01/08/2023,01/12/2023,Completed
+SKL54417,Divya,Female,08-04-02,+91 75588 23481,,II PUC,Logistics,LOG-2025-B23,N,,"#6, Main Road, Kora, Tumakuru Dist",,,01/03/2025,,Ongoing
+SKL47871,T  Lakshmi Devi,Female,01-05-99,6050524383,lakshmirao511@example.in,B.Com,Tailoring,TLR-2024-B13,Y,74,"#42, Ward 4, Attibele, Bengaluru Urban Dist",,,2024-09-01,01-01-2025,Completed
+SKL58711,Kum. T Lakshmi Devi,Female,11-04-07,6907499216,lakshmiyadav815@example.in,10th,Beauty & Wellness,BNW-2024-B09,Y,66," #391, Near Bus Stand, Malavalli, Mandya Dist  ",0040 1398 8784,Tirupataiah Yadav,01/08/2024,01-01-2025,Completed
+SKL66458,S Satish,Male,22-12-06,6703793061,,SSLC,Healthcare Assistant,HCA-2024-B25, Y  ,73,"#170, 2nd Cross, Kengeri, Bengaluru Urban Dist",,Satyanarayana,01/05/2024,01/09/2024,Completed
+SKL59691,Kiran Raj Patil,Male,06-06-02,9529905367,kiranpatil856@example.com,PUC,Tailoring,TLR-2025-B22,N,,"#80, Near Bus Stand, Jigani, Bengaluru Urban Dist",,,01-05-2025,,Ongoing
+SKL77501,Prasanna Shetty,Female,2003-09-17,7135124859,,10th,Logistics,LOG-2025-B29, N  ,,"#279, Ward 4, Gokaak, Belgavi",,,01/06/2025,,Ongoing
+SKL12192,Priyanka Mishra,Female,30-04-08,7602850071,priyankamishra440@example.in,SSLC,Retail,RET-2024-B11,Y,59,"#155, 2nd Cross, Mandikal, Chikkaballapur Dist",,Dinesh Chandra Mishra,01/07/2024,01-01-2025,Completed
+SKL45340,Javed Prasad Baig,Male,2008-01-08,8920548944,,10th,Hospitality,HOS-2025-B23,N,,"#203, Near Bus Stand, Raibag, Belagavi Dist",, Hafeez Khan  ,01/03/2025,,Ongoing
+SKL46251,Asha Hegde,Female,20-02-06,9376764973,ashahegde915@mail.example.org,II PUC,Logistics,LOG-2025-B03,N,,"#396, Ward 4, Nittur, Tumkur",,,01/06/2025,,Ongoing
+SKL22917,Mahesh, Male  ,2003-02-18,9855971189,,10th Pass,Healthcare Assistant,HCA-2023-B30,Y,64,"#265, Temple Street, Nittur, Tumakuru",,,01/12/2023,01-04-2024,Completed
+SKL66630, PRIYA S  ,Female,22 yrs,8277752259,priyas145@mail.example.org,12th,IT-ITES,ITS-2024-B18,Y,95,"#236, 2nd Cross, Jigani, Bangalore",,,01/09/2024,01/02/2025,Completed
+SKL26769,Harini  Sri Rao, Female  ,20-08-06, +91 66926 00542  ,,10th,IT-ITES,ITS-2023-B11,Y,64,"#131, Ward 4, Jigani, Bengaluru Urban",007408851744,Muniyappa Rao,2023-12-01,01/05/2024,Completed
+SKL90288,Kavya,Female,07-02-06,+91 66177 99890,kavyakurian779@example.com,ITI,Hospitality,HOS-2023-B16,Y,66,"#255, Near Bus Stand, Nittur, Tumakuru",,,01/07/2023,01/10/2023,Completed
+SKL20698,Tejas Reddy,Male,2000-09-12,+91 84414 42942,,10th Pass,Retail, RET-2023-B02  ,Y,92,"#256, Ward 4, Nandi, Chikkaballapura Dist",,,01/03/2023,01-08-2023,Completed
+SKL95377,R Rajesh,Male,26-10-07,6662965863,,10th Pass,Logistics,LOG-2024-B06,N,84,"#252, 2nd Cross, Kengere, Bengaluru",,Rajagopal,01/09/2024,01/01/2025,Completed
+SKL56414,Kum. E Vidya,Female,30-05-07,9272581225,vidyarao982@example.in,10th Pass,Tailoring,TLR-2025-B30,N,,"#75, Ward 4, Pandavapura, Mandya",,Eshwarappa,01/04/2025,,Ongoing
+SKL57278,Sunil Mishra,,2008,7524693604,,SSLC,IT-ITES,ITS-2025-B24,N,,"#57, 2nd Cross, Mandikal, Chikballapur", 009904019395  ,Uday Bhan,01/05/2025,,Ongoing
+SKL50127,Shibu Prasad Thomas,Male,1994-12-17,8243198392,,Diploma,Electrician,ELE-2025-B06,N,,"#148, Near Bus Stand, Hosakote, Bengaluru Urban",0024 4574 3425,,01/03/2025,,Ongoing
+SKL62331,Padma S,Female,2006-05-09,9117887505,,10th, Retail  ,RET-2023-B13,Y,94,"#177, Main Road, Jigani, Bengaluru Urban Dist",003025958885,Satyanarayana,01/06/2023,01/11/2023,Completed
+SKL73510,Prabhu T,Male,26-02-06, 7974260855  ,prabhut680@example.in,SSLC,Electrician,ELE-2023-B11,Y,94,"#11, Near Bus Stand, Pandavapura, Mandya Dist",0059 9143 5395,Thangaraj,01/04/2023,01/09/2023,Completed
+SKL96172,SURESH,Male,2005-01-22,7390605636,,10th Pass,Retail,RET-2024-B28,Y,60,"#154, Near Bus Stand, Yelahanka, Bengaluru Urban",,,01/04/2024,01/07/2024,Completed
+SKL55029,Ajay Verma,Male,2000-06-03,6560587905,,10th,Beauty & Wellness,BNW-2025-B10,N,,"#263, Main Road, Kunigal, Tumakuru Dist",002918440900,,01/02/2025,,Ongoing
+SKL89928,M RAMYA SRI,Female,10-01-99,6533401647,,SSLC,Healthcare Assistant,HCA-2025-B18,N,,"#154, Temple Street, Gokak, Belgaum Dist",,,01/06/2025,,Ongoing
+SKL17391,Master L Ravi,Male,2007-12-28,8019177987,,SSLC,Logistics,LOG-2024-B12,Y,85,"#321, Ward 4, Sidlaghatta, Chikkaballapur Dist",004700622501,Lingaraju,01/08/2024,01-01-2025,Completed
+SKL13216,Pooja,Female,03-04-04,6748909239,,10th Pass,Hospitality,HOS-2023-B14,N,61,"#158, 2nd Cross, Sarjapur, Bangalore Urban Dist",0004 4707 0660,,2023-01-01,01/04/2023,Completed
+SKL48502,Master Ravi H,Male,2006-01-08,8997430878,,10th Pass,Beauty & Wellness,BNW-2024-B02,Y,91,"#183, Near Bus Stand, Kyalanur, Kolar Dist",,Hanumanthappa,01-01-2024,01/07/2024,Completed
+SKL12533,Rekha N,Female,2005-06-19,9398311259,,12th,Healthcare Assistant,HCA-2025-B10,N,," #311, Temple Street, Raibag, Belgavi  ",0018 9870 1624,,01/04/2025,,Ongoing
+SKL74558,PRAKASH,Male,20-06-07,6421756247,praveenachar73@example.in,10th Pass,Healthcare Assistant,HCA-2024-B01,N,89,"#106, Near Bus Stand, Malavalli, Mandya",,Nagappa,01/11/2024,01/03/2025,Completed
+SKL67841,D Lakshmi,Female,2007-01-08,6597662084,lakshmishetty15@example.com,SSLC,Hospitality,HOS-2024-B24,Y,90,"#78, Temple Street, Tiptur, Tumakuru",,Devaraju,01/03/2024,2024-07-01,Completed
+SKL29098,Mallikarjun,Male,2006-03-25,8027439391,,SSLC,Beauty & Wellness,BNW-2024-B18,N,49,"#310, Near Bus Stand, Besagarahalli, Mandya Dist",0065 4594 8062,Nagappa Rao,01/02/2024,10-05-2024,Dropped
+SKL50079,Bhavani Sri Naidu,Female,20-10-00,8627420522,,10th,Beauty & Wellness,BNW-2023-B02,N,59,"#355, Temple Street, Anekal, Bengaluru Urban",,,01/09/2023,28/09/2023,Dropped
+SKL16531,D Mahesh,Male,2001-09-11,7409888661,,PUC,IT-ITES,ITS-2024-B06,Y,89,"#9, 2nd Cross, Hosaholalu, Mandya",,,01/07/2024,01/10/2024,Completed
+ SKL29139  ,Karthik Prasad Gowda,Male,31-01-07,9619953056,,SSLC,Logistics,LOG-2024-B13,Y,80,"#76, 2nd Cross, Hosakote, Bangalore Urban",,Veerabhadrappa Gowda,2024-02-01,01/06/2024,Completed
+SKL40751,Lakshmi,Female,2007-02-09,7037360014,lakshmirao955@example.com,ITI,Logistics,LOG-2025-B15,N,,"#128, 2nd Cross, Nandi, Chikkaballapura",0029 1420 4179,Yadagiri Rao,01-02-2025,,Ongoing
+SKL69402,Naveen Kumar B,Male,03-11-97,6919177019,,10th Pass,Logistics,LOG-2023-B02,Y,55,"#216, Temple Street, Kengeri, Bengaluru Dist",,,01-03-2023,01/06/2023,Completed
+SKL20125,Ramesh Patil,Male,2005-12-21,8478532057,,SSLC,Hospitality,HOS-2024-B25,Y,67,"#398, Ward 4, Hebbagodi, Bangalore Urban Dist",007598248132,,01/01/2024,01/06/2024,Completed
+ SKL79412  ,Deepa Kumar,Female,14-09-07,9404564543,,10th, Healthcare Assistant  ,HCA-2024-B24,Y,80,"#318, Ward 4, Mysore", 0082 6512 9472  ,,01/06/2024,01/10/2024,Completed
+SKL91017,Suresh  Y,Male,03-02-07,9862748230,,SSLC,Logistics,LOG-2023-B23,N,56,"#353, 2nd Cross, Tumakuru Dist",,Yellappa Patil,01/11/2023,20/12/2023,Dropped
+SKL13715,Ilango N,Male,2000,,,ITI,Healthcare Assistant,HCA-2023-B27,Y,75,"#363, 2nd Cross, Kyalanur, Kolar Dist",,,01/03/2023,01/07/2023,Completed
+SKL12095,Balaji G,Male,2006-02-28,7942789119,,ITI, Retail  ,RET-2024-B21,Y,72,"#159, Near Bus Stand, Hebbur, Tumakuru",006345856977,,01/09/2024,01/03/2025,Completed
+SKL30630,Abhishek Mishra,Male,2004-12-24,8928870052,,SSLC,Healthcare Assistant,HCA-2023-B03,Y,85,"#193, Temple Street, Hebbur, Tumakuru",,,01/04/2023,01-09-2023,Completed
+SKL91744,Javed Pasha,Male,1996-01-16,9523777296,,10th Pass,Retail,RET-2025-B26,N,,"#41, Near Bus Stand, Gauribidanur, Chikkaballapura",008618211408,,01-06-2025,,Ongoing
+SKL48479,Kurian Biju,Male,14-10-04,9426154712,bijukurian747@example.in,Diploma, Hospitality  ,HOS-2023-B14,N,45,"#372, Near Bus Stand, Nittur, Tumakuru Dist",,,01/07/2023,2023-09-28,Dropped
+SKL33441,Pavan Kumar Patil,Male,20 yrs,8613960475,,12th,Healthcare Assistant,HCA-2024-B11,Y,67,"#233, Ward 4, Hebbagodi, Bengaluru Urban Dist",,,01/05/2024,01/11/2024,Completed
+SKL50380,Shri G Ravi,Male,20-07-06,9.17958E+11,ravipatil630@example.in,PUC,IT-ITES,ITS-2024-B23,Y,63,"#342, Near Bus Stand, Yelahanka, Blore",0009 2771 4004,,01/08/2024,01-02-2025,Completed
+SKL51117,Rekha A,Female,2006-06-06,7623167501,rekhagowda908@example.in,10th Pass,Tailoring,TLR-2023-B11,Y,85,"#211, Near Bus Stand, T Narasipura, Mysuru Dist",0016 4201 1808,Annaiah Gowda,2023-06-01,2023-09-01,Completed
+SKL96331,Kavitha Murthy,Female,2006-11-27,7817984276,,SSLC,Healthcare Assistant,HCA-2024-B03,Y,56,"#232, 2nd Cross, Tumkur",,Madaiah,01/07/2024,01/12/2024,Completed
+SKL28079,Satish O,Male,2002-04-30,6969412352,,ITI,Logistics,LOG-2023-B13,N,58,"#164, 2nd Cross, Malur, Kolar",,,01-09-2023,16/10/2023,Dropped
+SKL66016,Vignesh K,Male,14-12-07,8443721326,vigneshk500@mail.example.org,SSLC,Beauty & Wellness,BNW-2024-B07,N,39," #381, Temple Street, Hebbur, Tumakuru  ",,Karuppusamy,01-10-2024,03/01/2025,Dropped
+SKL71330,R Arun,Male,2006-07-01,7097646531,,10th Pass,Retail,RET-2023-B12,N,70,"#105, Main Road, Khanapur, Belagavi Dist",,Rajagopal,01/10/2023,01/01/2024,Completed
+SKL79346,Sridhar S,Male,14-07-95,8100953855,sridharchowdary349@example.com,10th,Retail,RET-2024-B19,N,68,"#110, Main Road, Attibele, Bengaluru Urban Dist",,,01-09-2024,01/01/2025,Completed
+SKL39648,Senthil K,Male,2004-10-03,7373379121,senthilk983@example.com,ITI,IT-ITES,ITS-2024-B25,Y,91,"#340, Ward 4, Koratagere, Tumakuru",,,01/03/2024,2024-08-01,Completed
+SKL91121,Sonam Sharma,Female,17-05-05,6257481532,sonamsharma650@example.com,ITI,Logistics,LOG-2023-B13,Y,67,"#345, Ward 4, Mandya",,Dinesh Chandra,01/03/2023,01-06-2023,Completed
+SKL33701,Padma S,Female,1998-02-03,7378870584,,ITI,Logistics,LOG-2025-B10,N,,"#394, Main Road, Tiptur, Tumakuru Dist",,,2025-02-01,,Ongoing
+SKL92184,K Deepa,Female,07-10-00,  8431246740 ,,10th,IT-ITES,ITS-2024-B06,Y,86,"#21, Near Bus Stand, Hosakote, Bengaluru Urban Dist",,,01/06/2024,01-11-2024,Completed
+ SKL81732  ,Jagadish R,Male,28-05-06,8378241195,,10th,IT-ITES,ITS-2023-B12,Y,82,"#117, Temple Street, Gudibande, Chikkaballapura",,Rajanna,01/11/2023,01/03/2024,Completed
+SKL25868,C Vidya,Female,2005-04-27,6388532088,vidyanaik967@example.in,SSLC,Hospitality,HOS-2023-B09,Y,87,"#372, 2nd Cross, Jigani, Bengaluru Urban",,Chandrappa,01-04-2023,01/10/2023, Completed  
+SKL25413,Sachin T,Male,1998-11-21,9464676478,,PUC,Healthcare Assistant,HCA-2024-B08,Y,89,"#39, Temple Street, Hosakote, Bengaluru Urban",,,01/10/2024,01-02-2025,Completed
+SKL46491,Madhavi Warma,Female,22-04-01,9202035210,madhavivarma985@example.com,10th Pass,Retail,RET-2024-B24,Y,70,"#112, Main Road, Hosakote, Bengaluru Urban Dist",004681389331,,01/08/2024,01-01-2025,Completed
+,,,,,,,,,,,,,,,,
+SKL37928,JINCY PILLAI,Female,2006-12-15,+91 69170 24236,,10th Pass,IT-ITES,ITS-2024-B20,Y,58,"#268, 2nd Cross, Mulbagal, Kolar Dist",,Unnikrishnan Pillai,01-07-2024,01/12/2024,Completed
+SKL78496,Sunita Mishra,Female,2003-04-18,8644149300,sunitamishra841@example.in,SSLC,Healthcare Assistant,HCA-2023-B28,Y,68,"#196, Main Road, Malavalli, Mandya Dist",,,01-07-2023,01/01/2024,Completed
+SKL58440,Harish Shetty, Male  ,12-11-04,6239597815,harishshetty54@example.com,10th Pass,Retail,RET-2023-B18,Y,77,"#75, Temple Street, Hukkeri, Belagavi",0056 8977 9036,,01-03-2023,01/06/2023,Completed
+SKL14548,Kiran,Female,2005-02-18,8535777785,,10th Pass,Logistics,LOG-2023-B09,N,88,"#362, Temple Street, Hunsur, Mysuru",,Naresh Kumar Prasad,01/02/2023,2023-05-01,Completed
+SKL69601,JAGADISH G,Male,2007-02-09,9.16218E+11,,SSLC,Retail, RET-2023-B07  ,N,47,"#232, Main Road, Attibele, Bangalore",,Gurusiddappa,01/08/2023,04/11/2023,Dropped
+SKL53847,Sreejith,Male,2008-05-12,7132940275,,10th Pass,Hospitality,HOS-2024-B15,Y,59,"#300, Near Bus Stand, Kolar",,Varghese Kurian,01/11/2024,01/03/2025,Completed
+SKL49581,S Shashank,Male,08-02-00,7222232601,,PUC,IT-ITES,ITS-2024-B03,N,87,"#383, Near Bus Stand, Malur, Kolar Dist",,,01/08/2024,01/01/2025,Completed
+SKL40445,Neha Yadav,Female,2004-12-24,,nehayadav193@mail.example.org,12th,IT-ITES,ITS-2023-B02,Y,55,"#387, Temple Street, Gauribidanur, Chikkaballapura",,,2023-02-01,01/05/2023,Completed
+SKL65061,S Hema,Female,29-07-03,7567974631,,PUC,Tailoring,TLR-2024-B20,Y,76,"#279, Near Bus Stand, Bengaluru Urban",,,01/09/2024,01/03/2025,Completed
+SKL45115,Pooja,Female,09-04-08,6864598219,,10th,IT-ITES,ITS-2025-B23,N,,"#221, Temple Street, Varuna, Mysuru",,Gangadhar Naik,01/05/2025,,Ongoing
+SKL29142,Nayana,Female,02-09-07,7972484396,, 10th Pass  ,Retail,RET-2024-B06,N,56,"#52, Main Road, Bengaluru Urban",,PUTTASWAMY ACHAR,01-11-2024,20/12/2024,Dropped
+SKL35990, Lokeesh Reddy  ,Male,1997,8007288959,lokeshreddy990@example.com,PUC,IT-ITES,ITS-2025-B14,N,,"#209, Main Road, Koratagere, Tumkur",,,01-02-2025,,Ongoing
+SKL84779,Spoorthi K,Female,2003-07-06,7469649289,,10th Pass,Retail,RET-2024-B28,Y,60,"#271, Ward 4, Jigani, Bengaluru Urban",,,01/01/2024,01/06/2024,Completed
+SKL82072, Ravi Kumar Prasad Sharma  ,Male,03-07-07,072438-39889,, 10th Pass  ,IT-ITES,ITS-2024-B19,Y,56,"#65, 2nd Cross, Peresandra, Chikkaballapura Dist",,Satish Chandra,01/09/2024,01/12/2024,Completed
+SKL80493,Prasad Naidu,Male,2006-03-15,7417609713,,10th,Tailoring, TLR-2023-B26  ,Y,61,"#251, Near Bus Stand, Attibele, Bengaluru Urban Dist",,Obulesu,2023-09-01,01/12/2023,Completed
+SKL54940,Amit Mishra,Male,2007-12-28,8644710606,amitmishra388@example.in,10th,Retail,RET-2025-B01,N,,"#53, Near Bus Stand, Yelahanka, Bengaluru Urban Dist",007042086647,Bhagwan Das Mishra,01-05-2025,,Ongoing
+SKL71398,Hema G,Female,17 yrs,9493834162,,SSLC,IT-ITES,ITS-2024-B14,Y,66,"#217, Near Bus Stand, Nandi, Chikballapur Dist",,Govindaraju Kumar,01/12/2024,01/04/2025,Completed
+SKL28703,Anand D,Male,2005-07-31,7874402913,anandpatil156@example.in,SSLC,Hospitality,HOS-2023-B25,N,66,"#166, Ward 4, Mulbagilu, Kolar Dist",,Dyaavappa,01/07/2023,01/10/2023,Completed
+SKL97229,Sowmya Achar,Female,2005-05-02,9112580443,,SSLC,Hospitality,HOS-2024-B23,Y,81,"#311, Temple Street, Gokak, Belagavi",,,01/05/2024,01/09/2024,Completed
+SKL79896,Yaashoda Devi Rao,Female,26-07-06,9263445565,,SSLC,Tailoring,TLR-2024-B10,Y,83,"#270, Temple Street, Anekal, Bengaluru",007682584597,,01/09/2024,01/01/2025,Completed
+SKL90136,Javed Hussain,Male,2005-08-26,9777619202,,PUC,Healthcare Assistant,HCA-2024-B04,Y,64,"#160, Main Road, Kolar",,,01/02/2024,01/05/2024, Completed  
+SKL68469,,Female,2007-09-22,8661340475,divyaachar694@example.in,10th,Logistics,LOG-2024-B10,Y,85,"#178, Temple Street, Chintamani, Chikballapur Dist",,Rangaswamy,01/11/2024,01/04/2025,Completed
+SKL39204,Jagadish C,,2003-08-11,8238602050,,9th, Retail  ,RET-2025-B28,N,,"#55, 2nd Cross, Gudibande, Chikkaballapura Dist",,,01/06/2025,,Ongoing
+SKL66836,Ashok  T,Male,12-02-05,6713894778,ashokt652@mail.example.org,12th,IT-ITES,ITS-2023-B24,Y,74,"#144, Near Bus Stand, Sidlaghatta, Chikkaballapura",0094 5393 4112,,01/09/2023,01/03/2024,Completed
+SKL64521, Kiran Sri Gupta  ,Female,02-04-07,6961979797,KIRANGUPTA805@MAIL.EXAMPLE.ORG, SSLC  ,Healthcare Assistant,HCA-2024-B27,Y,59,"#55, Main Road, Srinivaspur, Kolar",,,01/05/2024,01/08/2024,Completed
+SKL56338,Bharath G,Male,04-04-06,6236242494,,SSLC,Logistics,LOG-2024-B21,Y,92,"#3, Main Road, Mulbagal, Kolar Dist",,,01/12/2024,01/03/2025,Completed
+SKL50146,Prakash,Male,2006-01-05,8899615160,ajayprasad13@example.in,SSLC,Healthcare Assistant,HCA-2023-B15,Y,82,"#217, Temple Street, Anekal, Bengaluru Urban Dist",,Ram Prasad,01/06/2023,2023-10-01,Completed
+SKL46084,Lakshmi Devi Kumari Paswan,Female,02-10-95,7510067076,LAKSHMIPASWAN925@MAIL.EXAMPLE.ORG,SSLC,Hospitality, HOS-2024-B29  ,Y,68,"#397, Ward 4, Bannur, Mysuru",,,2024-12-01,01/05/2025,Completed
+SKL84994,RESHMA PASHA,Female,25-01-05,9711801677,reshmapasha684@example.com,10th,Retail,RET-2025-B21,N,,"#37, Near Bus Stand, Shidlaghatta, Chikkaballapura",,,01-02-2025,,Ongoing
+SKL96020,Sandeep,Male,2007-08-25,6390607718,,SSLC,Retail,RET-2024-B03,Y,68,"#289, Temple Street, Peresandra, Chikkaballapur",,,01/09/2024,01/12/2024,Completed
+ SKL33172  ,Kum. Ayesha Devi Baig,Female,1999-06-01,8044750175,,Diploma,Tailoring,TLR-2023-B20,Y,93,"#101, Ward 4, Maddur, Mandya Dist",,,01-02-2023,01-05-2023,Completed
+SKL90048,Darshan G,Male,2003-01-29,9618756467,darshanswamy366@example.in,BA,Retail,RET-2024-B04,Y,75,"#143, Near Bus Stand, Bannuru, Mysore Dist",,,01/08/2024,01/11/2024,Completed
+SKL38049,Priyanka Mishra,Female,13-12-94,6291635049,,12th,Logistics,LOG-2025-B27,N,,"#190, Near Bus Stand, Huthur, Kolar",,,01/04/2025,,Ongoing
+SKL72072,H Ramya,Female,21-11-07,,,10th,Hospitality,HOS-2024-B27,N,90,"#349, Near Bus Stand, Maddur, Mandya Dist",,Halappa,01/09/2024,01/03/2025,Completed
+SKL77622,Shashank Murthy,Male,2005-11-23,  8074762198 ,,SSLC,Electrician,ELE-2023-B20,Y,60,"#190, Near Bus Stand, Gudibande, Chikkaballapura Dist",, Gangadhar  ,01/11/2023,01/04/2024,Completed
+,,,,,,,,,,,,,,,,
+SKL24528,Sonam  Yadav,Female,26-03-06,6101766027,,10th Pass,Hospitality,HOS-2023-B03,N,82,"#368, Temple Street, Sarjapura, Bengaluru Urban",,,01/01/2023,01-04-2023,Completed
+SKL57275,Karthik Poojary,Male,24-03-04,7824466831,,ITI,Retail,RET-2025-B17,N,,"#102, Temple Street, Hunsur, Mysuru Dist",008100334539,,01/02/2025,,Ongoing
+SKL10460,Anju,Female,09-01-05,7149204993,,ITI,Healthcare Assistant,HCA-2025-B16,N,,"#377, Near Bus Stand, Gokak, Belgavi",0039 6824 8172,,01/03/2025,,Ongoing
+SKL27891,S Suma,Female,04-06-06,6218288291,sumapoojary319@example.in,SSLC,IT-ITES,ITS-2024-B03,Y,93,"#309, 2nd Cross, Kengeri, Blore",0054 3321 2595,Sannaiah,01/01/2024,01-06-2024,Completed
+SKL57542,Chaitra Kumari Naik,Female,22-12-98,6308808172,, 10th  , Tailoring  ,TLR-2025-B04,N,,"#220, Temple Street, Hampapura, Mysuru",003693510738,,01/03/2025,,Ongoing
+SKL24522,Lakshmi Devi,Female,09-06-07,8579470670,lakshminaik497@example.com,10th Pass,Hospitality,HOS-2024-B14,Y,75,"#225, Near Bus Stand, Hampapura, Mysore Dist Dist",,Parameshwarappa Naik,01/09/2024,01-02-2025,Completed
+SKL13610,Baig Zaniab,Female,2006-09-24,6893513315,zainabbaig822@example.com,SSLC,IT-ITES,ITS-2024-B07,N,45,"#17, Temple Street, Yelahanka, Bengaluru Urban",,Mehaboob Basha,01/08/2024,01/11/2024,Dropped
+SKL24077,Pooja,Female,07-04-07,9522950838,,10th Pass,Hospitality,HOS-2025-B17,N,,"#385, Temple Street, Chintamani, Chikkaballapura Dist",,Satyanarayana,01/02/2025,,Ongoing
+SKL58040,Janani M,Female,2007-10-12,9099097578,,SSLC,Retail,RET-2024-B13,N,26,"#399, Ward 4, Gudibande, Chikkaballapura Dist",0088 0989 5066,Murugesan,01/11/2024,09/01/2025,Dropped
+SKL12237,Mohammed Imran,Male,2005-03-15,9114516726,,ITI,IT-ITES,ITS-2023-B02,N,59,"#65, Ward 4, Mandya Dist",,Dinesh Chandra,2023-01-01,02/03/2023,Dropped
+SKL43275,Roopa,Female,2001-08-11,  9074952249 ,,PUC,Tailoring,TLR-2024-B26,Y,58,"#258, 2nd Cross, Hosakote, Bengaluru Urban",,,01/10/2024,01/01/2025,Completed
+SKL88438,D Pooja,Female,04-07-06,+91 77852 34615,,12th,Tailoring,TLR-2024-B04,Y,89,"#139, 2nd Cross, Yelahanka, Bangalore",,,2024-09-01,01/03/2025,Completed
+SKL71219,N NAYANA,Female,2005-12-03,  9010665897 ,,PUC,IT-ITES,ITS-2024-B07,N,56,"#293, Temple Street, Gubbi, Tumkuru",,,01-02-2024,2024-04-05, Dropped  
+SKL50570,Nandis Hegde,Male,25 yrs,,,SSLC,Electrician,ELE-2025-B29,N,,"#117, Main Road, Attibele, Bengaluru Urban Dist",,,01/02/2025,,Ongoing
+SKL35396,H A,Female,25-05-06,7596278387,hemapoojary955@example.com,SSLC,Electrician,ELE-2023-B25,N,48,"#253, Ward 4, Yelahanka, Bangalore Dist",,D/o Annaiah,01/12/2023,12/02/2024,Dropped
+SKL27215,K Savitha,Female,2007-05-09,6666162469,, ITI  ,Beauty & Wellness,BNW-2024-B04,Y,81,"#353, Ward 4, Athani, Belgavi Dist",,Kalappa,01/11/2024,01/05/2025,Completed
+SKL25431,Teena Kurian, Female  ,1994-11-30,+91 69727 32855,,ITI,Healthcare Assistant,HCA-2023-B04,Y,93,"#18, Temple Street, Kunigallu, Tumakuru",,,01/11/2023,01/05/2024,Completed
+SKL71988,Soumya Varghese,Female,2005-05-09,9148957925,,SSLC,Logistics,LOG-2023-B07,Y,67,"#83, Temple Street, Hukkeri, Belagavi",,Unnikrishnan,2023-03-01,01-09-2023,Completed
+SKL58881,PRAVEEN J,Male,2007-06-08,7218195171,,10th,Electrician,ELE-2024-B03,Y,67,"#213, Near Bus Stand, Raibag, Belgaum Dist",0024 1978 6804,Jayaramu Shetty,2024-09-01,01/01/2025,Completed
+SKL53564,K Asha,,2005-12-13,8498106726,,ITI,Logistics,LOG-2025-B15,N,,"#92, Near Bus Stand, Gudibande, Chikkaballapura",0076 5551 4659,,01/02/2025,,Ongoing
+ SKL16883  ,N  Sachin,Male,1997-02-08,9220212372,,SSLC,Hospitality,HOS-2025-B21,N,,"#267, Near Bus Stand, Belagavi Dist",,,01/02/2025,,Ongoing
+SKL20610,Suresh Reddy,Male,29-03-05,7153058654,,Diploma,Electrician,ELE-2024-B02,Y,94,"#257, Ward 4, Nanjanagudu, Mysuru Dist",,,2024-04-01,01/09/2024,Completed
+SKL91969,Ravi Teja Y,Male,2006-05-05,8658879340,,SSLC,Logistics,LOG-2023-B19,Y,61,"#18, Main Road, Sira, Tumkuru Dist",,Yadagiri,01/05/2023,01/10/2023,Completed
+SKL45631,H  DIVYA,Female,2005-07-06,+91 74973 20096,,ITI,IT-ITES,ITS-2023-B07,Y,56,"#135, Main Road, Hampapura, Mysuru Dist",,Hombalaiah,01/02/2023,01/08/2023,Completed
+SKL84637,Sana Sheikh,Female,03-10-05,9023515850,,10th Pass,Tailoring,TLR-2023-B22,N,52,"#241, Main Road, Tiptur, Tumakuru",,Abdul Khader Sheikh,01-10-2023,27/11/2023,Dropped
+SKL31976,Vijay D,Male,2008-02-05,6439429008,vijayd288@example.in,10th Pass,Retail,RET-2025-B16,N,34,"#362, Ward 4, Mandikal, Chikkaballapura Dist",,Duriasamy,05/02/2025,28/03/2025,Dropped
+SKL70472,Chetan V, Male  ,2007-08-26,8079425922,CHETANSWAMY65@EXAMPLE.COM,SSLC,Electrician,ELE-2024-B11,Y,65,"#204, Ward 4, Nandi, Chikkaballapura",,Venkatappa,01/12/2024,2025-04-01,Completed
+SKL69325,Durga,Female,14-03-06,7891982718,,10th Pass,Hospitality,HOS-2024-B29,N,63,"#207, 2nd Cross, Belagavi Dist",,Ganagdhar Rao,01/03/2024,01/09/2024,Completed
+SKL41044,Suresh,Male,1997-01-10,+91 66836 25772,,ITI,IT-ITES,ITS-2023-B09,Y,61,"#16, Main Road, Srirangapatna, Mandya",,,01/12/2023,01/06/2024,Completed
+SKL89498,Revathi,Female,27-02-06,8501457004,,Diploma,Retail,RET-2024-B22,Y,79,"#207, Ward 4, Tiptur, Tumkuru",,,01-11-2024,01/05/2025,Completed
+SKL67206, N Satish  ,Male,04-03-07,,,I PUC,Hospitality, HOS-2024-B23  ,Y,83,"#268, Ward 4, Huthur, Kolar",,Narasimhulu Yadav,2024-09-01,01/03/2025,Completed
+ SKL57751  ,Aswathy Thomas,Female,15-08-02,7396121905,,II PUC,Electrician,ELE-2025-B09,N,,"#271, Near Bus Stand, Hukkeri, Belagavi Dist",,,01-06-2025,,Ongoing
+SKL82430,Chaitra V,Female,2003-09-24,7234091708,,SSLC,Healthcare Assistant,HCA-2025-B01,N,,"#119, 2nd Cross, Gubbi, Tumakuru",,,01-04-2025,,Ongoing
+SKL48693,R Ramya Sri,Female,08-05-06, 7751728632  ,ramyavarma314@mail.example.org,I PUC,Healthcare Assistant,HCA-2023-B26,Y,85,"#374, Main Road, Nittur, Tumakuru",,Raghavaah,01/05/2023,01/11/2023,Completed
+SKL58236,Santosh M,Male,02-11-05,7173322062,santoshreddy725@mail.example.org,Diploma,Electrician,ELE-2025-B08,N,,"#6, Temple Street, Narasapura, Kolar",0027 4358 5693,,01/05/2025,,Ongoing
+SKL19836,Nandish Shetty,Male,2007,9102965441,,SSLC, Retail  ,RET-2024-B30,Y,74,"#203, Ward 4, Mulbagal, Kolar Dist",,Lakshmanappa,01/07/2024,01/01/2025,Completed
+SKL60419,Soumya Nair,Female,2003-06-03,9705035623,,SSLC,Beauty & Wellness,BNW-2024-B24,Y,73,"#8, 2nd Cross, Chikkaballapura Dist",,,01/11/2024,2025-04-01,Completed
+SKL57427,V Vignesh,Male,2005-04-19,6371616088,,ITI,Retail,RET-2023-B28,Y,70,"#154, Ward 4, Kengeri, Bengaluru Urban Dist",,Velusamy,01-01-2023,01/06/2023,Completed
+SKL84168,Tejas D,Male,02-07-03,8125927291,tejasshetty938@mail.example.org,BA,Retail,RET-2025-B23,N,,"#133, Near Bus Stand, Bangarapet, Kolar Dist",,,01/02/2025,,Ongoing
+SKL75654,M Sangeetha,Female,24-07-06,9142137472,SANGEETHAM686@EXAMPLE.COM,10th Pass,IT-ITES,ITS-2023-B09,Y,74,"#311, Ward 4, Sira, Tumakuru",,S/o Murugesan,01-08-2023,01-11-2023,Completed
+SKL76288,G Nagendra,Male,2005-07-24,+91 65433 82541,nagendrayadav680@example.com,Diploma,Beauty & Wellness,BNW-2024-B27, Y  ,74,"#387, Main Road, Bengaluru Urban",,,2024-01-01,01/06/2024,Completed
+SKL83057,Meena M,Female,1994-12-10,9939381240,meenam293@example.in,12th,Healthcare Assistant,HCA-2024-B21,Y,56,"#380, Temple Street, Sira, Tumakuru",,,01/01/2024,01/06/2024,Completed
+SKL66229,Abdul Rahman Khan,Male,24-01-04,9875864740,,ITI,Retail,RET-2023-B16,Y,72,"#307, Near Bus Stand, Malavalli, Mandya Dist",,,01/01/2023,01/07/2023,Completed
+SKL67483,Ms Janani,Female,2001-04-04,089919-77638,,I PUC,Hospitality,HOS-2023-B28,Y,70,"#339, Temple Street, Bagepalli, Chikkaballapura Dist",,,01-06-2023,01-10-2023,Completed
+SKL34300,Shilpa Achar, Female  ,2005-12-06,060270-36465,,SSLC,Beauty & Wellness,BNW-2023-B13,Y,94,"#292, Near Bus Stand, Srirangapatna, Mandya",,Chandrappa,01/10/2023,01/01/2024,Completed
+SKL41744,Anand Murthy,Male,2007-05-14,6421544096,,9th,Retail,RET-2024-B14,Y,74,"#110, Temple Street, Bannur, Mysuru",,Raju,01/09/2024,01-02-2025,Completed
+SKL57313,Harish V,Male,16-06-06,6405277035,,10th Pass,Logistics,LOG-2023-B21,N,86,"#273, Temple Street, Hebbur, Tumakuru",, Venkatappa  ,01/07/2023,01/01/2024,Completed
+SKL38254,Sameer,Male,2007-05-22,9063923186,,10th Pass,Healthcare Assistant,HCA-2025-B03,N,,"#7, Main Road, Srirangapatna, Mandya",0057 0267 2182,Mohammed Yusuf,01/03/2025,,Ongoing
+SKL26975,Nitin,Male,24-05-02,8644119354,nitinmishra403@example.com,10th,Beauty & Wellness,BNW-2023-B14,Y,73,"#229, Main Road, Besagarahalli, Mandya Dist",,,01/02/2023,01/08/2023,Completed
+SKL26347,S. Patil,Female,17 yrs,7622132041,savithapatil979@example.com,SSLC,Hospitality,HOS-2023-B13,Y,68,"#205, Main Road, T Narasipura, Mysuru",, D/o Kariyappa  ,01-01-2023,01/05/2023,Completed
+SKL49963,Liini Joseph,Female,1998-01-22,9349899255,,SSLC,IT-ITES,ITS-2024-B24,Y,92,"#146, 2nd Cross, Malavalli, Mandya",,,01/09/2024,01/02/2025,Completed
+SKL91575,D Dhanalakshmi,Female,20-03-00,7252123802,,10th,Beauty & Wellness,BNW-2023-B16,Y,95,"#93, 2nd Cross, Malur, Kolar Dist",,,01/02/2023,01-08-2023,Completed
+SKL29159,Bhavya Kumari Naik,Female,2006-11-12,6487497151,,10th,Healthcare Assistant,HCA-2023-B28,Y,55,"#368, Temple Street, Mandikal, Chikkaballapura",,Annaiah,01/06/2023,01/09/2023,Completed
+SKL31707,P Shwetha,Female,2007-03-12,6901473427,shwethashetty900@example.com,SSLC,Hospitality,HOS-2024-B16,N,88,"#343, 2nd Cross, Sarjapura, Bengaluru Urban",009580901517,Papanna Shetty,01-09-2024,2024-12-01,Completed
+SKL62177,Nandini G,Female,2005-10-21,8596915734,,SSLC,Hospitality,HOS-2024-B14,Y,76,"#58, Main Road, Maddur, Mandya Dist",,,01/11/2024,2025-02-01,Completed
+SKL60791,Soumya  Pillai,Female,30-04-02,8984913878,soumyapillai687@example.in,SSLC,IT-ITES,ITS-2025-B07,N,,"#110, Main Road, Pandavapura, Mandya Dist",006664798465,,01-06-2025,,Ongoing
+SKL52620,Ayesha Banu Baig,Female,10-01-08, 6278796338  ,ayeshabaig843@example.com,10th Pass,Electrician,ELE-2024-B07,Y,76,"#273, Near Bus Stand, Kengeri, Bengaluru Urban",,Syed Ahmed Baig,11-04-2024,11/10/2024,Completed
+SKL20832,Hegde Geetha Devi,Female,2007-03-25,9801871669,,10th,Healthcare Assistant,HCA-2025-B13,N,,"#21, Main Road, Malur, Kolar",,Narayana Hegde,01/03/2025,,Ongoing
+SKL72016,Kumar Yashoda,Female,2006-01-26,,,SSLC,Retail,RET-2023-B29,Y,69,"#34, Near Bus Stand, Sarjapura, Bengaluru Urban",,Halappa,01/05/2023,01/11/2023,Completed
+SKL49976,Prasanna  Kumari Varma,Female,2005-02-15,7352108583,,ITI,IT-ITES,ITS-2023-B24,Y,65,"#115, 2nd Cross, Nittur, Tumakuru",,Obulesu Varma,01/02/2023,01-07-2023,Completed
+SKL57104,Rinki Paswan,Female,18-09-02,7218945108,rinkipaswan114@example.in,SSLC,Tailoring,TLR-2023-B16,Y,95,"#25, Ward 4, Sidlaghatta, Chikkaballapura",,,01-10-2023,01/01/2024,Completed
+SKL56415,Puneeth H,Male,2006-03-14,069972-63329,puneethrao996@example.com,10th Pass,Tailoring,TLR-2023-B13,Y,92,"#300, Main Road, Jigani, Blore",,Halappa R,01/03/2023,01/06/2023,Completed
+SKL18976,Naveen H,Male,14-07-05,9.19790E+11,naveenswamy753@example.in,PUC,Hospitality,HOS-2025-B16, N  ,,"#163, Ward 4, Anekal, Bengaluru Urban Dist",0083 7453 7401,,01/03/2025,,Ongoing
+SKL74931,C Puneeth,Male,27-02-05,+91 89085 64320,,SSLC,Electrician,ELE-2024-B07,Y,93,"#337, Ward 4, Nanjanagudu, Mysuru Dist",,,01-11-2024,01/03/2025,Completed
+SKL78172,Kalaiselvi A,Female,2006-03-10,8964254978,kalaiselvia43@example.com,SSLC,Hospitality,HOS-2024-B08,Y,80,"#259, Temple Street, Tirumakudalu Narasipura, Mysore Dist Dist",,,2024-10-01,01/03/2025,Completed
+SKL23378,Ankkit Mishra,Male,20-10-02,9425429043,,II PUC,Healthcare Assistant,HCA-2023-B01,Y,88,"#161, Temple Street, Varuna, Mysuru Dist",0003 8878 1514,,01/08/2023,01/12/2023,Completed
+SKL35230,S Sujatha,Female,2006-01-20,9183753076,sujathanaidu563@mail.example.org,ITI,Tailoring,TLR-2023-B17,Y,82,"#363, Temple Street, Hosaholalu, Mandya Dist",,Satyanarayana,01-11-2023,01-05-2024,Completed
+SKL97988,NA,Female,26-07-06,1111111111,,10th,Healthcare Assistant,HCA-2023-B09,Y,93,"#64, 2nd Cross, Jayapura, Mysuru",,Chikkanna,01-09-2023,01/03/2024,Completed
+SKL74751,Ankit Paswan,Male,2005-08-30,7409111609,,12th,IT-ITES,ITS-2024-B25,Y,92,"#37, Near Bus Stand, Sarjapura, Bengaluru Urban Dist",,,01/01/2024,01/05/2024,Completed
+SKL74669,D Rambabu,Male,2007-10-24,7024193508,,10th Pass,Retail,RET-2024-B17,Y,81,"#46, Temple Street, Besagarahalli, Mandya Dist",004233574151,Dasaratha,01/11/2024,01/04/2025,Completed
+SKL13437,Ravi Kumar,Male,04-10-00,6537999155,,Diploma (Mech),Beauty & Wellness,BNW-2025-B29,N,,"#347, Main Road, Gubbi, Tumkur",007684181628,,01-05-2025,, Ongoing  
+SKL77427,Kumar Naveen,Male,2007-01-18,6118169349,,SSLC,Hospitality,HOS-2024-B19,Y,89,"#292, Temple Street, Anekal, Bengaluru Urban",,Narayana Murthy,01/03/2024,01/09/2024,Completed
+SKL76255,D Venkatesh,Male,1996-06-20,,venkateshchowdary746@example.in,12th,IT-ITES,ITS-2024-B02,Y,68,"#326, Ward 4, Bangalore Dist",,,01/09/2024,01/02/2025,Completed
+SKL65565,ANNAD KUMARI MURTHY,Other,2007-02-26,7424263352,anandmurthy187@example.in,10th,Healthcare Assistant,HCA-2024-B29,N,76,"#384, Near Bus Stand, Nandi, Chikkaballapura",006268610844,Rajanna,01-11-2024,01/02/2025,Completed
+SKL36600,Zainab Khan,Female,15-02-06,9518133822,zainabshariff496@example.in,ITI,IT-ITES,ITS-2025-B25,N,,"#363, Near Bus Stand, Bangarapet, Kolar Dist",004319262197,,01/02/2025,,Ongoing
+SKL99251,Ramesh,Male,16-04-96,8274946454,,BA,Healthcare Assistant,HCA-2024-B26,Y,57,"#90, Temple Street, Hebbur, Tumkuru Dist",,,01/03/2024,01/08/2024,Completed
+SKL88770,Rakesh,Male,25-06-07,9822896575,,SSLC,Logistics,LOG-2024-B12,Y,59,"#161, Main Road, Srinivaspur, Kolar",,Goopal Krishna,01/12/2024,01/03/2025,Completed
+SKL66190,Naveen Patil,Male,27-07-00,7761915770,,SSLC,Beauty & Wellness, BNW-2024-B18  ,Y,64,"#36, Near Bus Stand, Gauribidanur, Chikkaballapura",,,01/02/2024,01/08/2024,Completed
+SKL90028,Meena M,Female,1999-07-16,7458701311,meenam57@example.com,10th,Beauty & Wellness,BNW-2025-B30,N,,"#32, Main Road, Yelahanka, Bengaluru Urban Dist",,,01/04/2025,,Ongoing
+SKL69682,Sneha Shetty,Female,1999-09-15,+91 63954 14916,,9th,Healthcare Assistant,HCA-2025-B07,N,,"#382, Temple Street, Srirangapatna, Mandya Dist",,,01/04/2025,,Ongoing
+SKL43954,G Yogesh,Male,12-02-06,7772769055,,SSLC,Electrician,ELE-2024-B01,Y,59,"#27, 2nd Cross, Malavalli, Mandya Dist",0084 8310 3446,,01/06/2024,01/12/2024,Completed
+SKL62276,Madhu,Male,2000-07-12,8845443007,,PUC,IT-ITES,ITS-2025-B20,N,,"#11, 2nd Cross, Athani, Belgavi Dist",,,01-04-2025,,Ongoing
+SKL91090,K Senthil,Male,27-01-06,6038975287,,SSLC,Logistics,LOG-2024-B10,Y,85,"#8, 2nd Cross, Athani, Belagavi",,,01/03/2024,2024-09-01,Completed
+SKL57269,M Krisna,Male,04-08-05,7503396074,,10th Pass,Hospitality,HOS-2023-B20,Y,89,"#31, Temple Street, Khanapur, Belagavi Dist",0019 7348 6071,Malakondaiah,01/05/2023,01/08/2023,Completed
+SKL42616,M Shruthi,Female,2005-11-03,6756868047,,10th,Tailoring,TLR-2025-B04,N,,"#399, Ward 4, Keragodu, Mandya Dist",,,01/02/2025,,Ongoing
+SKL83490,Anusha Rao,Female,2007-04-02,8467940366,,10th,Electrician,ELE-2025-B06,N,,"#225, Near Bus Stand, Gudibande, Chikkaballapura",,,01/05/2025,,Ongoing
+SKL32789,S Rambabu,Male,17-05-05,8703493553,rambabunaidu487@example.in,I PUC,Hospitality,HOS-2025-B25,N,,"#75, Temple Street, Koratagere, Tumakuru Dist",0098 7679 9368,,01/03/2025,,Ongoing
+SKL97360,Praveen G,Male,2005-12-28,+91 86334 41901,,SSLC,Retail,RET-2023-B08,Y,93,"#196, Temple Street, Koppa, Mandya",,Gangadhar,01/04/2023,01/09/2023,Completed
+SKL95283,K Padma,Female,2005-01-07, 8207480155  ,,10th Pass,Retail,RET-2023-B14,Y,79,"#35, 2nd Cross, Jayapura, Mysuru Dist",0056 5227 1926,,01/09/2023,2024-03-01,Completed
+SKL45491,Imran Hussain,Male,01-08-03,6684960334,,PUC,Electrician,ELE-2023-B18,N,56,"#24, Temple Street, Hunsur, Mysuru",,,2023-01-01,19-02-2023,Dropped
+SKL28591,Rinki Paswan,Female,1998-08-22,6809816608,,Diploma,IT-ITES,ITS-2024-B12,Y,86,"#326, Ward 4, Kunigal, Tumkur",,,01/01/2024,01/05/2024,Completed
+SKL31581,Lakshmi Devi Kumari Varma,Female,15-12-07,+91 97626 09492,,10th, Retail  ,RET-2024-B27,N,41,"#89, Temple Street, Koppa, Mandya Dist",,Tirupataiah,01/10/2024,02/02/2025,Dropped
+SKL10201,Anju Varghese,,2003,9958830335,ANJUVARGHESE980@EXAMPLE.COM,Diploma,Beauty & Wellness,BNW-2024-B01,N,93,"#243, Ward 4, Belagavi Dist",,,01/01/2024,01-06-2024,Completed
+SKL41104,Mahesh Achar,Male,2006-03-01,6285503847,,Diploma,Healthcare Assistant,HCA-2024-B09,Y,95,"#318, Main Road, Attibele, Bengaluru Urban Dist",0068 9731 7367,,01-06-2024,01/12/2024,Completed
+SKL94399,Anju Joseph,Female,19-10-07,9958006841,,ITI,Tailoring,TLR-2025-B09,N,,"#166, Ward 4, Besagarahalli, Mandya Dist Dist",0060 2012 2125,Raghavan,01-03-2025,,Ongoing
+SKL43888,Yashoda Devi Kumar,Female,23-08-03,6488151446,yashodakumar472@example.in,II PUC,Beauty & Wellness,BNW-2023-B26,Y,61,"#297, Main Road, Keragodu, Mandya",,,01/01/2023,01/06/2023,Completed
+,,,,,,,,,,,,,,,,
+SKL27972,R Hema,Female,2007-08-24,7250913578,,10th Pass,IT-ITES,ITS-2024-B02,Y,56,"#175, Temple Street, Chintamani, Chikkaballapura Dist",0042 1415 7099,REVANNA,01-12-2024,01/04/2025,Completed
+SKL68651,L Nagaraj,Male,2008-04-28,6719571451,nagarajshetty313@example.com,SSLC,Retail,RET-2025-B15,N,,"#215, Near Bus Stand, Malavalli, Mandya",,S/o Lingaraju,2025-02-01,,Ongoing
+SKL97715,Tejas M,Male,2005-11-04,9297254835,tejaspoojary380@mail.example.org,10th Pass,IT-ITES,ITS-2023-B22,Y,57,"#140, Ward 4, Besagarahalli, Mandya Dist",,Mallesh,01/11/2023,01/02/2024,Completed
+SKL83342,Praveen,Male,2007-02-09,6684827235,,ITI,Tailoring,TLR-2024-B01,Y,68,"#283, Main Road, Sarjapura, Bengaluru Urban Dist",,,01/09/2024,01/02/2025,Completed
+SKL43292,Prasanna Devvi Y.,Female,17-11-05, 8030060451  ,,PUC,Hospitality,HOS-2024-B26,Y,88,"#149, Main Road, Jayapura, Mysore",,,01/03/2024,01/08/2024,Completed
+SKL47910,Mehrunnisa Shariff,Female,2006-04-16,8904062094,,10th Pass,Tailoring,TLR-2023-B07,Y,64,"#241, Main Road, Pandavapura, Mandya Dist",,IMTIYAZ AHMED,01/12/2023,01/06/2024,Completed
+SKL36919,M Manikandan,Male,18-04-04,8469442110,,SSLC,Tailoring,TLR-2025-B15,N,,"#399, Main Road, Anekal, Bengaluru Urban Dist",0090 5303 2615,,01/05/2025,,Ongoing
+SKL38770,Rukhsar,Female,2007-08-25,9903369310,,I PUC,Retail,RET-2025-B19,N,,"#140, Ward 4, Jigani, Bengaluru Urban Dist",,Khaja Mohiuddin Baig,2025-06-01,,Ongoing
+SKL45998,Mr R C.,Male,2004-12-27,,chaitanyanaidu513@example.in,12th,Logistics,LOG-2023-B25,Y,70,"#82, 2nd Cross, Bilikere, Mysuru Dist",,,01/09/2023,01-12-2023,Completed
+SKL89916,Kowsalya Khan,Female,2000-11-28,6189961848,,10th Pass,Electrician,ELE-2025-B16,N,,"#167, Near Bus Stand, Kolar Dist",,,01/02/2025,,Ongoing
+SKL57806,Mr Sachin  Rao,Male,10-09-03,+91 73149 45212,,PUC,Logistics,LOG-2024-B30,Y,58,"#53, Near Bus Stand, Gudibande, Chikballapur Dist",,,01/11/2024,01/04/2025,Completed
+SKL29021,Ms Shabana Baig,Female,2003-03-30,6804099915,shabanabaig985@mail.example.org,10th,IT-ITES,ITS-2023-B21,Y,58,"#162, Ward 4, Hosakote, Bangalore Dist",,,01/09/2023,01/12/2023,Completed
+SKL98138,NISA GUPTA,Female,2002-02-02,+91 71151 96839,,II PUC,Logistics,LOG-2024-B09,Y,87,"#163, Ward 4, Athani, Belgavi",,,01-07-2024,01/01/2025,Completed
+SKL39638,K Anusha,Female,2005-03-04,8123154024,,10th,Beauty & Wellness,BNW-2023-B26,Y,56,"#45, Temple Street, Nanjangud, Mysuru",,Kotaiah Goud,01/01/2023,01-06-2023, Completed  
+SKL57910,Madhu S,Male,2006-04-28,9427212645,,ITI,Beauty & Wellness,BNW-2024-B01,Y,73,"#4, Near Bus Stand, Pandavapura, Mandya",,,01/08/2024,01/11/2024,Completed
+SKL23966,Shivakumar Swamy,Male,2006-02-03,8616038495,shivakumarswamy337@example.in,Diploma (Mech),IT-ITES,ITS-2024-B17,Y,83,"#198, 2nd Cross, Hampapura, Mysore Dist",,,01/06/2024,01/09/2024,Completed
+SKL56825,Zubair Khan,Male,2006-06-16,7420222349,,10th, Healthcare Assistant  ,HCA-2024-B06,Y,85,"#396, Near Bus Stand, Jigani, Bengaluru Urban Dist",0010 9592 7833,Jaffer Sadiq Khan,2024-02-01,01-05-2024,Completed
+SKL28062,Fathima,Female,15-11-06,9940948718,,ITI,Hospitality,HOS-2024-B19,N,20,"#147, Main Road, Mandikal, Chikballapur Dist",,Abdul Khader,01/10/2024,30/10/2024,Dropped
+SKL20289,Kum. Shewtha,Female,21-04-07,6618700136,shwethapatil151@example.com,10th Pass,Beauty & Wellness,BNW-2023-B23,N,79,"#219, Ward 4, Kyalanur, Kolar Dist",0063 5769 1364,,01-06-2023,01-12-2023,Completed
+SKL84084,Nagendra Yadav,Male,2003-11-11,084143-01942,,Diploma,IT-ITES,ITS-2025-B09,N,,"#373, Near Bus Stand, Athani, Belagavi Dist",,,01/04/2025,,Ongoing
+SKL39981,Divya Prakash, Female  ,2005-10-25,8096794959,,9th,Tailoring,TLR-2023-B03,Y,61,"#221, Main Road, Narasapura, Kolar",,,01/11/2023,01/02/2024,Completed
+SKL23978,Kumaar Santosh,Male,1995-04-26,7098728481,,10th Pass,Hospitality, HOS-2024-B26  ,Y,58,"#70, Temple Street, T Narasipura, Mysuru",,,01/12/2024,01/03/2025,Completed
+SKL57903,Prakash,Male,14-02-04,6941844462,,Diploma,IT-ITES,ITS-2023-B30,N,95,"#258, Ward 4, Chikkodi, Belagavi Dist",0024 5797 2731,,01-08-2023,01/01/2024,Completed
+SKL27295,Soumya Thomas, Female  ,2002-03-05,+91 76269 61636,,SSLC,Electrician,ELE-2025-B09,N,,"#241, Near Bus Stand, Kyalanur, Kolar Dist",,,01/05/2025,,Ongoing
+SKL66445,J CHAITANYA,Male,2006-02-06,9628255994,,10th Pass,Logistics,LOG-2023-B15,Y,66,"#271, Main Road, Chintamani, Chikkaballapura Dist",,Jagannadham,01/12/2023,01/03/2024,Completed
+SKL13995,Naik Bhagya,Female,09-11-03,065370-13760,,SSLC,IT-ITES,ITS-2023-B26,Y,93,"#382, Temple Street, Bagepalli, Chikkaballapura Dist",,,01/05/2023,01/08/2023,Completed
+SKL43179,S Prabhu,Male,28-09-99,088576-05057,,II PUC,Beauty & Wellness,BNW-2024-B18,Y,70,"#40, Near Bus Stand, Chintamani, Chikkaballapura Dist",,,01/12/2024,01/04/2025,Completed
+SKL91043,Nithin  Varghese,Male,2007,8141177059,,SSLC,Hospitality,HOS-2024-B25,N,85,"#376, 2nd Cross, Sarjapura, Bengaluru Urban Dist", 000542602442  ,Ouseph,2024-04-12,12/07/2024, Completed  
+SKL62291,Abhishek Prasad Paswan,Male,25-06-00,+91 90225 09201,abhishekpaswan555@mail.example.org,SSLC,Retail,RET-2025-B13,N,,"#253, Near Bus Stand, Bannur, Mysuru",,,01/06/2025,,Ongoing
+SKL80289,MOHAMMED IMRAN,Male,2006-05-27,9792445475,,10th,Electrician,ELE-2025-B11,N,,"#114, Ward 4, Malvalli, Mandya Dist",0003 5188 9345,,01/02/2025,, Ongoing  
+SKL15683,Savitha Achar,Female,1999-01-25,6241393696,,SSLC,IT-ITES,ITS-2023-B20,Y,75,"#87, Ward 4, Tipturu, Tumkur Dist",,,01/07/2023,01/12/2023,Completed
+ SKL10467  ,Santosh,Male,2006-01-16,7270554402,,9th,Tailoring,TLR-2023-B25,Y,73,"#342, 2nd Cross, Sira, Tumakuru",,Jaavregowda,01-07-2023,01/01/2024,Completed
+SKL99055,Rijo  Pillai,Male,2005-10-12,8169456468,,SSLC,Retail,RET-2023-B14,Y,90,"#99, Near Bus Stand, Srirangapatna, Mandya",,Thomas Pillai,01/10/2023,01/01/2024,Completed
+SKL54938,Jyothi,Female,2001-01-14,6589207904,,PUC,Hospitality,HOS-2025-B18,N,,"#24, Main Road, Vemagal, Kolar Dist",,,01/06/2025,,Ongoing
+SKL85532,Gayathri,Female,2007-06-18,6622155996,,SSLC,Electrician,ELE-2024-B13,Y,64,"#136, Ward 4, Bilikere, Mysore Dist Dist",,PARAMASIVAM,01-06-2024,2024-10-01,Completed
+SKL92760,Jithin Pillai,Male,2003-02-21,6772502109,,10th Pass,Electrician,ELE-2023-B29,N,55,"#168, 2nd Cross, Srinivaspur, Kolara",,,01/10/2023,06/11/2023,Dropped
+SKL20873,R Rao,Female,25-09-06,7164023739,RAMYARAO935@EXAMPLE.COM,10th Pass,Electrician,ELE-2024-B14,Y,95,"#380, Ward 4, Chikkaballapura",,BASAVARAJU RAO,2024-06-01,01/10/2024,Completed
+SKL43866,test test,Male,2006-04-13,1234567890,,ITI,Retail,RET-2023-B21,Y,85,"#269, Ward 4, Hosaholalu, Mandya Dist",000387746438,Abdul Gafoor,2023-05-01,01-08-2023,Completed
+SKL92476,Anand P,Male,1997-08-20,9412986037,,SSLC,Tailoring,TLR-2025-B03,N,,"#363, 2nd Cross, Hukkeri, Belagavi Dist",,,2025-04-01,,Ongoing
+SKL28527,Girish,Male,2003-08-24,  7148904011 ,,ITI,Hospitality,HOS-2023-B09,N,36," #128, Ward 4, Hosakote, Bengaluru Urban  ",,,01/01/2023,28/02/2023,Dropped
+SKL71034,Sindhu Devi Hegde,Female,2006-01-22,8416101975,sindhuhegde398@example.in,SSLC,Electrician,ELE-2023-B15,Y,57,"#53, Main Road, Anekal, Bengaluru Urban",003123548366,Revanna,2023-11-01,01/02/2024,Completed
+SKL68971,Balaji K,Male,05-04-06,+91 61021 25434,,10th,Beauty & Wellness,BNW-2023-B27,Y,72," #109, Main Road, Gauribidanur, Chikkaballapura Dist  ",,Kandasamy,01/07/2023,01-01-2024,Completed
+SKL43108,Naveen Kumar,Male,2003-01-16,9.16389E+11,naveenpaswan23@mail.example.org,PUC,Healthcare Assistant,HCA-2023-B09,Y,64,"#333, Near Bus Stand, Narasapura, Kolar",,,01/02/2023,01/08/2023,Completed
+SKL13087,M Janani,Female,2005-04-01,8461574932,,10th,Retail,RET-2024-B22,Y,56,"#180, Near Bus Stand, Srinivasapura, Kolara",009202730499,,01/01/2024,01-05-2024, Completed  
+SKL80033,Hemanth D,Male,04-02-96,6282642491,hemanthrao529@example.in,SSLC, Logistics  ,LOG-2025-B15,N,,"#20, Ward 4, Nandi, Chikkaballapura",,,01/06/2025,,Ongoing
+SKL61841,C Darshan,Male,20-08-95,8238602050,,SSLC,Retail,RET-2023-B26,N,84,"#181, 2nd Cross, Gudibande, Chikkaballapura",,,01/03/2023,01/07/2023,Completed
+SKL32183,V Naresh,Male,2001-12-08,+91 74404 28324,nareshvarma27@example.com,B.Sc,Hospitality,HOS-2025-B05,N,,"#279, Near Bus Stand, Jigani, Bengaluru Urban Dist",,,01/05/2025,,Ongoing
+SKL79390,Saravanan ,Male,2002-06-10,8297967642,,SSLC,Tailoring,TLR-2023-B22,Y,59,"#227, Temple Street, Bangarapet, Kolar",,,01/02/2023,01/05/2023,Completed
+SKL26226,Sravani H,,2005-04-25,7491283006,sravanigoud899@example.in,10th Pass,Healthcare Assistant,HCA-2023-B05,Y,58,"#360, Near Bus Stand, Bangarpet, Kolar",,,2023-08-01,01/02/2024,Completed
+SKL66657,N Ravi,Male,08-12-05,8834519955,,10th,Healthcare Assistant,HCA-2023-B26,N,54,"#39, Near Bus Stand, Keragodu, Mandya",0091 5754 1579,Narayana,01/07/2023,15/08/2023,Dropped
+SKL66695,RAMESH PRASAD ACHAR,Male,27-10-94,6820706690,rameshachar382@example.com,Diploma,Electrician,ELE-2024-B17,Y,58,"#377, 2nd Cross, Kyalanur, Kolar",,,01/07/2024,01/10/2024,Completed
+SKL79055,Nagendra S,Male,2001-07-14,7323142235,,SSLC,Tailoring,TLR-2025-B15,N,,"#70, Near Bus Stand, Hampapura, Mysuru Dist",0005 2064 0919,,01/06/2025,,Ongoing
+,,,,,,,,,,,,,,,,
+SKL47650,Kiran Kumari Kumaar,Female,25-11-05,6038802730,kirankumar706@mail.example.org,SSLC,Beauty & Wellness,BNW-2023-B25,Y,90,"#69, 2nd Cross, Gauribidanur, Chikkaballapur",,Vinod Kumar Kumar,01/03/2023,2023-06-01,Completed
+SKL94018,Ygesh B,Male,2004-10-23,9664814333,yogeshmurthy843@mail.example.org,SSLC,Tailoring,TLR-2023-B28,Y,66,"#35, Main Road, Varuna, Mysuru Dist",,,01/02/2023,01-08-2023,Completed
+SKL48405,Lokesh B,Male,16 yrs,,,10th,Logistics,LOG-2024-B23,Y,80,"#178, Main Road, Gokak, Belagavi",,Boregowda Swamy,11/04/2024,11/07/2024,Completed
+SKL39065,Krishna Raj Naidu,Male,17-04-06,  7075059990 ,krishnanaidu629@example.com,ITI, Tailoring  ,TLR-2024-B23,N,94,"#397, Near Bus Stand, Mysore Dist",, Nageswara Rao  ,2024-01-01,01/06/2024,Completed
+SKL98954,D Rajesh,Male,2006-12-17,9210781871,,ITI,Healthcare Assistant,HCA-2025-B15,N,,"#166, Temple Street, Hebbagodi, Bengaluru Urban",,,01/03/2025,,Ongoing
+SKL10392,Suma R,Female,28-03-08,9232558811,,SSLC,Electrician,ELE-2024-B12,N,57,"#391, Near Bus Stand, Anekal, Bengaluru Urban",,Rajanna,01/10/2024,21/02/2025,Dropped
+SKL61511,Ayesha Banu Khan,Female,2006-11-21,9344435962,,10th Pass,IT-ITES,ITS-2024-B20,Y,75,"#67, 2nd Cross, Tiptur, Tumakuru",,Abdul Khader Khan,01/02/2024,01/05/2024,Completed
+SKL95042,Hemanth H,Male,1999-05-21,089920-16633,,10th Pass,Tailoring,TLR-2025-B23,N,,"#146, Near Bus Stand, Bangalore Dist",,,01/05/2025,,Ongoing
+SKL73923,Sravani Varma,Female,2001-05-19,9166393032,,PUC,Logistics,LOG-2023-B27,Y,76,"#318, Ward 4, Bilikere, Mysuru",,,01-06-2023,2023-11-01,Completed
+SKL31714,Ganesh A,Male,1996-11-03,069226-71317,ganesha274@mail.example.org,BCA,Electrician,ELE-2023-B19,Y,79,"#47, Near Bus Stand, Nittur, Tumakuru Dist",,,01-08-2023,01/12/2023,Completed
+SKL84799,A Puneeth,Male,05-02-06,,puneethpatil188@example.in,ITI,Beauty & Wellness,BNW-2024-B30,Y,88,"#257, Ward 4, Hunsur, Mysuru",,Annaiah,2024-01-01,01/05/2024,Completed
+SKL83430,Rahul Sharma,Male,25 yrs,7069570713,,12th,IT-ITES,ITS-2024-B25,Y,69,"#54, Ward 4, Jigani, Bengaluru Urban",,,01/09/2024,01/12/2024,Completed
+SKL14586,Lakshmi Devi,Female,2005-08-22,097364-14022,,SSLC,Electrician,ELE-2023-B05,Y,94,"#138, Temple Street, Kunigal, Tumakuru Dist",,,01/04/2023,01/10/2023,Completed
+SKL80391,SHABANA KHAN,Female,10-09-01,7185175309,,10th Pass,Retail,RET-2025-B01,N,,"#74, Main Road, Attibele, Bengaluru Urban Dist",000486818204,,01/06/2025,,Ongoing
+SKL47237,Divya R,Female,08-11-05,+91 86514 99753,divyaswamy781@mail.example.org,ITI,Tailoring,TLR-2025-B28,N,,"#379, Near Bus Stand, Gudibande, Chikkaballapura",,,01/03/2025,,Ongoing
+SKL26481,P. A,Female,2006-08-08,  8364669370 ,,10th,IT-ITES,ITS-2023-B11,N,86,"#339, 2nd Cross, Hebbur, Tumkur Dist",,Abraham,01/07/2023,01/12/2023,Completed
+SKL48531,Nithin Thomas,Male,14-06-08,8550269450,,10th,Beauty & Wellness,BNW-2025-B20,Y,66,"#377, Near Bus Stand, Attibele, Bengaluru Urban",,Kunjumon Thomas,14/06/2025,2025-06-25,Completed
+SKL65655,MANOJ,Male,1997-09-30,7042985144,,10th Pass,Healthcare Assistant,HCA-2025-B17,N,,"#75, 2nd Cross, Koppa, Mandya",,,01/06/2025,,Ongoing
+SKL40670, Kum. Sunita  ,Female,2007-12-27,8234841719,,SSLC,Healthcare Assistant,HCA-2024-B05,Y,61,"#181, Temple Street, Sira, Tumakuru",,Dinesh Chandra Verma,01-07-2024,01/11/2024,Completed
+SKL84592,Lokesh O,Male,2001-10-13,8688010999,,SSLC,Beauty & Wellness,BNW-2024-B07,Y,82,"#99, Temple Street, Tiptur, Tumakuru Dist",,,01-08-2024,01/02/2025,Completed
+SKL19324,Anitha,Female,2007-01-06,6772629287,,SSLC,Retail,RET-2023-B05,N,71,"#392, Temple Street, Bengaluru Urban Dist",,Chandrappa,01-09-2023,01/12/2023,Completed
+SKL39740,Komal Prasad,Female,17 yrs,7700479974,,10th,IT-ITES,ITS-2024-B15,N,60,"#196, Temple Street, Gudibande, Chikballapur",0082 4858 0257,,01/06/2024,18/09/2024,Dropped
+ SKL23999  ,Rambabu Varma,Male,2007-10-06,7748508374,,SSLC,Hospitality,HOS-2024-B13,N,29,"#289, Temple Street, Koppa, Mandya",,C/o Pullaiah,05/04/2024,07/06/2024,Dropped
+SKL15661,GOPI REDDY,Male,2005-06-02,7885518955,gopireddy843@example.in,10th Pass,Beauty & Wellness,BNW-2023-B24,Y,89,"#32, Temple Street, Jigani, Bengaluru Urban Dist",,,01/09/2023,01/01/2024,Completed
+SKL90060,Mr Amit Prasad Gupta,Male,10-06-04,8761927812,AMITGUPTA937@MAIL.EXAMPLE.ORG,Diploma,Hospitality,HOS-2023-B04,Y,67,"#11, Main Road, Mulbagal, Kolar Dist",,,01/05/2023,01-11-2023,Completed
+SKL50953,S Asha,Female,2005-02-26,9570779491,ashakumar52@example.com,SSLC,Electrician,ELE-2023-B03,N,56,"#311, Ward 4, Sarjapura, Bengaluru Urban", 008663702169  ,,01/03/2023,07/04/2023,Dropped
+SKL81721,SHEIKH FAIZAN,Male,2007-12-04,9783031729,,10th Pass,Beauty & Wellness,BNW-2024-B11,N,22,"#156, 2nd Cross, Kora, Tumakuru",,Tajuddin Sheikh,01/11/2024,2025-01-22,Dropped
+SKL52829,Zainab Sheikh,,2006-05-23,8234286449,,SSLC,Retail,RET-2023-B15,Y,87,"#109, Temple Street, Mandikal, Chikkaballapura Dist",,Zakir Hussain Sheikh,23/05/2023,23/11/2023,Completed
+SKL86775,Seikh Sahid Kumaar,Male,17 yrs,8602293511,shahidsheikh588@mail.example.org,ITI,Beauty & Wellness,BNW-2023-B11,Y,74,"#181, Temple Street, Srirangapatna, Mandya Dist",,Syed Ahmed,2023-12-01,01/03/2024,Completed
+SKL83985,Sunil  Y.,Male,01-12-00,9.16585E+11,sunilyadav38@example.in,SSLC,IT-ITES,ITS-2023-B21,Y,83,"#101, 2nd Cross, Bannur, Mysuru",,,01/08/2023,01/01/2024,Completed
+SKL96405,Mahesh R,Male,2005-01-14,8853799788,,SSLC,Hospitality,HOS-2023-B05,Y,67,"#81, Temple Street, Nittur, Tumakuru Dist",,Ramesh,01/01/2023,01/07/2023,Completed
+SKL49462,Shwetha Gowda,Female,2002-12-28,9447321778,,10th Pass,Electrician,ELE-2025-B10,N,,"#356, Near Bus Stand, Besagarahalli, Mandya Dist",,,01/05/2025,,Ongoing
+SKL35332,Bhavya,Female,28-03-05,8156135466,bhavyagowda17@example.in,SSLC,Tailoring, TLR-2023-B22  ,Y,85,"#37, Near Bus Stand, Bannur, Mysuru",0087 5656 1911,Krishnappa,01/02/2023,01/06/2023,Completed
+SKL30519,Shaheen Pasha,Female,2006-04-30,,,10th Pass,Hospitality,HOS-2024-B26,N,77,"#118, Ward 4, Nandi, Chikkaballapura Dist",,Zakir Hussain,01/03/2024,01/09/2024,Completed
+SKL55187,Mehrunnisa Kumari Baig,Female,15-01-00, 8920548944  ,,10th,Logistics,LOG-2024-B17,Y,82,"#61, 2nd Cross, Raibag, Belagavi",,,01/11/2024,01-04-2025,Completed
+SKL32719,Manjunath C,Male,18-09-06,  6090028100 ,,ITI,Retail,RET-2023-B09,Y,85," #319, Main Road, Kengeri, Bengaluru Urban Dist  ",,Chandrappa Rao,01/10/2023,01/02/2024,Completed
+SKL99558,Tejaswini,Female,04-11-01,7004516559,tejaswinirao71@example.in,SSLC,IT-ITES,ITS-2023-B28,Y,72,"#72, Ward 4, Sarjapura, Bengaluru Urban Dist",,,01/09/2023,01/12/2023,Completed
+SKL59703,Malathi K.,Female,2004-09-09,090740-68174,malathip679@example.in,Diploma (Mech),IT-ITES,ITS-2025-B20,N,,"#376, Near Bus Stand, Khanapur, Belagavi",,,01/05/2025,,Ongoing
+SKL22343,Murugan P,Male,2008-04-26,060203-88707,,SSLC,Healthcare Assistant,HCA-2024-B21,Y,58,"#363, Temple Street, Yelahanka, Bengaluru Urban Dist",0099 8233 2153,Ponnusamy,01/08/2024,2025-02-01,Completed
+SKL76480,M Girish,Male,09-10-96,7250634837,,SSLC,Beauty & Wellness,BNW-2023-B26,Y,89,"#47, Main Road, Attibele, Bengaluru Urban",,,01/05/2023,2023-08-01,Completed
+SKL75823,Vipin,Male,2004-11-20,6960087684,VIPINMENON212@MAIL.EXAMPLE.ORG,ITI,Retail,RET-2024-B29,Y,72,"#80, Ward 4, Bagepalli, Chikkaballapura Dist",,,01/05/2024,01/11/2024,Completed
+SKL59640,Shri Vipin Nair,Male,1994-08-03,6498714203,vipinnair31@mail.example.org,SSLC,Hospitality,HOS-2023-B21,Y,84,"#195, Temple Street, Jigani, Bengaluru Dist",,,01/01/2023,01/05/2023,Completed
+SKL72672,RIZWAN PASHA,Male,17-01-99,9858732574,,II PUC,Healthcare Assistant,HCA-2024-B23,N,54,"#63, 2nd Cross, Nanjangud, Mysuru",008723414293,,01/10/2024,08/12/2024,Dropped
+SKL45575,Jagadish K,,2003-03-08,9311867019,,PUC,Healthcare Assistant,HCA-2023-B07,Y,90,"#315, 2nd Cross, Vemagal, Kolar Dist",,,01/06/2023,01/11/2023,Completed
+SKL72242,Mohammed Imran,Male,30-10-06,7181312547,,SSLC,Electrician,ELE-2024-B28,Y,80,"#111, Main Road, Hunsur, Mysuru Dist",001826954900,Abraham,01/01/2024,01/07/2024,Completed
+SKL79825,V Nandish,Male,17-11-97,6380121924,,ITI,Tailoring,TLR-2023-B07,Y,57,"#205, Near Bus Stand, Hosakote, Bengaluru Urban",,,01/08/2023,01/01/2024,Completed
+SKL39138,Naresh,Male,2006-10-29,8022277602,,10th,Beauty & Wellness,BNW-2024-B13,N,36,"#361, 2nd Cross, Saundatti, Belagavi",003392132839,Tirupataiah,01/07/2024,27/08/2024,Dropped
+SKL98619,Hemanth Shetty,Male,07-03-06,+91 70634 43710,,ITI,Retail,RET-2024-B25, Y  ,83,"#310, Ward 4, Mulbagilu, Kolar",,Lakshmanappa S,01-03-2024,01/07/2024,Completed
+SKL17202,NA,Male,2006-07-01,1111111111,,10th Pass,Retail,RET-2023-B12,N,70,"#105, Main Road, Khanapur, Belagavi Dist",,Rajagopal,01/10/2023,01/01/2024,Completed
+SKL79435,SONAM PRASAD,Female,06-12-94,9353497748,,Diploma,Tailoring,TLR-2024-B21,Y,81,"#242, 2nd Cross, Chikkodi, Belagavi",,,01/03/2024,01/08/2024,Completed
+SKL39477,Prasanna,Female,24-04-04,8350227746,prasannagoud618@example.in,12th,Healthcare Assistant,HCA-2025-B20,N,," #368, Temple Street, Pandavapura, Mandya  ",,,01/04/2025,,Ongoing
+SKL22743,Mohan Prasad Patil,Male,23-06-06,8325650948,mohanpatil717@mail.example.org,II PUC,Healthcare Assistant,HCA-2024-B06,Y,58,"#17, 2nd Cross, Mysuru Dist",,,01/11/2024,01/04/2025,Completed
+SKL43566,Deepa K,Female,2001-11-11,9975643273,deeparao834@mail.example.org,12th,Tailoring,TLR-2025-B04,N,,"#221, 2nd Cross, Koratagere, Tumkuru Dist",,,01/06/2025,,Ongoing
+SKL82679,R Yashoda,Other,25-09-03,9082770564,yashodamurthy879@example.com,I PUC,IT-ITES,ITS-2024-B03,Y,82,"#257, Near Bus Stand, Hosakote, Bengaluru Urban Dist",006112170437,,01/11/2024,01/04/2025,Completed
+SKL12398,Yogesh,Other,24-10-02,7997418563,yogeshgowda960@mail.example.org,PUC,Healthcare Assistant,HCA-2025-B16,N,,"#121, Main Road, Hampapura, Mysuru",,,01/04/2025,,Ongoing
+SKL19607,S  Selvam,Male,22-06-96,6923351746,,II PUC,Electrician,ELE-2023-B08,N,39,"#374, Ward 4, Chintamani, Chikkaballapura",,,2023-05-01,07-08-2023,Dropped
+SKL23885,Soumya,Female,31-05-08,7982157095,,ITI,Retail,RET-2024-B05,N,52,"#285, Temple Street, Tiptur, Tumakuru",,Kuttan,01-10-2024,17/11/2024,Dropped
+SKL98724,Arshad Khan,Male,2007-03-07,8716298475,,10th Pass,Beauty & Wellness,BNW-2024-B09,Y,80,"#256, Main Road, Kengeri, Bengaluru Urban Dist",008876883849,Moinuddin,2024-06-01,01/11/2024,Completed
+SKL47754,Balaji R,Male,2002-06-25,7521189684,,PUC,Healthcare Assistant,HCA-2024-B25,Y,55,"#180, 2nd Cross, Gubbi, Tumakuru",,,01/04/2024,01/08/2024,Completed
+SKL92039,Sravani  Naidu,Female,09-09-06,,,PUC,Electrician,ELE-2025-B29,N,,"#244, Main Road, Koppa, Mandya",,,01/04/2025,,Ongoing
+SKL17165,Yogesh N,Male,2007-11-10,9768961768,,ITI,Tailoring,TLR-2025-B01,N,,"#117, Near Bus Stand, Hunsur, Mysuru Dist",006899570411, Naaraju Swamy  ,01/04/2025,,Ongoing
+SKL24262,S Suma,Female,1997-09-23,9526322844,,Diploma,Healthcare Assistant,HCA-2024-B16,Y,59,"#65, Main Road, Peresandra, Chikkaballapura Dist",,,01/10/2024,01/02/2025,Completed
+SKL36745,Kum. Pooja,Female,21-03-07,  6617569878 ,harinireddy915@example.com,SSLC,Retail,RET-2024-B25,Y,69,"#248, Main Road, Jigani, Bengaluru Urban Dist",,Krishnappa,01/04/2024,01/10/2024,Completed
+SKL95969,Sahana T,Female,30-01-07,7518226421,,ITI,Retail,RET-2024-B12,Y,71,"#69, Ward 4, Koratagere, Tumakuru",,S/o Thammaiah Achar,2024-05-01,01/10/2024,Completed
+SKL81973,Venkatesh Varma,Male,13-08-01,9049221056,VENKATESHVARMA165@EXAMPLE.COM,SSLC,Healthcare Assistant,HCA-2024-B21,Y,82,"#363, 2nd Cross, Mandikal, Chikkaballapur Dist",,,2024-11-01,01-05-2025,Completed
+ SKL92768  ,Lokesh,Male,05-01-08,7737490994,,SSLC,Beauty & Wellness,BNW-2024-B04,Y,78,"#299, 2nd Cross, Malavalli, Mandya",,C/o Hanumanthappa,01-07-2024,01/10/2024,Completed
+SKL21139,R Dinesh,Male,2005-07-16,,dineshr59@example.in,SSLC,Beauty & Wellness,BNW-2024-B09,Y,76,"#326, Ward 4, Athani, Belagavi Dist",0091 6967 0832,,2024-04-01,2024-09-01,Completed
+SKL47424,Mujeb Hussain,Male,2007-08-29,+91 80834 00170,MUJEEBHUSSAIN411@EXAMPLE.IN,SSLC,Logistics,LOG-2024-B12,N,71,"#70, Temple Street, Hosakote, Bengaluru Urban Dist",0038 1606 0326,Kareem Sab,01/08/2024,01-12-2024,Completed
+SKL47073, Haritha T  ,Female,31-05-00,9172405394,,Graduate,Beauty & Wellness,BNW-2023-B02,Y,83,"#170, 2nd Cross, Gudibande, Chikballapur Dist",0031 3336 1434,,01/05/2023,01/11/2023,Completed
+SKL73954,Ravi Reddy, Male  ,16-06-03,8841749161,ravireddy755@example.in,SSLC,IT-ITES,ITS-2023-B28,Y,79,"#279, Temple Street, Anekal, Bengaluru Urban",,,01/06/2023,01/11/2023,Completed
+SKL59167,A Madhavi,Female,26-05-02,7007982338,madhavichowdary193@mail.example.org,SSLC,Healthcare Assistant,HCA-2024-B19,Y,61,"#381, 2nd Cross, Maddur, Mandya",,,01/01/2024,01/04/2024,Completed
+SKL10742,Mehrunnisa,Female,14-10-05,8275526354,mehrunnisapasha858@example.in,SSLC,Healthcare Assistant,HCA-2025-B30,N,,"#164, Main Road, Mysore",,,01/05/2025,,Ongoing
+SKL33977,Sandip Kumaar Kumaar,Male,2007-08-21,7632493845,,SSLC,Hospitality,HOS-2024-B20,N,80,"#282, Main Road, Attibele, Bengaluru Urban Dist",,Radhe Shyam Kumar,01/10/2024,01-03-2025,Completed
+SKL53716,Gayathri S,,24-03-01,,,SSLC,Beauty & Wellness,BNW-2023-B02,N,87,"#138, Main Road, Kyalanur, Kolar",,,01/05/2023,01/08/2023,Completed
+SKL31626,Durga Chowdary,Female,1999-11-14,6280222446,durgachowdary691@mail.example.org,B.Sc,Electrician,ELE-2023-B30,Y,69,"#384, Near Bus Stand, Gubbi, Tumakuru",,,01/03/2023,01/07/2023,Completed
+SKL31896,E Sindhu,Female,26-03-08, 9272581225  ,sindhurao668@example.in,SSLC,Retail,RET-2025-B25,N,,"#256, Temple Street, Pandavapura, Mandya",0044 6567 0162,Eshwarappa,01/04/2025,,Ongoing
+SKL53820,Pooja T,Female,2002,8257349985,poojanaik42@mail.example.org,ITI,Beauty & Wellness,BNW-2024-B21,N,60,"#396, Near Bus Stand, Saundatti, Belagavi Dist",0092 4490 0915,,01/07/2024,01/12/2024,Completed
+SKL76504,G HARITHA,Female,07-06-06,8323074874,,10th,Hospitality,HOS-2024-B11,Y,60,"#284, Temple Street, Hebbagodi, Bengaluru Urban",,,2024-09-01,01/02/2025,Completed
+SKL71240,Shaheen Sri Khan,Female,17-07-00,+91 79858 79806,,10th Pass,Hospitality,HOS-2024-B19,Y,55,"#374, Main Road, Sidlaghatta, Chikkaballapur Dist",,,01/06/2024,01/11/2024,Completed
+SKL54390,Sudeep L,Male,1995-03-19,9359655289,,II PUC,Electrician,ELE-2023-B19,Y,70,"#258, Ward 4, Bilikere, Mysuru",,,01/06/2023,01/10/2023,Completed
+SKL40134,Y Padma,Female,1999-03-20,8297925384,,10th Pass,Electrician,ELE-2024-B16, Y  ,62,"#232, Near Bus Stand, Huthur, Kolara",,,01/10/2024,01/04/2025,Completed
+SKL76618,L Chetan,Male,16-09-07,9605313978,,SSLC,Retail,RET-2024-B23,N,63,"#270, Main Road, Yelahanka, Bengaluru Urban",,Lakshmanappa,01/05/2024,01/09/2024,Completed
+SKL66351,K Raghavendra,Male,1995-04-02,6624916569,,PUC,Healthcare Assistant,HCA-2023-B03,Y,74,"#63, Main Road, Savadatti, Belagavi Dist",,,01/08/2023,01/12/2023,Completed
+SKL62211,Mahendra Naidu,Male,1996-11-11,8617891771,MAHENDRANAIDU696@MAIL.EXAMPLE.ORG,10th Pass,IT-ITES,ITS-2023-B08,Y,93,"#96, Ward 4, Tiptur, Tumakuru Dist",003786411894,,01/12/2023,01/06/2024,Completed
+SKL78773,Karthik N,Male,2005-02-25,9653538962,,Diploma,Tailoring, TLR-2025-B25  ,N,,"#40, Ward 4, Kolar",,,01/05/2025,,Ongoing
+SKL49655,Manjunath ,Male,2004-07-28,9863824698,,10th,Retail,RET-2025-B23,N,,"#275, Ward 4, Hosakote, Bengaluru Urban Dist",,,01/04/2025,,Ongoing
+SKL50421,Sirisha B,Female,1996-12-01,  7678456611 ,,10th Pass,IT-ITES,ITS-2023-B23,Y,63,"#276, Near Bus Stand, Hebbagodi, Bengaluru Urban",,,01/03/2023,01/08/2023,Completed
+SKL42496,Vasuki D,Female,2005-08-06,6196047220,,10th Pass,Retail,RET-2023-B26,Y,92,"#100, 2nd Cross, Jayapura, Mysuru Dist",,S/o Duraisamy,01/05/2023,01/08/2023,Completed
+SKL75802,C Hema,Female,2006-07-26,8922220065,,10th,Healthcare Assistant,HCA-2023-B09,Y,93,"#64, 2nd Cross, Jayapura, Mysuru",,Chikkanna,01/09/2023,2024-03-01,Completed
+SKL78809,Mohan Raj Gowda,Male,2004-12-23,7130509639,,10th,Healthcare Assistant,HCA-2023-B02,Y,57,"#258, Temple Street, Kunigallu, Tumakuru",,,01/10/2023,01-01-2024,Completed
+SKL52625,Naik Nandish,Male,12-02-08,9108296829,nandishnaik665@example.in,SSLC,Logistics,LOG-2024-B22,N,27,"#114, 2nd Cross, Kengeri, Bengaluru Urban",,Ramesh Naik,01/10/2024,13/12/2024,Dropped
+SKL68207,Y S.,Male,2005-08-15,8605182080,satishreddy351@mail.example.org,12th,Beauty & Wellness,BNW-2024-B06,N,38,"#222, Near Bus Stand, Huthur, Kolar",,,01/02/2024,05/06/2024,Dropped
+SKL84489,Heena,Female,19-06-07,8578002443,,10th, Electrician  ,ELE-2024-B30,N,49,"#142, Near Bus Stand, Sarjapura, Bengaluru Urban",0010 9328 2125,,08/04/2024,2024-06-27,Dropped
+SKL77987,Muhammad Imran,Male,20-05-03,7532478110,,10th,Retail,RET-2024-B29,Y,74,"#166, Main Road, Mulbagilu, Kolar Dist",0000 4683 5241,,01/05/2024,01/09/2024,Completed
+,,,,,,,,,,,,,,,,
+SKL43603,Ankit Paswan,Male,29-06-07,8693168151,ankitpaswan430@example.in,10th,Tailoring,TLR-2024-B12,N,21,"#334, Main Road, Nittur, Tumkuru Dist",003357019165,Suresh Chand,01/06/2024,25/06/2024,Dropped
+SKL79626,Jagadish  Kumar Heegde,Male,27-03-05,8416101975,,II PUC,IT-ITES,ITS-2025-B19,N,,"#139, Ward 4, Anekal, Bengaluru Urban",,,01/03/2025,,Ongoing
+SKL88237,Kiran Paswan,Female,2005-04-08,9319010762,kiranpaswan918@mail.example.org,PUC,Retail,RET-2024-B04,Y,68,"#173, Near Bus Stand, Nittur, Tumakuru Dist",,,01/02/2024,01/06/2024,Completed
+ SKL95829  ,Raghavendra Reddy,Male,2002-10-02,6118771398,,SSLC,Tailoring,TLR-2023-B29,Y,90,"#274, Main Road, Maddur, Mandya Dist",,,01/11/2023,01/04/2024,Completed
+SKL29996,SRAWANI J,Female,2006-10-21,8422521602,,SSLC,Tailoring,TLR-2025-B08,N,,"#70, Temple Street, T Narasipura, Mysuru Dist",,,01/05/2025,,Ongoing
+SKL38597,Rukhsar Sri Pasha,Female,2001-06-24,8974163228,,SSLC,Beauty & Wellness,BNW-2025-B06,N,,"#324, Near Bus Stand, Bannur, Mysuru",,,01/02/2025,,Ongoing
+SKL83809,Mohammed Imran,Male,21-03-01,8146747023,,PUC,IT-ITES,ITS-2024-B14, Y  ,63,"#316, Ward 4, Narasapura, Kolar",,,2024-01-01,01/04/2024,Completed
+SKL84080,Vipin Nair,Male,2007-01-16,7960483182,,ITI,Tailoring,TLR-2024-B15,Y,92,"#135, Near Bus Stand, Kengeri, Bengaluru Urban Dist",, Joseph  ,01/06/2024,01/09/2024,Completed
+SKL77561,Kavya,Female,2005-11-14,9936834021,,10th Pass,Logistics,LOG-2023-B26,Y,87,"#267, Ward 4, Bannur, Mysuru Dist",,Anjaneyulu Varma,01/08/2023,01/01/2024,Completed
+SKL21854,Vinay,Male,13-07-02,9534930966,,B.Sc,Beauty & Wellness,BNW-2024-B03,Y,91,"#126, Main Road, Bengaluru Urban Dist",,,01/08/2024,01/11/2024,Completed
+SKL74019,Kavitha,Female,2003-08-16,9445101598,,10th Pass,Tailoring,TLR-2023-B03,Y,69,"#69, 2nd Cross, Hebbagodi, Bangalore Dist",,,01/04/2023,01/07/2023,Completed
+SKL93377,Pooja Naik,Female,1997-02-14,8716170297,,PUC,Retail,RET-2025-B15,N,,"#52, 2nd Cross, Peresandra, Chikkaballapura Dist",,,01/06/2025,,Ongoing
+SKL53813,Heeena,Female,2007-06-19,085780-02443,,10th Pass,Electrician,ELE-2024-B30,N,49,"#4, 2nd Cross, Sarjapur, Bangalore Dist", 001093282125  ,Abdul Gafoor,08/04/2024,27/06/2024,Dropped
+SKL87851,Naik Pooja,Female,14-02-97,8716170297,,12th,Retail,RET-2025-B15,N,," #84, Main Road, Peresandra, Chikkaballapura Dist  ",,,01-06-2025,,Ongoing
+SKL91405,Hema S,Female,29-07-03,  7567974631 ,,PUC,Tailoring,TLR-2024-B20,Y,76,"#239, 2nd Cross, Hebbagodi, Bengaluru Urban Dist",,,01/09/2024,01/03/2025,Completed
+SKL39423,Ramesha,Male,27 yrs, 8274946454  ,,B.Sc,Healthcare Assistant,HCA-2024-B26,Y,57,"#26, Ward 4, Hebbur, Tumakuru Dist",,,01-03-2024,01/08/2024,Completed
+SKL47464,Manjjula D,Female,2006-05-08,9576406336,,SSLC,IT-ITES,ITS-2023-B22,Y,57,"#110, 2nd Cross, Hampapura, Mysuru",,Doddannna,01/01/2023,01-06-2023,Completed
+SKL49219,Karthik N,Male,2005-02-25,9653538962,,Diploma,Tailoring,TLR-2025-B25,N,,"#206, Temple Street, Vemagal, Kolar",,,2025-05-01,,Ongoing
+SKL32543,Sreejith,Male,12-05-08,7132940275,,SSLC,Hospitality,HOS-2024-B15,Y,59," #53, Ward 4, Srinivaspur, Kolar  ",,Varghese Kurian,2024-11-01,2025-03-01,Completed
+SKL44864,Rinki Paswan,Female,22-08-98,6809816608,,Diploma (Mech),IT-ITES,ITS-2024-B12,Y,86,"#372, Main Road, Kunigal, Tumakuru",,,01-01-2024,01-05-2024,Completed
+SKL66107,Mohammed Irfan Shariff,Male,23 yrs,7238794026,,I PUC,Beauty & Wellness,BNW-2023-B17,Y,59,"#305, Near Bus Stand, Kunigallu, Tumkur Dist",008585218625,,01/05/2023,2023-09-01,Completed
+SKL47413,Mallikarjun  Shetty,Male,2006-08-28,8088885037,mallikarjunshetty939@mail.example.org,12th,IT-ITES,ITS-2024-B15,Y,79,"#124, Ward 4, Gubbi, Tumakuru",004180848296,,01/11/2024,01/04/2025,Completed
+SKL30642,M Krishna,Male,2005-04-08,7503346074,,10th,Hospitality, HOS-2023-B20  , Y  ,89,"#399, Main Road, Khanapur, Belagavi Dist",001973486071,,01/05/2023,01/08/2023,Completed
+SKL41757,Shri Senthil K,Male,2004-10-16,7373379121,SENTHILK983@EXAMPLE.COM,ITI,IT-ITES,ITS-2024-B25,Y,91,"#201, Temple Street, Koratagere, Tumakuru",,,01/03/2024,01/08/2024,Completed
+
+Total records: 680,,,,,,,,,,,,,,,,

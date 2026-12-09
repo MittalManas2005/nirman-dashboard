@@ -1,0 +1,108 @@
+{
+  "school_portal_2022.xlsx": {
+    "portal": "SCHOOL",
+    "mapping": {
+      "Student ID": "portal_record_id",
+      "Student Name": "full_name",
+      "Gender (M/F)": "gender",
+      "DOB": "dob",
+      "Class": "education",
+      "School Name": "school_name",
+      "Father/Guardian Name": "guardian_name",
+      "Village": "village",
+      "District": "district",
+      "Guardian Mobile": "guardian_phone",
+      "Attendance %": "attendance_pct",
+      "Annual Grade": "annual_grade",
+      "Admission Date": "start_date",
+      "Programme Status": "status",
+      "Exit Date": "exit_date",
+      "Academic Year": "project_name"
+    }
+  },
+  "school_portal_2024.csv": {
+    "portal": "SCHOOL",
+    "mapping": {
+      "Student ID": "portal_record_id",
+      "Name of Student": "full_name",
+      "Gender": "gender",
+      "DOB": "dob",
+      "Class": "education",
+      "School Name": "school_name",
+      "Father's Name": "guardian_name",
+      "Village": "village",
+      "District": "district",
+      "Parent Mobile No.": "guardian_phone",
+      "Attendance %": "attendance_pct",
+      "Annual Grade": "annual_grade",
+      "Admission Date": "start_date",
+      "Programme Status": "status",
+      "Exit Date": "exit_date",
+      "Academic Year": "project_name"
+    }
+  },
+  "skills_portal_batchA.xlsx": {
+    "portal": "SKILLS",
+    "mapping": {
+      "Candidate ID": "portal_record_id",
+      "Full Name": "full_name",
+      "Sex": "gender",
+      "Date of Birth": "dob",
+      "Mobile": "phone",
+      "Email": "email",
+      "Qualification": "education",
+      "Course": "course",
+      "Batch": "batch",
+      "Certified (Y/N)": "certified",
+      "Score": "score",
+      "Address": "address",
+      "Aadhaar": "aadhaar",
+      "Guardian Name": "guardian_name",
+      "Batch Start": "start_date",
+      "Batch End": "exit_date",
+      "Status": "status"
+    }
+  },
+  "skills_portal_batchB.csv": {
+    "portal": "SKILLS",
+    "mapping": {
+      "Candidate ID": "portal_record_id",
+      "Full Name": "full_name",
+      "Sex": "gender",
+      "Date of Birth": "dob",
+      "Mobile": "phone",
+      "Email": "email",
+      "Qualification": "education",
+      "Course": "course",
+      "Batch": "batch",
+      "Certified (Y/N)": "certified",
+      "Score": "score",
+      "Address": "address",
+      "Aadhaar": "aadhaar",
+      "Guardian Name": "guardian_name",
+      "Batch Start": "start_date",
+      "Batch End": "exit_date",
+      "Status": "status"
+    }
+  },
+  "hiring_portal_2025.xlsx": {
+    "portal": "HIRING",
+    "mapping": {
+      "Applicant Ref": "portal_record_id",
+      "Name": "full_name",
+      "Age": "age",
+      "Gender": "gender",
+      "Phone 1": "phone",
+      "Phone 2": "alt_phone",
+      "Email": "email",
+      "Highest Education": "education",
+      "Employer": "employer",
+      "Designation": "designation",
+      "Salary Band": "salary_band",
+      "Date of Joining": "start_date",
+      "City": "city",
+      "Retention Status": "status",
+      "Exit Date": "exit_date"
+    }
+  }
+}

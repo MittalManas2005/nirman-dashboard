@@ -1,0 +1,34 @@
+{
+  "people": 3000,
+  "source_records": 4850,
+  "records_per_file": {
+    "hiring_portal_2025.xlsx": 584,
+    "school_portal_2022.xlsx": 1503,
+    "school_portal_2024.csv": 1220,
+    "skills_portal_batchA.xlsx": 863,
+    "skills_portal_batchB.csv": 680
+  },
+  "people_in_multiple_portals": 960,
+  "sibling_pairs": 494,
+  "twin_pairs": 18,
+  "same_name_groups": 36,
+  "phone_changed_people": 70,
+  "no_contact_overlap_people": 30,
+  "hiring_age_only_with_dob_record": 450,
+  "married_name_changes": 18,
+  "eligible_not_enrolled": 792,
+  "within_portal_duplicates": 83,
+  "junk_rows": 45,
+  "archetypes": {
+    "SA_ELIGIBLE_SD": 240,
+    "SA_SD": 510,
+    "SA_ONLY": 1140,
+    "SA_SD_IH": 210,
+    "SD_ONLY": 420,
+    "IH_ONLY": 120,
+    "SD_ELIGIBLE_IH": 120,
+    "SD_IH": 240
+  },
+  "max_records_per_person": 4,
+  "as_of": "2025-06-30"
+}
