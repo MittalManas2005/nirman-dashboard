@@ -13,3 +13,8 @@
 - Planted counts at N=3000 (seed 42): 494 sibling pairs, 18 twin pairs, 36 same-name groups, 70 phone changes, 30 no-contact-overlap people, 450 age-only hiring records with a DOB record, 18 married-name changes, 774 eligible-not-enrolled.
 - Fixture set: same generator with `--n 200` (`make fixtures`, and generated on the fly by tests).
 - Tests: determinism, every 12.6 minimum, truth coverage, messiness, fixture scaling.
+
+## Milestone 2 — DB models, migrations, seed
+- Alembic initial migration for all tables; `python -m app.cli migrate` / `seed-reference` (idempotent).
+- Seeded: 3 portals (field schemas, hashed API keys), 3 programs (SA, SD, IH), 3 default eligibility rules, 4 templates x 3 channels x 3 languages (en/hi/kn), default column mappings, admin user.
+- Tests: upgrade on SQLite and PostgreSQL (`PG_TEST_URL`), schema == models (autogenerate diff is empty), seeding idempotent.
