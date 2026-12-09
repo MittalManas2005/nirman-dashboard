@@ -13,11 +13,14 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 
 ROUTERS = [
     "auth",
+    "users",
+    "projects",
     "dashboard",
     "ingest",
     "ocr",
     "beneficiaries",
     "review",
+    "merge_requests",
     "suggestions",
     "messaging",
     "settings",

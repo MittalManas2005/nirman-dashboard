@@ -19,10 +19,17 @@ from ..db import get_db
 from ..ingest.pipeline import program_code_for, run_pipeline, scrub, upload_path
 from ..ingest.spreadsheet import apply_mapping, parse_table, suggest_mapping
 from ..matching.engine import preview_matches
+from ..matching.merge_requests import create_beneficiary_for_project
 from ..models import AppUser, ColumnMapping, IngestionJob, Portal
 from ..normalize.contact import mask_phone
 from ..normalize.record import CANONICAL_FIELDS, mask_aadhaar_raw, normalize_record
-from ..security import admin_required, portal_from_api_key
+from ..security import (
+    current_user,
+    normalize_role,
+    pm_or_admin_required,
+    portal_from_api_key,
+    require_project_access,
+)
 from ..worker import enqueue
 from .common import Page, iso, paginate
 
@@ -49,13 +56,13 @@ async def _read_upload(f: UploadFile, allowed: set[str]) -> bytes:
 
 
 @router.get("/api/portals")
-def list_portals(db: Session = Depends(get_db), _: AppUser = Depends(admin_required)):
+def list_portals(db: Session = Depends(get_db), _: AppUser = Depends(current_user)):
     return [{"id": p.id, "code": p.code, "name": p.name, "id_prefix": p.id_prefix, "field_schema": p.field_schema}
             for p in db.scalars(select(Portal).order_by(Portal.id))]
 
 
 @router.get("/api/canonical-fields")
-def canonical_fields(_: AppUser = Depends(admin_required)):
+def canonical_fields(_: AppUser = Depends(current_user)):
     return CANONICAL_FIELDS
 
 
@@ -96,7 +103,7 @@ async def spreadsheet_preview(
     upload_token: str | None = Form(None),
     mapping: str | None = Form(None),
     db: Session = Depends(get_db),
-    user: AppUser = Depends(admin_required),
+    user: AppUser = Depends(pm_or_admin_required),
 ):
     portal = _portal(db, portal_code)
     if file is not None:
@@ -147,7 +154,7 @@ class CommitIn(BaseModel):
 
 
 @router.post("/api/ingest/spreadsheet/commit")
-def spreadsheet_commit(body: CommitIn, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
+def spreadsheet_commit(body: CommitIn, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     portal = _portal(db, body.portal_code)
     if "/" in body.upload_token or ".." in body.upload_token or not upload_path(body.upload_token).exists():
         raise HTTPException(404, "upload not found; preview again")
@@ -166,13 +173,16 @@ def spreadsheet_commit(body: CommitIn, db: Session = Depends(get_db), user: AppU
 
 
 class ManualIn(BaseModel):
-    portal_code: str
+    portal_code: str = "SCHOOL"
+    project_id: int | None = None
     fields: dict = Field(default_factory=dict)
 
 
 @router.post("/api/ingest/manual/check")
-def manual_check(body: ManualIn, db: Session = Depends(get_db), _: AppUser = Depends(admin_required)):
+def manual_check(body: ManualIn, db: Session = Depends(get_db), user: AppUser = Depends(current_user)):
     """Live 'possible existing person' panel: the matcher in read-only mode."""
+    if body.project_id is not None:
+        require_project_access(db, user, body.project_id, manage=False)
     portal = _portal(db, body.portal_code)
     f = dict(body.fields)
     f.setdefault("portal_record_id", "PREVIEW")
@@ -185,7 +195,30 @@ def manual_check(body: ManualIn, db: Session = Depends(get_db), _: AppUser = Dep
 
 
 @router.post("/api/ingest/manual")
-def manual_entry(body: ManualIn, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
+def manual_entry(body: ManualIn, db: Session = Depends(get_db), user: AppUser = Depends(current_user)):
+    if body.project_id is not None or normalize_role(user.role) == "field_operator":
+        if body.project_id is None:
+            raise HTTPException(403, "Field Operators must enter beneficiaries into an assigned project")
+        proj = require_project_access(db, user, body.project_id, manage=False)
+        fields = dict(body.fields)
+        fields.setdefault("source_db", body.portal_code.lower() if body.portal_code else f"project_{proj.id}")
+        if fields.get("portal_record_id") and not fields.get("source_id"):
+            fields["source_id"] = fields["portal_record_id"]
+        try:
+            out = create_beneficiary_for_project(db, user, proj, fields)
+        except ValueError as e:
+            raise HTTPException(422, str(e)) from e
+        db.commit()
+        b = out["beneficiary"]
+        return {
+            "job_id": None,
+            "stats": {"new_master": 0 if out["existing_via_identity_link"] else 1, "merge_requests": len(out["merge_requests"])},
+            "beneficiary_id": b.id,
+            "match_status": "linked_existing" if out["existing_via_identity_link"] else ("pending_review" if out["merge_requests"] else "new_master"),
+            "merge_requests_created": [m.id for m in out["merge_requests"]],
+            "warnings": [],
+        }
+
     portal = _portal(db, body.portal_code)
     f = dict(body.fields)
     if not f.get("portal_record_id"):
@@ -229,7 +262,7 @@ def _job_out(j: IngestionJob) -> dict:
 
 @router.get("/api/ingestion-jobs")
 def list_jobs(page: Page = Depends(), mode: str | None = None, db: Session = Depends(get_db),
-              _: AppUser = Depends(admin_required)):
+              _: AppUser = Depends(pm_or_admin_required)):
     stmt = select(IngestionJob).order_by(IngestionJob.id.desc())
     if mode:
         stmt = stmt.where(IngestionJob.mode == mode)
@@ -237,7 +270,7 @@ def list_jobs(page: Page = Depends(), mode: str | None = None, db: Session = Dep
 
 
 @router.get("/api/ingestion-jobs/{job_id}")
-def get_job(job_id: int, db: Session = Depends(get_db), _: AppUser = Depends(admin_required)):
+def get_job(job_id: int, db: Session = Depends(get_db), _: AppUser = Depends(pm_or_admin_required)):
     j = db.get(IngestionJob, job_id)
     if j is None:
         raise HTTPException(404)
@@ -247,7 +280,7 @@ def get_job(job_id: int, db: Session = Depends(get_db), _: AppUser = Depends(adm
 
 
 @router.get("/api/ingestion-jobs/{job_id}/errors.csv")
-def job_errors(job_id: int, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
+def job_errors(job_id: int, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     j = db.get(IngestionJob, job_id)
     if j is None:
         raise HTTPException(404)

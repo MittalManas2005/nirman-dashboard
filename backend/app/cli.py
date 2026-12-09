@@ -59,6 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("migrate")
     sub.add_parser("seed-reference")
+    sub.add_parser("seed-local")
     d = sub.add_parser("load-demo")
     d.add_argument("--dir", default=str(REPO_DIR / "datagen" / "out"))
     d.add_argument("--only", nargs="*", default=None, help="file names to load")
@@ -71,6 +72,19 @@ def main(argv: list[str] | None = None) -> int:
         migrate()
     elif args.cmd == "seed-reference":
         seed_reference()
+    elif args.cmd == "seed-local":
+        migrate()
+        from .db import SessionLocal
+        from .eligibility.engine import refresh_suggestions
+        from .seed import seed_local_data
+
+        db = SessionLocal()
+        try:
+            res = seed_local_data(db)
+            refresh_suggestions(db)
+            print(res)
+        finally:
+            db.close()
     elif args.cmd == "load-demo":
         load_demo(args.dir, args.only, args.all)
     elif args.cmd == "refresh-suggestions":

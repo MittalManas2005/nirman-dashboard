@@ -10,7 +10,7 @@ from ..db import get_db
 from ..matching.engine import resolve_candidate
 from ..models import AppUser, Beneficiary, MatchCandidate, Portal, SourceRecord
 from ..normalize.contact import mask_phone
-from ..security import admin_required
+from ..security import accessible_beneficiary_ids, normalize_role, pm_or_admin_required
 from .common import Page, iso, paginate
 
 router = APIRouter(prefix="/api/review-queue", tags=["review"])
@@ -99,9 +99,19 @@ def _cand_out(db: Session, c: MatchCandidate, portals: dict, full: bool = False)
 
 @router.get("")
 def queue(page: Page = Depends(), status: str = "pending", min_score: float | None = None,
-          max_score: float | None = None, db: Session = Depends(get_db), _: AppUser = Depends(admin_required)):
+          max_score: float | None = None, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     portals = {p.id: p.code for p in db.scalars(select(Portal))}
     stmt = select(MatchCandidate).where(MatchCandidate.status == status)
+    allowed = accessible_beneficiary_ids(db, user)
+    if allowed is not None:
+        if not allowed:
+            stmt = stmt.where(MatchCandidate.id == -1)
+        else:
+            rec_ids = list(db.scalars(select(SourceRecord.id).where(SourceRecord.master_id.in_(allowed))))
+            stmt = stmt.where(
+                MatchCandidate.beneficiary_id.in_(allowed)
+                | (MatchCandidate.record_a_id.in_(rec_ids) if rec_ids else False)
+            )
     if min_score is not None:
         stmt = stmt.where(MatchCandidate.score >= min_score)
     if max_score is not None:
@@ -114,10 +124,15 @@ def queue(page: Page = Depends(), status: str = "pending", min_score: float | No
 
 
 @router.get("/{cand_id}")
-def detail(cand_id: int, db: Session = Depends(get_db), _: AppUser = Depends(admin_required)):
+def detail(cand_id: int, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     c = db.get(MatchCandidate, cand_id)
     if c is None:
         raise HTTPException(404)
+    allowed = accessible_beneficiary_ids(db, user)
+    if allowed is not None:
+        ra = db.get(SourceRecord, c.record_a_id)
+        if c.beneficiary_id not in allowed and (not ra or ra.master_id not in allowed):
+            raise HTTPException(403, "Access denied for this review candidate")
     portals = {p.id: p.code for p in db.scalars(select(Portal))}
     return _cand_out(db, c, portals, full=True)
 
@@ -127,10 +142,15 @@ class DecisionIn(BaseModel):
 
 
 @router.post("/{cand_id}/decision")
-def decide(cand_id: int, body: DecisionIn, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
+def decide(cand_id: int, body: DecisionIn, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     c = db.get(MatchCandidate, cand_id)
     if c is None:
         raise HTTPException(404)
+    allowed = accessible_beneficiary_ids(db, user)
+    if allowed is not None:
+        ra = db.get(SourceRecord, c.record_a_id)
+        if c.beneficiary_id not in allowed and (not ra or ra.master_id not in allowed):
+            raise HTTPException(403, "Access denied for this review candidate")
     try:
         res = resolve_candidate(db, c, body.decision, user.id)
     except ValueError as e:

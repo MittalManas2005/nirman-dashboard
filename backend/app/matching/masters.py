@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..audit import audit
+from ..logs import log_app
 from ..models import (
     Beneficiary,
     Enrollment,
@@ -259,6 +260,7 @@ def merge(db: Session, from_id: int, into_id: int, user_id: int | None, reason: 
     _resolve_internal_candidates(db, dst.id, user_id)
     audit(db, user_id, "merge", "beneficiary", dst.id, {"from": src.nirmaan_id, "into": dst.nirmaan_id,
                                                          "merge_log_id": log.id, "reason": reason})
+    log_app(db, user_id, "merge", "beneficiary", dst.id, {"from_id": src.id}, {"into_id": dst.id, "merge_log_id": log.id})
     return log
 
 
@@ -311,6 +313,7 @@ def unmerge(db: Session, log_id: int, user_id: int | None) -> MergeLog:
         db.add(Event(beneficiary_id=b.id, type="unmerged", description=f"Unmerged {src.nirmaan_id} from {dst.nirmaan_id}",
                      event_date=date.today(), meta={"merge_log_id": log.id}))
     audit(db, user_id, "unmerge", "beneficiary", dst.id, {"merge_log_id": log.id, "restored": src.nirmaan_id})
+    log_app(db, user_id, "unmerge", "beneficiary", dst.id, {"merge_log_id": log.id}, {"restored_id": src.id})
     return log
 
 

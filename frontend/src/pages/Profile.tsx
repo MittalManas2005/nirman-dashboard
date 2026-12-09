@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../lib/api";
+import { normalizeRole, useOptionalAuth } from "../lib/auth";
 import {
   Badge, Card, Empty, ErrorBox, Modal, PROGRAM_COLORS, ProgramChip, Spinner, StatusBadge, fmtDate, fmtDateTime,
 } from "../components/ui";
@@ -17,6 +18,10 @@ export default function ProfilePage() {
   const { id } = useParams();
   const nav = useNavigate();
   const qc = useQueryClient();
+  const { user } = useOptionalAuth();
+  const role = normalizeRole(user?.role);
+  const isAdmin = !role || role === "admin";
+  const isPmOrAdmin = !role || role === "admin" || role === "project_manager";
   const q = useQuery({ queryKey: ["profile", id], queryFn: () => api<Profile>(`/api/beneficiaries/${id}`) });
   const [revealed, setRevealed] = useState<any>(null);
   const [mergeOpen, setMergeOpen] = useState(false);
@@ -58,7 +63,9 @@ export default function ProfilePage() {
           <div className="text-sm text-slate-500 font-mono">{p.nirmaan_id}</div>
         </div>
         <div className="flex gap-2">
-          <button className="btn-secondary" onClick={() => setMergeOpen(true)} disabled={p.status !== "active"}>Merge another record into this</button>
+          {isPmOrAdmin && (
+            <button className="btn-secondary" onClick={() => setMergeOpen(true)} disabled={p.status !== "active"}>Merge another record into this</button>
+          )}
         </div>
       </div>
       {p.status !== "active" && p.merged_into_id && (
@@ -83,7 +90,7 @@ export default function ProfilePage() {
             <Row k="Education" v={p.education_level || "-"} />
           </dl>
           <div className="flex flex-wrap gap-2 mt-3">
-            {!revealed && <button className="btn-secondary" onClick={() => reveal.mutate()}>Reveal contact (audited)</button>}
+            {isPmOrAdmin && !revealed && <button className="btn-secondary" onClick={() => reveal.mutate()}>Reveal contact (audited)</button>}
           </div>
           <div className="mt-4 space-y-2 text-sm border-t border-slate-100 pt-3">
             <label className="flex items-center gap-2">
@@ -133,7 +140,7 @@ export default function ProfilePage() {
                   <td className="td">{r.name}<div className="text-xs text-slate-400">{r.dob_precision === "exact" ? r.dob : r.dob_precision} · {r.district || "-"}</div></td>
                   <td className="td"><StatusBadge status={r.match_status} /></td>
                   <td className="td">
-                    {p.source_records.length > 1 && <ConfirmButton label="Unlink" onConfirm={() => unlink.mutate(r.id)} />}
+                    {isAdmin && p.source_records.length > 1 && <ConfirmButton label="Unlink" onConfirm={() => unlink.mutate(r.id)} />}
                   </td>
                 </tr>
               ))}
@@ -193,7 +200,7 @@ export default function ProfilePage() {
           {p.merges.length === 0 ? <Empty>No merges.</Empty> : p.merges.map((m: any) => (
             <div key={m.id} className="flex items-center justify-between text-sm py-1">
               <span>{m.from_nirmaan_id} · {m.reason} · {fmtDateTime(m.created_at)}</span>
-              {m.undone_at ? <Badge>undone</Badge> : <button className="btn-secondary" onClick={() => undo.mutate(m.id)}>Unmerge</button>}
+              {m.undone_at ? <Badge>undone</Badge> : isAdmin ? <button className="btn-secondary" onClick={() => undo.mutate(m.id)}>Unmerge</button> : <Badge tone="gray">merged</Badge>}
             </div>
           ))}
           <ErrorBox error={undo.error || unlink.error} />

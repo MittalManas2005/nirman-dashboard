@@ -17,7 +17,7 @@ from ..ingest.pipeline import run_pipeline
 from ..models import AppUser, IngestionJob, OcrDocument, Portal, SourceRecord, utcnow
 from ..ocr.extract import to_canonical
 from ..ocr_pipeline import ocr_dir
-from ..security import admin_required
+from ..security import pm_or_admin_required
 from ..worker import enqueue
 from .common import Page, iso, paginate
 
@@ -28,7 +28,7 @@ PROGRAM_PORTAL = {"SA": "SCHOOL", "SD": "SKILLS", "IH": "HIRING"}
 
 @router.post("/api/ingest/ocr/upload")
 async def upload(files: list[UploadFile] = File(...), layout: str = Form("auto"), db: Session = Depends(get_db),
-                 user: AppUser = Depends(admin_required)):
+                 user: AppUser = Depends(pm_or_admin_required)):
     if layout not in ("auto", "form", "register"):
         raise HTTPException(422, "layout must be auto, form or register")
     if not files or len(files) > 50:
@@ -70,7 +70,7 @@ def _doc_out(d: OcrDocument) -> dict:
 
 @router.get("/api/ocr/documents")
 def list_docs(page: Page = Depends(), status: str | None = None, db: Session = Depends(get_db),
-              _: AppUser = Depends(admin_required)):
+              _: AppUser = Depends(pm_or_admin_required)):
     stmt = select(OcrDocument).order_by(OcrDocument.id.desc())
     if status:
         stmt = stmt.where(OcrDocument.status == status)
@@ -80,7 +80,7 @@ def list_docs(page: Page = Depends(), status: str | None = None, db: Session = D
 
 
 @router.get("/api/ocr/documents/{doc_id}")
-def get_doc(doc_id: int, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
+def get_doc(doc_id: int, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     d = db.get(OcrDocument, doc_id)
     if d is None:
         raise HTTPException(404)
@@ -98,7 +98,7 @@ def get_doc(doc_id: int, db: Session = Depends(get_db), user: AppUser = Depends(
 
 
 @router.get("/api/ocr/documents/{doc_id}/image")
-def doc_image(doc_id: int, db: Session = Depends(get_db), _: AppUser = Depends(admin_required)):
+def doc_image(doc_id: int, db: Session = Depends(get_db), _: AppUser = Depends(pm_or_admin_required)):
     d = db.get(OcrDocument, doc_id)
     if d is None:
         raise HTTPException(404)
@@ -115,7 +115,7 @@ class VerifyIn(BaseModel):
 
 
 @router.post("/api/ocr/{doc_id}/verify")
-def verify(doc_id: int, body: VerifyIn, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
+def verify(doc_id: int, body: VerifyIn, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     d = db.get(OcrDocument, doc_id)
     if d is None:
         raise HTTPException(404)

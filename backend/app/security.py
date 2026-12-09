@@ -1,8 +1,4 @@
-"""Password hashing, JWT sessions and the role-aware auth dependency.
-
-v1 has a single role (admin). `require_role` exists so new roles can be added later
-without touching the routers: routers depend on `current_user` / `require_role("admin")`.
-"""
+"""Password hashing, JWT sessions, RBAC dependencies, and project-scoped access helpers."""
 from __future__ import annotations
 
 import hashlib
@@ -13,13 +9,54 @@ import bcrypt
 import jwt
 from fastapi import Depends, Header, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .config import get_settings
 from .db import get_db
-from .models import AppUser, Portal
+from .models import AppUser, Beneficiary, Enrollment, Portal, Project, ProjectAssignment
 
 _bearer = HTTPBearer(auto_error=False)
+
+ROLES = {"admin", "project_manager", "field_operator"}
+
+ROLE_ALIASES = {
+    "admin": "admin",
+    "project_manager": "project_manager",
+    "project manager": "project_manager",
+    "pm": "project_manager",
+    "field_operator": "field_operator",
+    "field operator": "field_operator",
+    "field": "field_operator",
+}
+
+ROLE_LABELS = {
+    "admin": "Admin",
+    "project_manager": "Project Manager",
+    "field_operator": "Field Operator",
+}
+
+DASHBOARD_PATHS = {
+    "admin": "/dashboard/admin",
+    "project_manager": "/dashboard/pm",
+    "field_operator": "/dashboard/field",
+}
+
+
+def normalize_role(role: str | None) -> str:
+    if not role:
+        return ""
+    key = role.strip().lower().replace("-", "_")
+    return ROLE_ALIASES.get(key, ROLE_ALIASES.get(key.replace("_", " "), key))
+
+
+def role_label(role: str | None) -> str:
+    norm = normalize_role(role)
+    return ROLE_LABELS.get(norm, role or "")
+
+
+def dashboard_path_for(role: str | None) -> str:
+    return DASHBOARD_PATHS.get(normalize_role(role), "/dashboard/field")
 
 
 def hash_password(pw: str) -> str:
@@ -40,10 +77,11 @@ def hash_api_key(key: str) -> str:
 
 def create_token(user: AppUser) -> str:
     s = get_settings()
+    norm_role = normalize_role(user.role)
     payload = {
         "sub": str(user.id),
         "email": user.email,
-        "role": user.role,
+        "role": norm_role,
         "exp": datetime.now(timezone.utc) + timedelta(minutes=s.jwt_expiry_minutes),
     }
     return jwt.encode(payload, s.secret_key, algorithm="HS256")
@@ -65,8 +103,10 @@ def current_user(
 
 
 def require_role(*roles: str):
+    allowed = {normalize_role(r) for r in roles}
+
     def dep(user: AppUser = Depends(current_user)) -> AppUser:
-        if user.role not in roles:
+        if normalize_role(user.role) not in allowed:
             raise HTTPException(status.HTTP_403_FORBIDDEN, "Insufficient role")
         return user
 
@@ -74,6 +114,55 @@ def require_role(*roles: str):
 
 
 admin_required = require_role("admin")
+pm_or_admin_required = require_role("admin", "project_manager")
+field_or_admin_required = require_role("admin", "field_operator")
+
+
+def accessible_project_ids(db: Session, user: AppUser) -> set[int] | None:
+    """Return None for Admin (all projects), or the set of project IDs this user can access."""
+    r = normalize_role(user.role)
+    if r == "admin":
+        return None
+    assigned = set(db.scalars(select(ProjectAssignment.project_id).where(ProjectAssignment.user_id == user.id)))
+    if r == "project_manager":
+        created = set(db.scalars(select(Project.id).where(Project.created_by == user.id)))
+        return assigned | created
+    return assigned
+
+
+def require_project_access(db: Session, user: AppUser, project_id: int, manage: bool = False) -> Project:
+    proj = db.get(Project, project_id)
+    if proj is None:
+        raise HTTPException(404, "Project not found")
+    r = normalize_role(user.role)
+    if r == "admin":
+        return proj
+    if manage and r != "project_manager":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Only Admins or Project Managers can manage projects")
+    allowed = accessible_project_ids(db, user)
+    if allowed is not None and project_id not in allowed:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You do not have access to this project")
+    return proj
+
+
+def accessible_beneficiary_ids(db: Session, user: AppUser) -> set[int] | None:
+    """Return None for Admin (all beneficiaries), or active beneficiary IDs enrolled in accessible projects."""
+    pids = accessible_project_ids(db, user)
+    if pids is None:
+        return None
+    if not pids:
+        return set()
+    return set(db.scalars(select(Enrollment.beneficiary_id).where(Enrollment.project_id.in_(pids))))
+
+
+def require_beneficiary_access(db: Session, user: AppUser, ben_id: int) -> Beneficiary:
+    b = db.get(Beneficiary, ben_id)
+    if b is None:
+        raise HTTPException(404, "beneficiary not found")
+    allowed = accessible_beneficiary_ids(db, user)
+    if allowed is not None and b.id not in allowed:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Access denied for this beneficiary")
+    return b
 
 
 def portal_from_api_key(

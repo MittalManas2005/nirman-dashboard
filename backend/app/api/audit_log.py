@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..db import get_db
-from ..models import AppUser, AuditLog
+from ..models import AppLog, AppUser, AuditLog
 from ..security import admin_required
 from .common import Page, iso, paginate
 
@@ -40,3 +40,33 @@ def audit_log(page: Page = Depends(), action: str | None = None, entity_type: st
     out["entity_types"] = [r for (r,) in db.execute(select(AuditLog.entity_type).group_by(AuditLog.entity_type).order_by(AuditLog.entity_type))]
     out["total_all"] = db.scalar(select(func.count()).select_from(AuditLog))
     return out
+
+
+@router.get("/api/app-logs")
+def app_logs(
+    page: Page = Depends(),
+    action: str | None = None,
+    table_name: str | None = None,
+    db: Session = Depends(get_db),
+    _: AppUser = Depends(admin_required),
+):
+    stmt = select(AppLog).order_by(AppLog.id.desc())
+    if action:
+        stmt = stmt.where(AppLog.action == action)
+    if table_name:
+        stmt = stmt.where(AppLog.table_name == table_name)
+    return paginate(
+        db,
+        stmt,
+        page,
+        lambda l: {
+            "id": l.id,
+            "actor": l.actor,
+            "action": l.action,
+            "table_name": l.table_name,
+            "record_id": l.record_id,
+            "old_value": l.old_value,
+            "new_value": l.new_value,
+            "created_at": iso(l.created_at),
+        },
+    )

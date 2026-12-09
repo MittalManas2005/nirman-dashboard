@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, download } from "../lib/api";
+import { normalizeRole, useOptionalAuth } from "../lib/auth";
 import { Card, Empty, ErrorBox, Pagination, ProgramChip, Spinner, fmtDate, useDebounced } from "../components/ui";
 
 type Item = {
@@ -10,6 +11,9 @@ type Item = {
 };
 
 export default function Beneficiaries() {
+  const { user } = useOptionalAuth();
+  const role = normalizeRole(user?.role);
+  const canExport = role !== "field_operator";
   const [sp, setSp] = useSearchParams();
   const [q, setQ] = useState(sp.get("q") || "");
   const dq = useDebounced(q, 300);
@@ -37,9 +41,11 @@ export default function Beneficiaries() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h1 className="h1">Beneficiaries</h1>
-        <button className="btn-secondary" onClick={() => download(`/api/beneficiaries-export.csv?program=${program}&district=${encodeURIComponent(district)}`, "beneficiaries.csv")}>
-          Export CSV
-        </button>
+        {canExport && (
+          <button className="btn-secondary" onClick={() => download(`/api/beneficiaries-export.csv?program=${program}&district=${encodeURIComponent(district)}`, "beneficiaries.csv")}>
+            Export CSV
+          </button>
+        )}
       </div>
       <Card>
         <div className="flex flex-wrap gap-2 mb-3">

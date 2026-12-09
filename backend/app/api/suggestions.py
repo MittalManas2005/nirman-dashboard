@@ -16,7 +16,7 @@ from ..eligibility.evaluator import RuleError, validate
 from ..models import AppUser, Beneficiary, EligibilityRule, Event, NextStageSuggestion, Program
 from ..normalize.contact import mask_phone
 from ..normalize.names import name_features
-from ..security import admin_required
+from ..security import accessible_beneficiary_ids, admin_required, pm_or_admin_required, require_beneficiary_access
 from .common import Page, iso
 
 router = APIRouter(tags=["suggestions"])
@@ -66,19 +66,26 @@ def _out(db: Session, s: NextStageSuggestion, progs: dict[int, Program]) -> dict
 @router.get("/api/suggestions")
 def list_suggestions(page: Page = Depends(), status: str | None = "open", program: str | None = None,
                      district: str | None = None, q: str | None = None, db: Session = Depends(get_db),
-                     _: AppUser = Depends(admin_required)):
+                     user: AppUser = Depends(pm_or_admin_required)):
     progs = {p.id: p for p in db.scalars(select(Program))}
+    allowed = accessible_beneficiary_ids(db, user)
     stmt = suggestion_filter(select(NextStageSuggestion), status or None, program, district, q, db)
+    if allowed is not None:
+        stmt = stmt.where(NextStageSuggestion.beneficiary_id.in_(allowed)) if allowed else stmt.where(NextStageSuggestion.id == -1)
     total = db.scalar(select(func.count()).select_from(stmt.subquery()))
     rows = db.scalars(stmt.order_by(NextStageSuggestion.id).offset(page.offset).limit(page.page_size)).all()
-    counts = dict(db.execute(select(NextStageSuggestion.status, func.count()).group_by(NextStageSuggestion.status)).all())
+    count_stmt = select(NextStageSuggestion.status, func.count()).group_by(NextStageSuggestion.status)
+    if allowed is not None:
+        count_stmt = count_stmt.where(NextStageSuggestion.beneficiary_id.in_(allowed)) if allowed else count_stmt.where(NextStageSuggestion.id == -1)
+    counts = dict(db.execute(count_stmt).all())
     return {"items": [_out(db, s, progs) for s in rows], "total": total, "page": page.page,
             "page_size": page.page_size, "counts": counts}
 
 
 @router.post("/api/suggestions/refresh")
-def refresh(db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
-    stats = refresh_suggestions(db)
+def refresh(db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
+    allowed = accessible_beneficiary_ids(db, user)
+    stats = refresh_suggestions(db, list(allowed) if allowed is not None else None)
     audit(db, user.id, "refresh_suggestions", "next_stage_suggestion", None, stats)
     db.commit()
     return stats
@@ -90,10 +97,11 @@ class PatchIn(BaseModel):
 
 
 @router.patch("/api/suggestions/{sid}")
-def patch(sid: int, body: PatchIn, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
+def patch(sid: int, body: PatchIn, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     s = db.get(NextStageSuggestion, sid)
     if s is None:
         raise HTTPException(404)
+    require_beneficiary_access(db, user, s.beneficiary_id)
     if body.status not in TRANSITIONS.get(s.status, set()):
         raise HTTPException(409, f"cannot move from {s.status} to {body.status}")
     old = s.status

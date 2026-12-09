@@ -16,7 +16,9 @@ from sqlalchemy.orm import Session
 from ..audit import audit
 from ..config import as_of
 from ..db import get_db
+from ..logs import log_app
 from ..matching.masters import merge, unlink_record, unmerge
+from ..matching.merge_requests import create_beneficiary_for_project, recheck_beneficiary_duplicates
 from ..models import (
     AppUser,
     AuditLog,
@@ -24,18 +26,30 @@ from ..models import (
     Enrollment,
     Event,
     Identifier,
+    IdentityLink,
     MatchCandidate,
     MergeLog,
+    Milestone,
     NextStageSuggestion,
     Notification,
     Portal,
     Program,
+    Project,
     SourceRecord,
 )
 from ..normalize.contact import mask_email, mask_phone, normalize_phone
-from ..normalize.dates import age_on
+from ..normalize.dates import age_on, parse_dob
+from ..normalize.misc import normalize_education, normalize_gender
 from ..normalize.names import name_features
-from ..security import admin_required
+from ..security import (
+    accessible_beneficiary_ids,
+    admin_required,
+    current_user,
+    normalize_role,
+    pm_or_admin_required,
+    require_beneficiary_access,
+    require_project_access,
+)
 from .common import Page, iso
 
 router = APIRouter(tags=["beneficiaries"])
@@ -74,13 +88,20 @@ def search(
     q: str | None = None,
     program: str | None = None,
     district: str | None = None,
+    project_id: int | None = None,
     enrollment_status: str | None = None,
     multi_program: bool = False,
     page: Page = Depends(),
     db: Session = Depends(get_db),
-    _: AppUser = Depends(admin_required),
+    user: AppUser = Depends(current_user),
 ):
     stmt = select(Beneficiary.id).where(Beneficiary.status == "active")
+    allowed_ids = accessible_beneficiary_ids(db, user)
+    if allowed_ids is not None:
+        stmt = stmt.where(Beneficiary.id.in_(allowed_ids)) if allowed_ids else stmt.where(Beneficiary.id == -1)
+    if project_id is not None:
+        require_project_access(db, user, project_id, manage=False)
+        stmt = stmt.where(Beneficiary.id.in_(select(Enrollment.beneficiary_id).where(Enrollment.project_id == project_id)))
     if district:
         stmt = stmt.where(Beneficiary.district == district)
     if program or enrollment_status:
@@ -135,9 +156,79 @@ def search(
     bens = {b.id: b for b in db.scalars(select(Beneficiary).where(Beneficiary.id.in_(page_ids)))}
     progs = _programs_of(db, page_ids)
     items = [_list_item(bens[i], progs.get(i, [])) for i in page_ids if i in bens]
-    districts = sorted(d for d in db.scalars(select(Beneficiary.district).where(Beneficiary.status == "active")
-                                             .distinct()) if d)
+    dist_stmt = select(Beneficiary.district).where(Beneficiary.status == "active")
+    if allowed_ids is not None:
+        dist_stmt = dist_stmt.where(Beneficiary.id.in_(allowed_ids)) if allowed_ids else dist_stmt.where(Beneficiary.id == -1)
+    districts = sorted(d for d in db.scalars(dist_stmt.distinct()) if d)
     return {"items": items, "total": total, "page": page.page, "page_size": page.page_size, "districts": districts}
+
+
+class BeneficiaryCreateIn(BaseModel):
+    project_id: int
+    full_name: str
+    gender: str | None = None
+    dob: str | None = None
+    phone: str | None = None
+    guardian_name: str | None = None
+    email: str | None = None
+    district: str | None = None
+    village: str | None = None
+    education: str | None = None
+    status: str = "active"
+    start_date: date | None = None
+    source_db: str | None = None
+    source_id: str | None = None
+
+
+@router.post("/api/beneficiaries", status_code=201)
+def create_beneficiary(
+    body: BeneficiaryCreateIn,
+    db: Session = Depends(get_db),
+    user: AppUser = Depends(current_user),
+):
+    proj = require_project_access(db, user, body.project_id, manage=False)
+    try:
+        res = create_beneficiary_for_project(db, user, proj, body.model_dump())
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    db.commit()
+    b = res["beneficiary"]
+    return {
+        "id": b.id,
+        "nirmaan_id": b.nirmaan_id,
+        "full_name": b.full_name,
+        "existing_via_identity_link": res["existing_via_identity_link"],
+        "merge_requests_created": [
+            {"id": m.id, "primary_beneficiary_id": m.primary_beneficiary_id, "match_score": m.match_score, "reason": m.reason}
+            for m in res["merge_requests"]
+        ],
+    }
+
+
+@router.post("/api/projects/{project_id}/beneficiaries", status_code=201)
+def create_project_beneficiary(
+    project_id: int,
+    body: dict,
+    db: Session = Depends(get_db),
+    user: AppUser = Depends(current_user),
+):
+    proj = require_project_access(db, user, project_id, manage=False)
+    try:
+        res = create_beneficiary_for_project(db, user, proj, body)
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    db.commit()
+    b = res["beneficiary"]
+    return {
+        "id": b.id,
+        "nirmaan_id": b.nirmaan_id,
+        "full_name": b.full_name,
+        "existing_via_identity_link": res["existing_via_identity_link"],
+        "merge_requests_created": [
+            {"id": m.id, "primary_beneficiary_id": m.primary_beneficiary_id, "match_score": m.match_score, "reason": m.reason}
+            for m in res["merge_requests"]
+        ],
+    }
 
 
 def _get(db: Session, ben_id: int) -> Beneficiary:
@@ -167,8 +258,8 @@ def progs_by_code(progs: dict[int, Program]) -> dict[str, str]:
 
 
 @router.get("/api/beneficiaries/{ben_id}")
-def profile(ben_id: int, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
-    b = _get(db, ben_id)
+def profile(ben_id: int, db: Session = Depends(get_db), user: AppUser = Depends(current_user)):
+    b = require_beneficiary_access(db, user, ben_id)
     audit(db, user.id, "view_profile", "beneficiary", b.id, {"nirmaan_id": b.nirmaan_id})
     db.commit()
     progs = _programs_map(db)
@@ -237,15 +328,15 @@ def profile(ben_id: int, db: Session = Depends(get_db), user: AppUser = Depends(
 
 
 @router.get("/api/beneficiaries/{ben_id}/timeline")
-def timeline(ben_id: int, db: Session = Depends(get_db), _: AppUser = Depends(admin_required)):
-    b = _get(db, ben_id)
+def timeline(ben_id: int, db: Session = Depends(get_db), user: AppUser = Depends(current_user)):
+    b = require_beneficiary_access(db, user, ben_id)
     return _timeline(db, b, _programs_map(db), b.consent_cross_program)
 
 
 @router.post("/api/beneficiaries/{ben_id}/reveal")
-def reveal(ben_id: int, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
+def reveal(ben_id: int, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     """Explicit, audited reveal of full contact details."""
-    b = _get(db, ben_id)
+    b = require_beneficiary_access(db, user, ben_id)
     audit(db, user.id, "reveal_contact", "beneficiary", b.id, {"nirmaan_id": b.nirmaan_id})
     db.commit()
     phones = [i.value_normalized for i in b.identifiers if i.type == "phone"]
@@ -253,24 +344,76 @@ def reveal(ben_id: int, db: Session = Depends(get_db), user: AppUser = Depends(a
 
 
 class PatchIn(BaseModel):
+    full_name: str | None = None
+    gender: str | None = None
+    dob: str | None = None
+    phone: str | None = None
+    district: str | None = None
+    village: str | None = None
+    education_level: str | None = None
     consent_cross_program: bool | None = None
     consent_contact: bool | None = None
     preferred_language: str | None = None
 
 
 @router.patch("/api/beneficiaries/{ben_id}")
-def patch(ben_id: int, body: PatchIn, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
-    b = _get(db, ben_id)
+def patch(ben_id: int, body: PatchIn, db: Session = Depends(get_db), user: AppUser = Depends(current_user)):
+    b = require_beneficiary_access(db, user, ben_id)
     changes = body.model_dump(exclude_none=True)
     if "preferred_language" in changes and changes["preferred_language"] not in ("en", "hi", "kn"):
         raise HTTPException(422, "language must be en, hi or kn")
-    for k, v in changes.items():
-        setattr(b, k, v)
+    old = {
+        "full_name": b.full_name,
+        "gender": b.gender,
+        "dob": iso(b.dob),
+        "primary_phone": b.primary_phone,
+        "district": b.district,
+        "village": b.village,
+        "education_level": b.education_level,
+    }
+    data_changed = False
+    if "full_name" in changes:
+        b.full_name = changes["full_name"].strip()
+        b.name_key = name_features(b.full_name)["sorted_key"]
+        data_changed = True
+    if "gender" in changes:
+        b.gender = normalize_gender(changes["gender"])
+        data_changed = True
+    if "dob" in changes:
+        dob_info = parse_dob(changes["dob"])
+        b.dob = dob_info["dob"]
+        b.dob_precision = dob_info["precision"]
+        data_changed = True
+    if "phone" in changes:
+        norm_p, _ = normalize_phone(changes["phone"])
+        b.primary_phone = norm_p or changes["phone"]
+        data_changed = True
+    for k in ("district", "village", "consent_cross_program", "consent_contact", "preferred_language"):
+        if k in changes:
+            setattr(b, k, changes[k])
+            if k in ("district", "village"):
+                data_changed = True
+    if "education_level" in changes:
+        lbl, ord_val = normalize_education(changes["education_level"])
+        b.education_level = lbl or changes["education_level"]
+        b.education_ordinal = ord_val
+    new = {
+        "full_name": b.full_name,
+        "gender": b.gender,
+        "dob": iso(b.dob),
+        "primary_phone": b.primary_phone,
+        "district": b.district,
+        "village": b.village,
+        "education_level": b.education_level,
+    }
     audit(db, user.id, "update", "beneficiary", b.id, changes)
-    db.add(Event(beneficiary_id=b.id, type="note", description="Preferences updated: " + ", ".join(
+    log_app(db, user, "update", "beneficiaries", b.id, old, new)
+    db.add(Event(beneficiary_id=b.id, type="note", description="Profile updated: " + ", ".join(
         f"{k}={v}" for k, v in changes.items()), event_date=date.today()))
+    db.flush()
+    new_mrs = recheck_beneficiary_duplicates(db, b, user) if data_changed else []
     db.commit()
-    return {"ok": True}
+    return {"ok": True, "merge_requests_created": [m.id for m in new_mrs]}
 
 
 class MergeIn(BaseModel):
@@ -279,8 +422,10 @@ class MergeIn(BaseModel):
 
 
 @router.post("/api/beneficiaries/{ben_id}/merge")
-def merge_into(ben_id: int, body: MergeIn, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
-    """Merge `other_id` INTO `ben_id`."""
+def merge_into(ben_id: int, body: MergeIn, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
+    """Merge `other_id` INTO `ben_id` (Admin or Project Manager only)."""
+    require_beneficiary_access(db, user, ben_id)
+    require_beneficiary_access(db, user, body.other_id)
     try:
         log = merge(db, body.other_id, ben_id, user.id, body.reason or "manual merge")
     except ValueError as e:
@@ -316,10 +461,12 @@ def unlink(record_id: int, db: Session = Depends(get_db), user: AppUser = Depend
 
 
 @router.get("/api/source-records/{record_id}")
-def source_record(record_id: int, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
+def source_record(record_id: int, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     r = db.get(SourceRecord, record_id)
     if r is None:
         raise HTTPException(404)
+    if r.master_id:
+        require_beneficiary_access(db, user, r.master_id)
     n = dict(r.normalized_json)
     n["phones"] = [{**p, "value": mask_phone(p["value"])} for p in n.get("phones") or []]
     if n.get("aadhaar"):
@@ -331,22 +478,28 @@ def source_record(record_id: int, db: Session = Depends(get_db), user: AppUser =
 
 class EnrollIn(BaseModel):
     program_code: str
+    project_id: int | None = None
     start_date: date | None = None
     project_name: str | None = None
     suggestion_id: int | None = None
 
 
 @router.post("/api/beneficiaries/{ben_id}/enrollments")
-def add_enrollment(ben_id: int, body: EnrollIn, db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
+def add_enrollment(ben_id: int, body: EnrollIn, db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     """Manual enrollment (e.g. after a suggestion is marked enrolled). The portal record links later via matching."""
-    b = _get(db, ben_id)
+    b = require_beneficiary_access(db, user, ben_id)
+    if body.project_id is not None:
+        require_project_access(db, user, body.project_id, manage=False)
     prog = db.scalars(select(Program).where(Program.code == body.program_code)).one_or_none()
     if prog is None:
         raise HTTPException(404, "unknown program")
-    e = Enrollment(beneficiary_id=b.id, program_id=prog.id, status="active", start_date=body.start_date or date.today(),
-                   project_name=body.project_name, program_data={"created_manually": True})
+    e = Enrollment(beneficiary_id=b.id, program_id=prog.id, project_id=body.project_id, status="active",
+                   start_date=body.start_date or date.today(), project_name=body.project_name,
+                   program_data={"created_manually": True})
     db.add(e)
     db.flush()
+    db.add(Milestone(enrollment_id=e.id, event_type="enrolled", event_date=e.start_date,
+                     notes=f"Enrolled in {prog.name}"))
     db.add(Event(beneficiary_id=b.id, enrollment_id=e.id, type="enrolled", description=f"Enrolled in {prog.name} (manual)",
                  event_date=e.start_date, meta={"program": prog.code, "suggestion_id": body.suggestion_id}))
     audit(db, user.id, "enroll", "beneficiary", b.id, {"program": prog.code, "suggestion_id": body.suggestion_id})
@@ -356,8 +509,11 @@ def add_enrollment(ben_id: int, body: EnrollIn, db: Session = Depends(get_db), u
 
 @router.get("/api/beneficiaries-export.csv")
 def export(q: str | None = None, program: str | None = None, district: str | None = Query(None),
-           db: Session = Depends(get_db), user: AppUser = Depends(admin_required)):
+           db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     stmt = select(Beneficiary).where(Beneficiary.status == "active")
+    allowed_ids = accessible_beneficiary_ids(db, user)
+    if allowed_ids is not None:
+        stmt = stmt.where(Beneficiary.id.in_(allowed_ids)) if allowed_ids else stmt.where(Beneficiary.id == -1)
     if district:
         stmt = stmt.where(Beneficiary.district == district)
     if program:

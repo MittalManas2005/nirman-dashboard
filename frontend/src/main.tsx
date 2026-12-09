@@ -1,13 +1,18 @@
 import { StrictMode, lazy, Suspense, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./index.css";
-import { AuthProvider, useAuth } from "./lib/auth";
+import { AuthProvider, homeRouteForRole, normalizeRole, useAuth } from "./lib/auth";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 
-const Dashboard = lazy(() => import("./pages/Dashboard"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const PmDashboard = lazy(() => import("./pages/PmDashboard"));
+const FieldDashboard = lazy(() => import("./pages/FieldDashboard"));
+const Users = lazy(() => import("./pages/Users"));
+const Projects = lazy(() => import("./pages/Projects"));
+const MergeRequests = lazy(() => import("./pages/MergeRequests"));
 const Beneficiaries = lazy(() => import("./pages/Beneficiaries"));
 const Profile = lazy(() => import("./pages/Profile"));
 const Ingest = lazy(() => import("./pages/Ingest"));
@@ -26,6 +31,32 @@ function RequireAuth({ children }: { children: ReactNode }) {
   return user ? <>{children}</> : <Navigate to="/login" replace />;
 }
 
+function RoleRedirect() {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  return <Navigate to={homeRouteForRole(user.role)} replace />;
+}
+
+function RequireRole({ roles, children }: { roles: string[]; children: ReactNode }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  const r = normalizeRole(user.role);
+  if (!roles.includes(r)) {
+    return (
+      <div className="card p-6 max-w-md mx-auto mt-10 space-y-3 text-center">
+        <div className="text-lg font-semibold text-rose-700">403 — Access Denied</div>
+        <p className="text-sm text-slate-600">
+          Your role ({user.role_label || r}) does not have permission to access this route.
+        </p>
+        <Link className="btn-primary inline-flex" to={homeRouteForRole(r)}>
+          Go to my dashboard
+        </Link>
+      </div>
+    );
+  }
+  return <>{children}</>;
+}
+
 const Loading = () => <div className="p-6 text-slate-400">Loading...</div>;
 
 createRoot(document.getElementById("root")!).render(
@@ -37,17 +68,23 @@ createRoot(document.getElementById("root")!).render(
             <Routes>
               <Route path="/login" element={<Login />} />
               <Route element={<RequireAuth><Layout /></RequireAuth>}>
-                <Route index element={<Dashboard />} />
-                <Route path="beneficiaries" element={<Beneficiaries />} />
-                <Route path="beneficiaries/:id" element={<Profile />} />
-                <Route path="ingest" element={<Ingest />} />
-                <Route path="ocr" element={<OcrList />} />
-                <Route path="ocr/:id" element={<OcrVerify />} />
-                <Route path="review" element={<ReviewQueue />} />
-                <Route path="suggestions" element={<Suggestions />} />
-                <Route path="campaigns" element={<Campaigns />} />
-                <Route path="settings" element={<Settings />} />
-                <Route path="audit" element={<AuditLog />} />
+                <Route index element={<RoleRedirect />} />
+                <Route path="dashboard/admin" element={<RequireRole roles={["admin"]}><AdminDashboard /></RequireRole>} />
+                <Route path="dashboard/pm" element={<RequireRole roles={["project_manager", "admin"]}><PmDashboard /></RequireRole>} />
+                <Route path="dashboard/field" element={<RequireRole roles={["field_operator", "admin"]}><FieldDashboard /></RequireRole>} />
+                <Route path="users" element={<RequireRole roles={["admin"]}><Users /></RequireRole>} />
+                <Route path="projects" element={<RequireRole roles={["admin", "project_manager"]}><Projects /></RequireRole>} />
+                <Route path="merge-requests" element={<RequireRole roles={["admin", "project_manager"]}><MergeRequests /></RequireRole>} />
+                <Route path="beneficiaries" element={<RequireRole roles={["admin", "project_manager", "field_operator"]}><Beneficiaries /></RequireRole>} />
+                <Route path="beneficiaries/:id" element={<RequireRole roles={["admin", "project_manager", "field_operator"]}><Profile /></RequireRole>} />
+                <Route path="ingest" element={<RequireRole roles={["admin", "project_manager"]}><Ingest /></RequireRole>} />
+                <Route path="ocr" element={<RequireRole roles={["admin", "project_manager"]}><OcrList /></RequireRole>} />
+                <Route path="ocr/:id" element={<RequireRole roles={["admin", "project_manager"]}><OcrVerify /></RequireRole>} />
+                <Route path="review" element={<RequireRole roles={["admin", "project_manager"]}><ReviewQueue /></RequireRole>} />
+                <Route path="suggestions" element={<RequireRole roles={["admin", "project_manager"]}><Suggestions /></RequireRole>} />
+                <Route path="campaigns" element={<RequireRole roles={["admin"]}><Campaigns /></RequireRole>} />
+                <Route path="settings" element={<RequireRole roles={["admin"]}><Settings /></RequireRole>} />
+                <Route path="audit" element={<RequireRole roles={["admin"]}><AuditLog /></RequireRole>} />
               </Route>
             </Routes>
           </Suspense>

@@ -1,10 +1,28 @@
 """Reference data: portals, programs, eligibility rules, message templates, admin user."""
 from __future__ import annotations
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .config import get_settings
-from .models import AppUser, ColumnMapping, EligibilityRule, MessageTemplate, Portal, Program
+from .logs import log_app
+from .models import (
+    AppUser,
+    Beneficiary,
+    ColumnMapping,
+    EligibilityRule,
+    Enrollment,
+    IdentityLink,
+    MergeRequest,
+    MessageTemplate,
+    Milestone,
+    Portal,
+    Program,
+    Project,
+    ProjectAssignment,
+)
+from .normalize.dates import parse_dob
+from .normalize.names import name_features
 from .security import hash_api_key, hash_password
 
 F = lambda name, label, type_="text", required=False, **kw: {  # noqa: E731
@@ -338,7 +356,223 @@ def seed_reference(db: Session) -> None:
         if db.query(ColumnMapping).filter_by(portal_id=pid, name="default").one_or_none() is None:
             db.add(ColumnMapping(portal_id=pid, name="default", mapping_json=mapping))
 
-    email = s.admin_email.lower()
-    if db.query(AppUser).filter_by(email=email).one_or_none() is None:
-        db.add(AppUser(email=email, password_hash=hash_password(s.admin_password), role="admin"))
+    test_users = [
+        (s.admin_email.lower(), "System Admin", s.admin_password, "admin"),
+        (s.pm_email.lower(), "Priya Manager", s.pm_password, "project_manager"),
+        (s.field_email.lower(), "Ravi Field", s.field_password, "field_operator"),
+    ]
+    for u_email, u_name, u_pw, u_role in test_users:
+        user = db.query(AppUser).filter_by(email=u_email).one_or_none()
+        if user is None:
+            db.add(AppUser(name=u_name, email=u_email, password_hash=hash_password(u_pw), role=u_role))
+        elif not user.name:
+            user.name = u_name
     db.commit()
+
+
+def seed_local_data(db: Session) -> dict:
+    """Idempotent local-testing seed: 3 users, sample projects, assignments, beneficiaries, and a pending merge request."""
+    from datetime import date, timedelta
+
+    seed_reference(db)
+    s = get_settings()
+    admin = db.query(AppUser).filter_by(email=s.admin_email.lower()).one()
+    pm = db.query(AppUser).filter_by(email=s.pm_email.lower()).one()
+    field = db.query(AppUser).filter_by(email=s.field_email.lower()).one()
+
+    if db.query(Project).count() > 0:
+        return {"seeded": False, "reason": "projects already exist (existing data preserved)"}
+
+    progs = {p.code: p for p in db.scalars(select(Program))}
+    p_school = Project(
+        program_id=progs["SA"].id,
+        name="Bengaluru North School Cohort 2025",
+        centre="Bengaluru North",
+        cohort="2025-A",
+        status="active",
+        created_by=pm.id,
+    )
+    p_skills = Project(
+        program_id=progs["SD"].id,
+        name="Mysuru Retail Skilling Batch 1",
+        centre="Mysuru",
+        cohort="Batch-01",
+        status="active",
+        created_by=pm.id,
+    )
+    p_hiring = Project(
+        program_id=progs["IH"].id,
+        name="Bengaluru Impact Hiring Drive",
+        centre="Bengaluru",
+        cohort="Q2-2025",
+        status="active",
+        created_by=admin.id,
+    )
+    db.add_all([p_school, p_skills, p_hiring])
+    db.flush()
+
+    db.add_all([
+        ProjectAssignment(project_id=p_school.id, user_id=pm.id, role="project_manager", assigned_by=admin.id),
+        ProjectAssignment(project_id=p_skills.id, user_id=pm.id, role="project_manager", assigned_by=admin.id),
+        ProjectAssignment(project_id=p_school.id, user_id=field.id, role="field_operator", assigned_by=pm.id),
+    ])
+    db.flush()
+
+    today = date.today()
+    samples = [
+        {
+            "full_name": "Asha Kumari",
+            "gender": "F",
+            "dob": "2007-04-12",
+            "phone": "9845011101",
+            "district": "Bengaluru North",
+            "education_level": "Class 10",
+            "education_ordinal": 10,
+            "project": p_school,
+            "program": progs["SA"],
+            "status": "completed",
+            "start_date": today - timedelta(days=365),
+            "end_date": today - timedelta(days=30),
+            "source_db": "school_portal",
+            "source_id": "SCH-900001",
+            "created_by": field.id,
+        },
+        {
+            "full_name": "Kiran Gowda",
+            "gender": "M",
+            "dob": "2006-08-21",
+            "phone": "9845011102",
+            "district": "Bengaluru North",
+            "education_level": "Class 9",
+            "education_ordinal": 9,
+            "project": p_school,
+            "program": progs["SA"],
+            "status": "dropped_out",
+            "start_date": today - timedelta(days=240),
+            "end_date": today - timedelta(days=15),
+            "source_db": "school_portal",
+            "source_id": "SCH-900002",
+            "created_by": field.id,
+        },
+        {
+            "full_name": "Meena Nair",
+            "gender": "F",
+            "dob": "2004-02-14",
+            "phone": "9845011103",
+            "district": "Mysuru",
+            "education_level": "Class 12",
+            "education_ordinal": 12,
+            "project": p_skills,
+            "program": progs["SD"],
+            "status": "active",
+            "start_date": today - timedelta(days=60),
+            "end_date": None,
+            "source_db": "skills_portal",
+            "source_id": "SKL90003",
+            "created_by": pm.id,
+        },
+        {
+            "full_name": "Asha K",
+            "gender": "F",
+            "dob": "2007-04-12",
+            "phone": "9845011101",
+            "district": "Mysuru",
+            "education_level": "Class 10",
+            "education_ordinal": 10,
+            "project": p_skills,
+            "program": progs["SD"],
+            "status": "active",
+            "start_date": today - timedelta(days=5),
+            "end_date": None,
+            "source_db": "skills_portal",
+            "source_id": "SKL90004",
+            "created_by": field.id,
+        },
+        {
+            "full_name": "Vikram Rao",
+            "gender": "M",
+            "dob": "2002-11-03",
+            "phone": "9845011105",
+            "district": "Bengaluru",
+            "education_level": "Graduate",
+            "education_ordinal": 15,
+            "project": p_hiring,
+            "program": progs["IH"],
+            "status": "active",
+            "start_date": today - timedelta(days=20),
+            "end_date": None,
+            "source_db": "hiring_portal",
+            "source_id": "IH-2025-9005",
+            "created_by": admin.id,
+        },
+    ]
+
+    created_bens: list[Beneficiary] = []
+    for idx, item in enumerate(samples, start=1):
+        dob_info = parse_dob(item["dob"])
+        dob_val, dob_prec = dob_info["dob"], dob_info["precision"]
+        nf = name_features(item["full_name"])
+        ben = Beneficiary(
+            nirmaan_id=f"TMP-SEED-{idx}",
+            full_name=item["full_name"],
+            name_key=nf["sorted_key"],
+            dob=dob_val,
+            dob_precision=dob_prec,
+            gender=item["gender"],
+            primary_phone=item["phone"],
+            district=item["district"],
+            education_level=item["education_level"],
+            education_ordinal=item["education_ordinal"],
+            created_by=item["created_by"],
+        )
+        db.add(ben)
+        db.flush()
+        ben.nirmaan_id = f"NOP-{ben.id:06d}"
+        db.add(
+            IdentityLink(
+                canonical_beneficiary_id=ben.id,
+                source_db=item["source_db"],
+                source_table="beneficiaries",
+                source_id=item["source_id"],
+                match_score=1.0,
+            )
+        )
+        enr = Enrollment(
+            beneficiary_id=ben.id,
+            program_id=item["program"].id,
+            project_id=item["project"].id,
+            project_name=item["project"].name,
+            status=item["status"],
+            start_date=item["start_date"],
+            exit_date=item["end_date"],
+            end_date=item["end_date"],
+            source_db=item["source_db"],
+            source_id=item["source_id"],
+        )
+        db.add(enr)
+        db.flush()
+        db.add(
+            Milestone(
+                enrollment_id=enr.id,
+                event_type="enrolled" if item["status"] == "active" else item["status"],
+                event_date=item["end_date"] or item["start_date"],
+                notes=f"Seeded {item['status']} in {item['project'].name}",
+            )
+        )
+        created_bens.append(ben)
+
+    # Pending merge request between Asha Kumari (id 0) and Asha K (id 3)
+    b1, b2 = created_bens[0], created_bens[3]
+    db.add(
+        MergeRequest(
+            primary_beneficiary_id=b1.id,
+            duplicate_beneficiary_id=b2.id,
+            match_score=0.95,
+            reason="Exact phone and DOB match",
+            status="pending",
+            requested_by=field.id,
+        )
+    )
+    log_app(db, admin, "seed", "projects", None, None, {"projects_created": 3, "beneficiaries_created": len(created_bens)})
+    db.commit()
+    return {"seeded": True, "projects": 3, "beneficiaries": len(created_bens), "merge_requests": 1}

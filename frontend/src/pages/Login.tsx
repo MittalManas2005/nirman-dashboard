@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../lib/auth";
+import { homeRouteForRole, useAuth } from "../lib/auth";
 
 export default function Login() {
   const { login } = useAuth();
@@ -15,8 +15,8 @@ export default function Login() {
     setBusy(true);
     setError(null);
     try {
-      await login(email, password);
-      nav("/");
+      const u = await login(email, password);
+      nav(u.dashboard_path || homeRouteForRole(u.role), { replace: true });
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -25,7 +25,7 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-slate-100">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-slate-100 p-4">
       <form onSubmit={submit} className="card w-full max-w-sm p-6 space-y-4">
         <div>
           <div className="text-2xl font-bold text-indigo-700">Nirmaan One</div>
@@ -41,6 +41,14 @@ export default function Login() {
         </div>
         {error && <div className="text-sm text-rose-600">{error}</div>}
         <button className="btn-primary w-full justify-center" disabled={busy}>{busy ? "Signing in..." : "Sign in"}</button>
+        <div className="border-t border-slate-100 pt-3 text-xs text-slate-500 space-y-1">
+          <div className="font-medium text-slate-600">Local test accounts:</div>
+          <div className="flex flex-wrap gap-1">
+            <button type="button" className="btn-secondary text-xs py-0.5 px-2" onClick={() => { setEmail("admin@nirmaan.local"); setPassword("admin123"); }}>Admin</button>
+            <button type="button" className="btn-secondary text-xs py-0.5 px-2" onClick={() => { setEmail("pm@nirmaan.local"); setPassword("pm123"); }}>Project Manager</button>
+            <button type="button" className="btn-secondary text-xs py-0.5 px-2" onClick={() => { setEmail("field@nirmaan.local"); setPassword("field123"); }}>Field Operator</button>
+          </div>
+        </div>
       </form>
     </div>
   );
