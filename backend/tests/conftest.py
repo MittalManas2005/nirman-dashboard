@@ -49,3 +49,23 @@ def auth(client):
     r = client.post("/api/auth/login", json={"email": "admin@nirmaan.local", "password": "admin123"})
     assert r.status_code == 200, r.text
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
+
+
+@pytest.fixture(scope="session")
+def fixture_data(tmp_path_factory):
+    """The ~200-person synthetic fixture set, generated with the same code as the full data."""
+    from datagen.generate import Generator
+
+    out = tmp_path_factory.mktemp("fixture200")
+    g = Generator(seed=42, n=200)
+    g.run()
+    g.write(out)
+    return out
+
+
+def norm(program="SA", **fields):
+    """Build a normalized record dict for scoring tests."""
+    from app.normalize.record import normalize_record
+
+    fields.setdefault("portal_record_id", "X1")
+    return normalize_record(fields, program)["normalized"]

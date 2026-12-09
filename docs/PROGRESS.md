@@ -23,3 +23,9 @@
 - `app/normalize`: names (honorifics, s/o-d/o noise, initials, transliteration variant map + phonetic simplification, sorted-token key, Double Metaphone), phones (+91/0 prefixes, numeric cells, scientific notation, fake numbers), email, DOB (day-first, 2-digit years, Excel serials/cells, year-only, age-only), gender, district gazetteer (fuzzy), village canonical form, free-text address parsing, Aadhaar (salted SHA-256 + last 4 only), education ordinal scale, status vocabularies.
 - `normalize_record` produces `normalized_json` plus row warnings/errors.
 - 174 table-driven tests; 94% line coverage of `app/normalize`.
+
+## Milestone 4 — Spreadsheet ingestion
+- `app/ingest/spreadsheet.py`: CSV/XLSX parsing tolerant of title rows, merged cells (filled from the top-left value), blank rows, totals rows, numeric phones, scientific notation, mixed dates; header auto-detection; fuzzy header -> canonical field suggestion (exactly reproduces the expected mapping for all five synthetic files, including the renamed 2024 headers).
+- `app/ingest/pipeline.py`: shared pipeline for every mode (normalize -> stage idempotently on (portal, portal ID, content hash) -> match -> enqueue suggestion refresh), live progress in `ingestion_job.stats`, row errors kept for the downloadable error CSV. Aadhaar masked in `raw_json`.
+- API: `POST /api/ingest/spreadsheet/preview|commit` (saved mappings auto-applied), `POST /api/ingest/manual` + `/manual/check` (live duplicate hints), `POST /api/ingest/{portal}/records` (per-portal hashed API key), `GET /api/ingestion-jobs[/{id}[/errors.csv]]`.
+- Tests: messy parsing, merged cells, mapping suggestions, preview/commit/idempotent re-upload, error CSV, all portals end to end, Aadhaar never stored, API push auth + idempotency, manual entry with duplicate hint.
