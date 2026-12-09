@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -81,7 +82,25 @@ def create_app() -> FastAPI:
     def health():
         return {"ok": True}
 
+    if s.static_dir and (Path(s.static_dir) / "index.html").is_file():
+        _serve_frontend(app, Path(s.static_dir).resolve())
     return app
+
+
+def _serve_frontend(app: FastAPI, root: Path) -> None:
+    """Serve the built single-page app: real files as-is, every other non-API path gets index.html."""
+    from fastapi import HTTPException
+    from fastapi.responses import FileResponse
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str):
+        if path == "api" or path.startswith("api/"):
+            raise HTTPException(404)
+        f = (root / path).resolve()
+        if path and f.is_file() and root in f.parents:
+            immutable = f.parent.name == "assets"  # content-hashed file names
+            return FileResponse(f, headers={"Cache-Control": "public, max-age=31536000, immutable" if immutable else "no-cache"})
+        return FileResponse(root / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 app = create_app()

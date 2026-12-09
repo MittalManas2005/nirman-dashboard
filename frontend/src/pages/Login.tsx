@@ -2,10 +2,13 @@ import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { homeRouteForRole, useAuth } from "../lib/auth";
 
+// One-click test logins exist only in local development builds, never in a deployed one.
+const SHOW_TEST_ACCOUNTS = import.meta.env.DEV || import.meta.env.VITE_SHOW_TEST_ACCOUNTS === "1";
+
 export default function Login() {
   const { login } = useAuth();
   const nav = useNavigate();
-  const [email, setEmail] = useState("admin@nirmaan.local");
+  const [email, setEmail] = useState(SHOW_TEST_ACCOUNTS ? "admin@nirmaan.local" : "");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -51,14 +54,14 @@ export default function Login() {
         </div>
         {error && <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</div>}
         <button className="btn-primary w-full justify-center py-2.5 text-sm font-semibold" disabled={busy}>{busy ? "Signing in..." : "Sign in"}</button>
-        <div className="border-t border-slate-100 pt-4 text-xs text-slate-500 space-y-2">
+        {SHOW_TEST_ACCOUNTS && <div className="border-t border-slate-100 pt-4 text-xs text-slate-500 space-y-2">
           <div className="font-semibold text-slate-600">Local test accounts:</div>
           <div className="flex flex-wrap gap-1.5">
             <button type="button" className="btn-secondary text-xs py-1 px-2.5" onClick={() => { setEmail("admin@nirmaan.local"); setPassword("admin123"); }}>Admin</button>
             <button type="button" className="btn-secondary text-xs py-1 px-2.5" onClick={() => { setEmail("pm@nirmaan.local"); setPassword("pm123"); }}>Project Manager</button>
             <button type="button" className="btn-secondary text-xs py-1 px-2.5" onClick={() => { setEmail("field@nirmaan.local"); setPassword("field123"); }}>Field Operator</button>
           </div>
-        </div>
+        </div>}
       </form>
     </div>
   );

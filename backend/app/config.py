@@ -58,6 +58,8 @@ class Settings(BaseSettings):
     run_worker: bool = True
     nightly_hour: int = 2
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    # Built frontend (frontend/dist) to serve from the API, for single-container deployments. Empty = API only.
+    static_dir: str = ""
 
 
 def as_of():

@@ -16,3 +16,4 @@ frontend/playwright-report/
 .DS_Store
 .github/modernize/
 datagen/fixture/
+deploy/.azure-secrets
