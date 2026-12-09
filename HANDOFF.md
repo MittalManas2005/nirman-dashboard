@@ -11,6 +11,9 @@ Everything needed to run the demo is in this repo, including the data.
 - `demo/` — the demo kit: a register to OCR and records that will be deduplicated
   (see `docs/DEMO.md`).
 
+## Slides
+`presentation/Nirmaan_One.pptx` (PDF copy alongside): 12 slides with speaker notes on every slide.
+
 ## Run it
 ```bash
 make install   # once
