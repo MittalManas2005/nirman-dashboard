@@ -36,3 +36,6 @@ Decisions made where the plan was silent. Newest at the bottom of each section.
 - **Review threshold tuned to 5.5** (plan default 5.0): name + age + gender alone (5.0) is too weak; at 5.0 the queue was 14% of records with 42% true matches; at 5.5 it is 8.7% with 65% true matches and recall stays 0.97.
 - **Review-queue pruning**: a record already auto-linked keeps only review candidates that were blocked auto-links; at most 3 candidates per record.
 - **Enrollment collapse**: records with the same (portal, portal ID) form one enrollment; the most advanced status (terminal > active), then latest exit/record date, wins.
+
+## Reference date
+- **`AS_OF_DATE`** fixes "today" for age and eligibility calculations. The synthetic world is generated as of 2025-06-30, so the Makefile exports `AS_OF_DATE=2025-06-30` for `make seed` / `make dev` / `make eval`; ground-truth eligibility in `datagen/out/truth` uses the same date. In a real deployment leave it empty (= today).

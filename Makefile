@@ -4,6 +4,10 @@ SHELL := /bin/bash
 PY := $(CURDIR)/.venv/bin/python
 SEED ?= 42
 N ?= 3000
+# The synthetic data describes the world on this date; ages and eligibility are computed against it.
+# Override with AS_OF_DATE= (empty) to use today, or set it in .env.
+AS_OF_DATE ?= 2025-06-30
+export AS_OF_DATE
 
 .PHONY: install dev backend frontend migrate seed datagen fixtures scans test test-backend test-frontend test-quality eval e2e clean
 
