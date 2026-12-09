@@ -1,61 +1,38 @@
 # Nirmaan One — Local Testing Guide
 
-This guide covers running **Nirmaan One** locally against **local PostgreSQL** without deploying to Azure.
+This guide covers running **Nirmaan One** locally to test the three roles (Admin, Project Manager, Field Operator).
+The default database is SQLite; set `DATABASE_URL` in `.env` to use PostgreSQL instead.
 
 ---
 
-## 1. Prerequisites
-
-- **PostgreSQL 16+** running locally (either native PostgreSQL on port `5432` or `docker compose up -d db`)
-- **Python 3.11+** with backend dependencies (`pip install -e "backend[dev]"`)
-- **Node.js 20+** with frontend dependencies (`cd frontend && npm install --legacy-peer-deps`)
-
----
-
-## 2. Environment Setup (`.env`)
-
-Copy `.env.example` to `.env` in the repository root and verify your local PostgreSQL credentials:
+## 1. Setup
 
 ```bash
-cp .env.example .env
+make install          # venv + backend and frontend dependencies
+cp .env.example .env  # optional: every setting has a safe dev default
 ```
 
-Default `.env.example` settings:
-- `DATABASE_URL=postgresql+psycopg://nirmaan:nirmaan@localhost:5432/nirmaan`
-- `JWT_SECRET=change-me-to-a-long-random-string-0123456789`
+Seeded users (override in `.env`):
 - `ADMIN_EMAIL=admin@nirmaan.local` / `ADMIN_PASSWORD=admin123`
 - `PM_EMAIL=pm@nirmaan.local` / `PM_PASSWORD=pm123`
 - `FIELD_EMAIL=field@nirmaan.local` / `FIELD_PASSWORD=field123`
 
-Ensure the local Postgres database exists before seeding (e.g. `createdb nirmaan` or `docker compose up -d db`).
-
 ---
 
-## 3. Seed the Database (`npm run seed`)
-
-Run migrations, seed the 3 test users, sample projects, assignments, beneficiaries, milestones, `identity_links`, and a sample pending merge request (idempotent — preserves existing data):
+## 2. Seed the database
 
 ```bash
-npm run seed
+make seed        # demo data, then `make seed-local`
+make seed-local  # only the role data: 3 users, sample projects, assignments, beneficiaries,
+                 # milestones, identity_links and a pending merge request (idempotent)
 ```
 
 ---
 
-## 4. Start Local Development Servers (`npm run dev`)
-
-Start both the FastAPI backend (`http://127.0.0.1:8000`) and the React/Vite frontend (`http://127.0.0.1:5173`):
+## 3. Start the app
 
 ```bash
-npm run dev
-```
-
-Or run them in separate terminals:
-```bash
-# Terminal 1 (Backend)
-cd backend && python -m uvicorn app.main:app --reload --port 8000
-
-# Terminal 2 (Frontend)
-cd frontend && npm run dev
+make dev   # FastAPI on http://127.0.0.1:8000, Vite on http://127.0.0.1:5173
 ```
 
 ---

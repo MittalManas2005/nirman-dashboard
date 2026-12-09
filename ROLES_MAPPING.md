@@ -8,9 +8,9 @@ This document records how the existing **Nirmaan One** repository (with `README.
 
 | Topic | Prompt Assumption | Existing Repository (`README.md`) | Resolution Used |
 |---|---|---|---|
-| **Backend & `package.json`** | Single `package.json` and `src/` folder | Python 3.11+ FastAPI (`backend/app/`) + React/Vite (`frontend/src/`), `frontend/package.json`, `backend/pyproject.toml`, `Makefile` | Kept the existing `backend/` and `frontend/` folder structure and UI styling intact. Added a root `package.json` providing `npm run seed`, `npm run dev`, and `npm run test` wrappers alongside `Makefile`. |
-| **JWT Secret env var** | `JWT_SECRET` | `SECRET_KEY` in `backend/app/config.py` and `.env.example` | Updated `backend/app/config.py` to accept both `JWT_SECRET` and `SECRET_KEY` (with `JWT_SECRET` documented in `.env.example`). |
-| **Database engine** | Local Postgres via `DATABASE_URL` in `.env` | `.env.example` defaulted to SQLite and had a commented local Postgres URL | Updated `.env.example` to use local PostgreSQL (`postgresql+psycopg://nirmaan:nirmaan@localhost:5432/nirmaan`), while preserving SQLite support for automated `pytest` unit tests. |
+| **Backend & `package.json`** | Single `package.json` and `src/` folder | Python 3.11+ FastAPI (`backend/app/`) + React/Vite (`frontend/src/`), `frontend/package.json`, `backend/pyproject.toml`, `Makefile` | Kept the existing folder structure. Role seeding is `make seed-local` (`python -m app.cli seed-local`); no root `package.json`. |
+| **JWT Secret env var** | `JWT_SECRET` | `SECRET_KEY` in `backend/app/config.py` and `.env.example` | Kept `SECRET_KEY`. |
+| **Database engine** | Local Postgres via `DATABASE_URL` in `.env` | `.env.example` defaults to SQLite with a commented PostgreSQL URL | Unchanged: SQLite by default, PostgreSQL by setting `DATABASE_URL`. |
 
 ---
 

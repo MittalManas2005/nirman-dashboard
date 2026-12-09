@@ -9,7 +9,7 @@ N ?= 3000
 AS_OF_DATE ?= 2025-06-30
 export AS_OF_DATE
 
-.PHONY: install dev backend frontend migrate seed datagen fixtures scans test test-backend test-frontend test-quality eval ocr-eval demo-pointers demo-kit clean
+.PHONY: install dev backend frontend migrate seed datagen fixtures scans test test-backend test-frontend test-quality eval ocr-eval demo-pointers demo-kit seed-local clean
 
 install:
 	@test -x $(PY) || uv venv --python 3.11 .venv || python3 -m venv .venv
@@ -32,6 +32,11 @@ seed: datagen
 	rm -f backend/nirmaan.db backend/nirmaan.db-wal backend/nirmaan.db-shm
 	$(MAKE) migrate
 	cd backend && $(PY) -m app.cli load-demo --dir ../datagen/out && $(PY) -m app.cli refresh-suggestions
+	$(MAKE) seed-local
+
+# Role testing data: Admin / Project Manager / Field Operator users, sample projects and assignments (idempotent)
+seed-local:
+	cd backend && $(PY) -m app.cli seed-local
 
 backend:
 	cd backend && $(PY) -m uvicorn app.main:app --reload --port 8000

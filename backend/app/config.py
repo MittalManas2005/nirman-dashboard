@@ -4,7 +4,6 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -17,10 +16,7 @@ class Settings(BaseSettings):
     )
 
     database_url: str = f"sqlite:///{BACKEND_DIR / 'nirmaan.db'}"
-    secret_key: str = Field(
-        default="dev-secret-change-me-0123456789abcdef",
-        validation_alias=AliasChoices("JWT_SECRET", "SECRET_KEY"),
-    )
+    secret_key: str = "dev-secret-change-me-0123456789abcdef"
     jwt_expiry_minutes: int = 60 * 12
     aadhaar_salt: str = "dev-aadhaar-salt-change-me"
 
