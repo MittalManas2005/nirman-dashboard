@@ -6,3 +6,10 @@
 - React + TypeScript + Vite + Tailwind + TanStack Query frontend with login and app shell.
 - `Makefile` (`make dev`, `make seed`, `make test`, `make test-quality`), `docker-compose.yml` (Postgres, backend, frontend), `.env.example`.
 - Tests: login, bad password, auth required, health.
+
+## Milestone 1 — Synthetic data generator
+- `datagen/generate.py` (deterministic, `--seed 42`, `--n 3000`): true population with households/twins, regional names with common-name sampling, districts/villages with spelling variants, contacts, synthetic Aadhaar; journey archetypes in the plan's proportions; per-portal exports with each portal's own schema, ID format and omissions; per-record noise at the plan's rates; spreadsheet messiness.
+- Outputs under `datagen/out/` incl. `truth/`, `config/column_mappings.json`, and `README.md` listing every planted edge case with counts.
+- Planted counts at N=3000 (seed 42): 494 sibling pairs, 18 twin pairs, 36 same-name groups, 70 phone changes, 30 no-contact-overlap people, 450 age-only hiring records with a DOB record, 18 married-name changes, 774 eligible-not-enrolled.
+- Fixture set: same generator with `--n 200` (`make fixtures`, and generated on the fly by tests).
+- Tests: determinism, every 12.6 minimum, truth coverage, messiness, fixture scaling.

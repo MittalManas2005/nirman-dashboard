@@ -20,7 +20,7 @@ datagen:
 	$(PY) -m datagen.scans --seed $(SEED) --out datagen/out
 
 fixtures:
-	$(PY) -m datagen.generate --seed $(SEED) --n 200 --out backend/tests/fixtures/synthetic --no-messiness-files
+	$(PY) -m datagen.generate --seed $(SEED) --n 200 --out datagen/fixture
 
 # Fresh demo database: generate synthetic data, migrate, seed reference data, load all portal files
 seed: datagen
