@@ -4,7 +4,7 @@ One container serves both the API and the built React app (`deploy/Dockerfile`),
 
 | Resource | Purpose |
 |---|---|
-| Container Registry (Basic) | holds the image; `az acr build` builds it in Azure (no local Docker needed) |
+| Container Registry (Basic) | holds the image. Built locally with Docker or Colima and pushed: Azure for Students subscriptions may not use ACR Tasks (`BUILD=acr` uses them where allowed) |
 | Container Apps (1 vCPU / 2 GiB, max 1 replica) | runs the app with HTTPS; can scale to zero when idle |
 | PostgreSQL Flexible Server (Burstable B1ms, 32 GB) | the database |
 | Storage account + file share `uploads` | uploaded spreadsheets and scans, mounted at `/data/storage` |
@@ -14,6 +14,7 @@ UAE North is the closest one with all of the above.
 
 ```bash
 az login
+brew install colima docker docker-buildx && colima start --vm-type vz --vz-rosetta   # if Docker isn't installed
 deploy/azure.sh            # first run: creates everything; later runs: rebuild and roll out the current commit
 deploy/azure-destroy.sh    # deletes the resource group (everything, including data)
 ```

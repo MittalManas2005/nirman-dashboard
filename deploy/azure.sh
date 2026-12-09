@@ -35,9 +35,16 @@ if ! az acr show -n "$ACR" -o none 2>/dev/null; then
   az acr create -g "$RG" -n "$ACR" --sku Basic --admin-enabled true -o none
 fi
 
-log "building image in Azure (nirmaan-one:$TAG)"
-az acr build -r "$ACR" -t "nirmaan-one:$TAG" -f deploy/Dockerfile .
 IMAGE="$ACR.azurecr.io/nirmaan-one:$TAG"
+# Azure for Students subscriptions may not use ACR Tasks (cloud builds), so build locally by default (Docker or Colima).
+if [ "${BUILD:-local}" = "local" ]; then
+  log "building $IMAGE locally (linux/amd64) and pushing"
+  az acr login -n "$ACR" -o none
+  docker buildx build --platform linux/amd64 -f deploy/Dockerfile -t "$IMAGE" --push .
+else
+  log "building $IMAGE in Azure"
+  az acr build -r "$ACR" -t "nirmaan-one:$TAG" -f deploy/Dockerfile .
+fi
 
 if az containerapp show -g "$RG" -n "$APP" -o none 2>/dev/null; then
   log "rolling out $IMAGE"
@@ -50,8 +57,10 @@ if ! az postgres flexible-server show -g "$RG" -n "$PG" -o none 2>/dev/null; the
   log "PostgreSQL $PG (Burstable B1ms, 32 GB; takes ~5-10 min)"
   az postgres flexible-server create -g "$RG" -n "$PG" -l "$LOC" --tier Burstable --sku-name Standard_B1ms \
     --storage-size 32 --version 16 --admin-user nirmaan --admin-password "$PG_PASSWORD" \
-    --public-access 0.0.0.0 --high-availability Disabled --yes -o none
-  az postgres flexible-server db create -g "$RG" -s "$PG" -d nirmaan -o none
+    --public-access 0.0.0.0 --yes -o none
+fi
+if ! az postgres flexible-server db show -g "$RG" --server-name "$PG" --name nirmaan -o none 2>/dev/null; then
+  az postgres flexible-server db create -g "$RG" --server-name "$PG" --name nirmaan -o none
 fi
 
 if ! az storage account show -g "$RG" -n "$ST" -o none 2>/dev/null; then
@@ -63,7 +72,16 @@ az storage share-rm create -g "$RG" --storage-account "$ST" -n uploads --quota 5
 
 if ! az containerapp env show -g "$RG" -n "$ENVN" -o none 2>/dev/null; then
   log "container apps environment $ENVN"
-  az containerapp env create -g "$RG" -n "$ENVN" -l "$LOC" -o none
+  # Standard (workload profiles, Consumption) mode: the newer default "Express" mode cannot mount file storage.
+  WS=$(az monitor log-analytics workspace list -g "$RG" --query "[0].name" -o tsv)
+  if [ -z "$WS" ]; then
+    WS=nirmaan-logs
+    az monitor log-analytics workspace create -g "$RG" -n "$WS" -l "$LOC" --retention-time 30 -o none
+  fi
+  WS_ID=$(az monitor log-analytics workspace show -g "$RG" -n "$WS" --query customerId -o tsv)
+  WS_KEY=$(az monitor log-analytics workspace get-shared-keys -g "$RG" -n "$WS" --query primarySharedKey -o tsv)
+  az containerapp env create -g "$RG" -n "$ENVN" -l "$LOC" --environment-mode WorkloadProfiles \
+    --logs-workspace-id "$WS_ID" --logs-workspace-key "$WS_KEY" -o none
 fi
 az containerapp env storage set -g "$RG" -n "$ENVN" --storage-name uploads --azure-file-account-name "$ST" \
   --azure-file-account-key "$STKEY" --azure-file-share-name uploads --access-mode ReadWrite -o none

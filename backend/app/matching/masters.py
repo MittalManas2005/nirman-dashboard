@@ -4,6 +4,8 @@ The master is derived: it can always be rebuilt from its member source records p
 """
 from __future__ import annotations
 
+import secrets
+
 from datetime import date, datetime
 
 from sqlalchemy import select
@@ -36,7 +38,7 @@ def _d(s: str | None) -> date | None:
 
 
 def new_master(db: Session) -> Beneficiary:
-    b = Beneficiary(nirmaan_id=f"TMP-{utcnow().timestamp()}-{id(object())}")
+    b = Beneficiary(nirmaan_id=f"TMP-{secrets.token_hex(6)}")  # fits String(16); replaced by NOP-xxxxxx after flush
     db.add(b)
     db.flush()
     b.nirmaan_id = f"NOP-{b.id:06d}"
