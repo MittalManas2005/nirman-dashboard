@@ -63,3 +63,9 @@
 - Worker job `ocr_process`; API: `POST /api/ingest/ocr/upload` (PNG/JPG/PDF, type+magic-byte checked, size-limited, stored under `storage/ocr` outside the web root), `GET /api/ocr/documents[/{id}[/image]]`, `POST /api/ocr/{id}/verify` (approve with edits / reject). Only approved records become `source_record`s (`source_mode=ocr`, lowest survivorship rank) and go through matching.
 - UI: upload + document list; verification screen (image left with zoom, editable fields right, low-confidence fields highlighted, per-row include for registers, program/portal choice, result links).
 - `datagen/ocr_eval.py` -> `docs/OCR_REPORT.md` (report only): layout detected 46/46; printed forms 97.9% field accuracy; handwriting-font forms 76.6% with 82% of wrong fields flagged.
+
+## Milestone 10 — Notifications
+- `app/notify/adapters.py`: `ConsoleAdapter` (default), `SmtpEmailAdapter` (active when `SMTP_HOST` is set), SMS/WhatsApp provider stubs (active when `SMS_PROVIDER` / `WHATSAPP_PROVIDER` are set).
+- `app/notify/service.py`: recipient resolution (minors and people without own contact -> guardian, recorded as `recipient_type`), `{{variable}}` templates per language with English fallback, campaign planning with skip reasons (no consent, no contact, opted out, same template within `DEDUPE_WINDOW_DAYS`), background sending with rate limiting (`SEND_RATE_PER_SECOND`), `DRY_RUN=true` by default, failures recorded and retryable, `contacted` timeline events, open suggestions move to `contacted`. Everything audited.
+- API: campaign preview (3 rendered samples + counts by skip reason) and send, campaign detail with per-message delivery status, retry (per message or per campaign), templates list/edit, opt-out list add/remove.
+- UI: Suggestions (status tabs, filters, selection, workflow actions, re-run eligibility, compose -> preview -> confirm), Messages & campaigns (delivery status, retry failed, opt-outs).

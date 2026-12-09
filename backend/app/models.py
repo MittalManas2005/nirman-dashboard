@@ -320,6 +320,7 @@ class Notification(Base):
     attempts: Mapped[int] = mapped_column(Integer, default=0)
     scheduled_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     sent_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, index=True)
+    beneficiary: Mapped["Beneficiary"] = relationship(viewonly=True)
 
 
 class OptOut(Base):
