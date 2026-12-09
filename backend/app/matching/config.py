@@ -37,4 +37,5 @@ def save_overrides(db: Session, overrides: dict) -> dict:
         if section in overrides:
             value[section] = {**value.get(section, {}), **overrides[section]}
     row.value = value
+    db.flush()  # Session.get() does not see pending rows
     return load_config(db)
