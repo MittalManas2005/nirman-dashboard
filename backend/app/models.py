@@ -137,6 +137,7 @@ class SourceRecord(Base):
     portal_id: Mapped[int] = mapped_column(ForeignKey("portal.id"), index=True)
     portal_record_id: Mapped[str] = mapped_column(String(64), index=True)
     content_hash: Mapped[str] = mapped_column(String(64))
+    name_key: Mapped[str] = mapped_column(String(256), default="", index=True)
     source_mode: Mapped[str] = mapped_column(String(16), default="spreadsheet")
     raw_json: Mapped[dict] = mapped_column(JSON)
     normalized_json: Mapped[dict] = mapped_column(JSON)

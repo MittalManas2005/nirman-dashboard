@@ -29,3 +29,11 @@
 - `app/ingest/pipeline.py`: shared pipeline for every mode (normalize -> stage idempotently on (portal, portal ID, content hash) -> match -> enqueue suggestion refresh), live progress in `ingestion_job.stats`, row errors kept for the downloadable error CSV. Aadhaar masked in `raw_json`.
 - API: `POST /api/ingest/spreadsheet/preview|commit` (saved mappings auto-applied), `POST /api/ingest/manual` + `/manual/check` (live duplicate hints), `POST /api/ingest/{portal}/records` (per-portal hashed API key), `GET /api/ingestion-jobs[/{id}[/errors.csv]]`.
 - Tests: messy parsing, merged cells, mapping suggestions, preview/commit/idempotent re-upload, error CSV, all portals end to end, Aadhaar never stored, API push auth + idempotency, manual entry with duplicate hint.
+
+## Milestone 5 — Matcher
+- Blocking keys (phone, email, Aadhaar hash, metaphone+birth year, last-token/guardian metaphone+district, sorted-key prefix+DOB, portal ID) in `record_block_key`.
+- Evidence scoring with explanations (`matching_config.yaml`), name similarity = max(JW on sorted keys, token-set ratio, phonetic overlap), initials-aware signal, common-name frequency down-weighting, household sibling/twin guards, hard conflicts, independent-corroboration rule.
+- Batch clustering via union-find in a content-defined order (order independent), refusing unions with conflicting members or between two existing masters; review candidates (best per cluster pair, top 3 per record, look-alikes of already auto-linked records dropped).
+- Golden record rebuild with survivorship, identifiers with first/last seen, one enrollment per portal record ID, derived timeline events. Merge (snapshot) / unmerge / unlink, all audited.
+- APIs: review queue (side-by-side, field status, evidence, same/different/skip), beneficiaries (typo-tolerant search, profile, timeline, merge, undo, unlink, audited reveal/export, manual enrollment).
+- `datagen/evaluate.py` + `docs/MATCHING_REPORT.md`: auto precision 0.9994, recall (auto+review) 0.973, 0 sibling/twin auto-merges, review queue 8.7%.

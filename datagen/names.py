@@ -64,13 +64,40 @@ GUARDIAN_GIVEN = {
         "Krishnappa", "Ramappa", "Siddappa", "Hanumanthappa", "Muniyappa", "Basavaraju", "Chikkanna", "Doddanna",
         "Gangadhar", "Honnappa", "Kempegowda", "Lingaraju", "Mallesh", "Nanjundappa", "Puttaswamy", "Rangaswamy",
         "Shivanna", "Thimmappa", "Venkatappa", "Yellappa", "Nagaraju", "Manjunatha", "Ramesh", "Suresh", "Kumar",
-        "Shankar", "Raju", "Narayana", "Govindaraju", "Mariyappa",
+        "Shankar", "Raju", "Narayana", "Govindaraju", "Mariyappa", "Boregowda", "Channabasappa", "Devaraju",
+        "Eshwarappa", "Gurusiddappa", "Halappa", "Jayaramu", "Kalappa", "Lakshmanappa", "Mahadevappa", "Nagappa",
+        "Onkarappa", "Parameshwarappa", "Revanna", "Sannaiah", "Thippeswamy", "Umapathi", "Veerabhadrappa",
+        "Annaiah", "Byrappa", "Chandrappa", "Dyavappa", "Giriyappa", "Hombalaiah", "Javaregowda", "Kariyappa",
+        "Madaiah", "Ningappa", "Papanna", "Rajanna", "Somashekar", "Shivalingaiah", "Thammaiah", "Vishwanath",
     ],
-    "telugu": ["Venkata Rao", "Subba Rao", "Ramaiah", "Narasimhulu", "Chinnaiah", "Pullaiah", "Srinivasulu", "Yadagiri"],
-    "tamil": ["Murugesan", "Palanisamy", "Rajendran", "Subramani", "Krishnan", "Arumugam", "Periyasamy", "Ramasamy"],
-    "hindi": ["Ram Prasad", "Shyam Lal", "Mohan Lal", "Rajendra Prasad", "Suresh Chand", "Om Prakash", "Ramesh Kumar"],
-    "urdu": ["Abdul Khader", "Mohammed Hussain", "Syed Ahmed", "Abdul Gafoor", "Mohammed Yusuf", "Khaja Mohiuddin"],
-    "malayalam": ["Varghese", "Thomas", "Joseph", "Kuttan", "Gopalan", "Raghavan"],
+    "telugu": [
+        "Venkata Rao", "Subba Rao", "Ramaiah", "Narasimhulu", "Chinnaiah", "Pullaiah", "Srinivasulu", "Yadagiri",
+        "Anjaneyulu", "Bhaskar Rao", "Chandraiah", "Dasaratha", "Gangadhar Rao", "Hanumaiah", "Jagannadham",
+        "Kotaiah", "Lingaiah", "Malakondaiah", "Nageswara Rao", "Obulesu", "Pedda Reddy", "Raghavaiah", "Sambaiah",
+        "Tirupataiah", "Veeraiah", "Yellaiah", "Satyanarayana", "Koteswara Rao",
+    ],
+    "tamil": [
+        "Murugesan", "Palanisamy", "Rajendran", "Subramani", "Krishnan", "Arumugam", "Periyasamy", "Ramasamy",
+        "Annamalai", "Chinnasamy", "Duraisamy", "Ganesan", "Kandasamy", "Karuppusamy", "Mariappan", "Muthusamy",
+        "Natarajan", "Paramasivam", "Ponnusamy", "Rajagopal", "Sekar", "Shanmugam", "Thangaraj", "Velusamy",
+        "Venkatesan", "Elumalai", "Sivakumar", "Kaliappan",
+    ],
+    "hindi": [
+        "Ram Prasad", "Shyam Lal", "Mohan Lal", "Rajendra Prasad", "Suresh Chand", "Om Prakash", "Ramesh Kumar",
+        "Bhagwan Das", "Dinesh Chandra", "Gopal Krishna", "Hari Narayan", "Jagdish Prasad", "Kailash Chand",
+        "Lakhan Singh", "Mahesh Chand", "Naresh Kumar", "Prem Shankar", "Radhe Shyam", "Satish Chandra",
+        "Uday Bhan", "Vinod Kumar", "Brij Mohan", "Chhote Lal", "Devendra Singh", "Girdhari Lal", "Jai Prakash",
+    ],
+    "urdu": [
+        "Abdul Khader", "Mohammed Hussain", "Syed Ahmed", "Abdul Gafoor", "Mohammed Yusuf", "Khaja Mohiuddin",
+        "Abdul Rasheed", "Abdul Sattar", "Ameer Jan", "Fakruddin", "Ghouse Pasha", "Hafeez Khan", "Ibrahim Sab",
+        "Jaffer Sadiq", "Kareem Sab", "Liyakath Ali", "Mehaboob Basha", "Nazeer Ahmed", "Riyaz Ahmed",
+        "Shafi Ulla", "Tajuddin", "Usman Khan", "Wajid Ali", "Zakir Hussain", "Imtiyaz Ahmed", "Moinuddin",
+    ],
+    "malayalam": [
+        "Varghese", "Thomas", "Joseph", "Kuttan", "Gopalan", "Raghavan", "Abraham", "Balakrishnan", "Chacko",
+        "Devassy", "Govindan", "Kunjumon", "Mathew", "Narayanan", "Ouseph", "Pappachan", "Sasidharan", "Unnikrishnan",
+    ],
 }
 
 # Family names / surnames. Kannada/Telugu/Tamil people often use the father's initial instead.
