@@ -50,3 +50,9 @@
 - Profile: details with audited contact reveal, consent and language controls, cross-program journey strip, unified timeline, linked source records with unlink (inline confirm), identifiers with first/last seen, suggestions, message history, merges with unmerge, merge-another dialog, audit trail, "possible duplicate in review" link.
 - Review queue: score-range filter, pair list, side-by-side comparison with field colouring (match/near/conflict/missing), evidence with weights, Same / Different / Skip advancing to the next pair.
 - Vitest unit tests for UI helpers. `AS_OF_DATE=2025-06-30` exported by the Makefile so the demo matches the synthetic timeline.
+
+## Milestone 8 — Ingestion UI
+- Spreadsheet wizard: portal + file → header row / skipped rows / mapping source (suggested or saved) → editable column mapping with required/duplicate checks → cleaned 20-row preview with per-row errors and warnings and totals → import with optional "save mapping as" → live progress (polls the job; normalizing → matching → done) and result counts (read, errors, already imported, linked, review, new) with error-CSV download and links to review/beneficiaries.
+- Manual entry: portal-specific fields from `portal.field_schema`, live "possible existing person" panel (debounced `manual/check`, scores + evidence), save runs the same pipeline.
+- Import history with expandable job details and error downloads.
+- Verified live: the two held-back demo files upload through the worker in ~4 s each (2024 school file: renamed headers mapped by suggestion; skills batch B: saved mapping applied).
