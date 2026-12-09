@@ -6,6 +6,8 @@ All data is synthetic. Prepare once:
 make seed            # fresh DB with 3 of the 5 portal files loaded; 2 are held back for step 2
 make dev             # http://127.0.0.1:5173  (admin@nirmaan.local / admin123)
 make demo-pointers   # prints the exact records to open in steps 3-6
+make demo-kit        # writes demo/ : a small file of new registrations to dedupe, a clean scan to OCR,
+                     # a register page, and manual-entry values; every outcome is verified (see demo/README.md)
 ```
 
 `make demo-pointers` prints links like `/beneficiaries/12`. Open them under the UI's address (http://127.0.0.1:5173).

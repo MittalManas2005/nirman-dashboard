@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Sankey, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "../lib/api";
 import { ErrorBox, PROGRAM_COLORS, PROGRAM_NAMES, Spinner, fmtDateTime } from "../components/ui";
 
@@ -158,24 +158,60 @@ function Legend({ items }: { items: string[][] }) {
 
 function Journey({ funnel }: { funnel: any }) {
   const f = funnel.flows;
-  const people: Record<string, number> = Object.fromEntries(funnel.stages.map((s: any) => [s.code, s.people]));
   const waiting = funnel.eligible_not_enrolled || {};
-  const details: Record<string, [string, number][]> = {
-    SA: [["Still in school", f["SA still active"]], ["Finished, not yet skilling", f["SA completed, not yet in SD"]], ["Left school", f["SA dropped out"]]],
-    SD: [["Training or trained, not yet hired", f["SD active / completed, not yet in IH"]], ["Left training", f["SD dropped out"]]],
-    IH: [["Joined straight from school", f["SA->IH (direct)"]]],
-  };
-  const moves: Record<string, number> = { SA: f["SA->SD"], SD: f["SD->IH"] };
+  const people: Record<string, number> = Object.fromEntries(funnel.stages.map((s: any) => [s.code, s.people]));
+  // programs carry their series colour; outcomes are neutral grey, drop-outs the reserved "critical" red (always labelled)
+  const nodes = [
+    { name: PROGRAM_NAMES.SA, color: PROGRAM_COLORS.SA }, { name: PROGRAM_NAMES.SD, color: PROGRAM_COLORS.SD },
+    { name: PROGRAM_NAMES.IH, color: PROGRAM_COLORS.IH },
+    { name: "Left school", color: "#dc3c3d" }, { name: "Still in school", color: "#cbd5e1" },
+    { name: "Finished school, not yet skilling", color: "#94a3b8" },
+    { name: "Left training", color: "#dc3c3d" }, { name: "Trained, not yet hired", color: "#94a3b8" },
+  ];
+  const links = [
+    { source: 0, target: 1, value: f["SA->SD"] }, { source: 0, target: 2, value: f["SA->IH (direct)"] },
+    { source: 0, target: 3, value: f["SA dropped out"] }, { source: 0, target: 4, value: f["SA still active"] },
+    { source: 0, target: 5, value: f["SA completed, not yet in SD"] },
+    { source: 1, target: 2, value: f["SD->IH"] }, { source: 1, target: 6, value: f["SD dropped out"] },
+    { source: 1, target: 7, value: f["SD active / completed, not yet in IH"] },
+  ].filter((l) => l.value > 0);
+  const used = new Set(links.flatMap((l) => [l.source, l.target]));
+  const keep = nodes.map((_, i) => i).filter((i) => used.has(i));
+  const idx = new Map(keep.map((i, j) => [i, j]));
+  const data = { nodes: keep.map((i) => nodes[i]), links: links.map((l) => ({ ...l, source: idx.get(l.source)!, target: idx.get(l.target)! })) };
+
   return (
     <div>
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-3">
-        {CODES.map((c, i) => (
-          <JourneyStep key={c} code={c} people={people[c] ?? 0} details={details[c]}
-            after={i < 2 ? <Arrow n={moves[c]} /> : null} />
+      <div className="flex flex-wrap gap-x-8 gap-y-2 mb-2">
+        {CODES.map((c) => (
+          <div key={c}>
+            <div className="flex items-center gap-1.5 text-xs text-slate-500">
+              <span className="h-2 w-2 rounded-full" style={{ background: PROGRAM_COLORS[c] }} />{PROGRAM_NAMES[c]}
+            </div>
+            <div className="text-xl font-semibold text-slate-900">{fmt(people[c])}</div>
+          </div>
         ))}
       </div>
+      {data.links.length === 0 ? (
+        <div className="h-64 flex items-center justify-center text-sm text-slate-400">No movement between programs for this filter.</div>
+      ) : (
+        <ResponsiveContainer width="100%" height={300}>
+          <Sankey data={data} nodeWidth={10} nodePadding={28} iterations={64}
+            margin={{ top: 12, right: 230, bottom: 12, left: 8 }}
+            link={{ stroke: "#e2e8f0", strokeOpacity: 1 }}
+            node={({ x, y, width, height, payload }: any) => (
+              <g>
+                <rect x={x} y={y} width={width} height={Math.max(height, 2)} rx={3} fill={payload.color} />
+                <text x={x + width + 8} y={y + height / 2 - 2} fontSize={12} fill="#191919" dominantBaseline="middle">{payload.name}</text>
+                <text x={x + width + 8} y={y + height / 2 + 13} fontSize={11} fill="#666666" dominantBaseline="middle">{fmt(payload.value)} people</text>
+              </g>
+            )}>
+            <Tooltip contentStyle={{ borderRadius: 10, border: "1px solid #e2e8f0", fontSize: 12 }} />
+          </Sankey>
+        </ResponsiveContainer>
+      )}
       {Object.keys(waiting).length > 0 && (
-        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
+        <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
           <span>Eligible but not yet enrolled:</span>
           {Object.entries(waiting).map(([c, n]: any) => (
             <Link key={c} to="/suggestions" className="rounded-full bg-white border border-slate-200 px-2.5 py-0.5 hover:border-indigo-300">
@@ -184,40 +220,6 @@ function Journey({ funnel }: { funnel: any }) {
           ))}
         </div>
       )}
-    </div>
-  );
-}
-
-function JourneyStep({ code, people, details, after }: { code: string; people: number; details: [string, number][]; after: ReactNode }) {
-  return (
-    <>
-      <div className="rounded-xl border border-slate-200 p-4">
-        <div className="flex items-center gap-2 text-sm font-medium text-slate-700">
-          <span className="h-2.5 w-2.5 rounded-full" style={{ background: PROGRAM_COLORS[code] }} />
-          {PROGRAM_NAMES[code]}
-        </div>
-        <div className="text-3xl font-semibold text-slate-900 mt-2">{fmt(people)}</div>
-        <div className="text-xs text-slate-400 mb-3">people</div>
-        <dl className="space-y-1">
-          {details.map(([label, n]) => (
-            <div key={label} className="flex justify-between text-xs">
-              <dt className="text-slate-500">{label}</dt>
-              <dd className="font-medium text-slate-700 tabular-nums">{fmt(n)}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      {after}
-    </>
-  );
-}
-
-function Arrow({ n }: { n: number }) {
-  return (
-    <div className="flex md:flex-col items-center justify-center gap-1 px-1 text-slate-400">
-      <span className="text-xs font-semibold text-slate-700 tabular-nums">{fmt(n)}</span>
-      <span className="text-[11px]">moved on</span>
-      <span className="text-xl leading-none md:rotate-0 rotate-90">→</span>
     </div>
   );
 }

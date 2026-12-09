@@ -9,7 +9,7 @@ N ?= 3000
 AS_OF_DATE ?= 2025-06-30
 export AS_OF_DATE
 
-.PHONY: install dev backend frontend migrate seed datagen fixtures scans test test-backend test-frontend test-quality eval ocr-eval demo-pointers clean
+.PHONY: install dev backend frontend migrate seed datagen fixtures scans test test-backend test-frontend test-quality eval ocr-eval demo-pointers demo-kit clean
 
 install:
 	@test -x $(PY) || uv venv --python 3.11 .venv || python3 -m venv .venv
@@ -67,6 +67,10 @@ ocr-eval:
 # Concrete records to open for each step of docs/DEMO.md
 demo-pointers:
 	$(PY) -m datagen.demo_pointers
+
+# Verified demo files in demo/ (new registrations to dedupe, a scan to OCR); run after `make seed`
+demo-kit:
+	$(PY) -m datagen.demo_kit
 
 clean:
 	rm -rf backend/nirmaan.db* backend/storage frontend/dist
