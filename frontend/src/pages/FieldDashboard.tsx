@@ -78,11 +78,33 @@ export default function FieldDashboard() {
         <p className="text-xs text-slate-500">Quick beneficiary entry and profile updates for your assigned projects only</p>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <Stat label="Assigned projects" value={k.assigned_projects} />
-        <Stat label="Entered today" value={k.entered_today} />
-        <Stat label="Incomplete profiles" value={k.incomplete_profiles} hint="missing phone, DOB, or gender" />
-        <Stat label="Pending entries" value={k.pending_entries} hint="awaiting PM review or completion" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <Stat
+          label="Assigned projects"
+          value={k.assigned_projects}
+          tone="blue"
+          icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" /></svg>}
+        />
+        <Stat
+          label="Entered today"
+          value={k.entered_today}
+          tone="emerald"
+          icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>}
+        />
+        <Stat
+          label="Incomplete profiles"
+          value={k.incomplete_profiles}
+          hint="missing phone, DOB, or gender"
+          tone="amber"
+          icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>}
+        />
+        <Stat
+          label="Pending entries"
+          value={k.pending_entries}
+          hint="awaiting PM review or completion"
+          tone="violet"
+          icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>}
+        />
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
@@ -140,7 +162,7 @@ export default function FieldDashboard() {
                   )}
                 </div>
               )}
-              <button className="btn-primary" disabled={addBeneficiary.isPending || !fullName.trim()}>
+              <button className="btn-primary w-full sm:w-auto justify-center" disabled={addBeneficiary.isPending || !fullName.trim()}>
                 {addBeneficiary.isPending ? "Saving..." : "Save Beneficiary"}
               </button>
             </form>
@@ -182,23 +204,25 @@ export default function FieldDashboard() {
         ) : !search.data?.items?.length ? (
           <Empty>No beneficiaries found in your assigned projects.</Empty>
         ) : (
-          <table className="w-full text-sm">
-            <thead>
-              <tr><th className="th">Nirmaan ID</th><th className="th">Name</th><th className="th">DOB</th><th className="th">Gender</th><th className="th">Phone</th><th className="th">Programs</th></tr>
-            </thead>
-            <tbody>
-              {search.data.items.map((b: any) => (
-                <tr key={b.id} className="hover:bg-slate-50">
-                  <td className="td font-mono text-xs"><Link className="text-indigo-600 hover:underline" to={`/beneficiaries/${b.id}`}>{b.nirmaan_id}</Link></td>
-                  <td className="td"><Link className="hover:underline font-medium" to={`/beneficiaries/${b.id}`}>{b.full_name}</Link></td>
-                  <td className="td">{fmtDate(b.dob)}</td>
-                  <td className="td">{b.gender || "-"}</td>
-                  <td className="td font-mono text-xs">{b.phone || "-"}</td>
-                  <td className="td"><div className="flex gap-1">{(b.programs || []).map((c: string) => <ProgramChip key={c} code={c} />)}</div></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr><th className="th">Nirmaan ID</th><th className="th">Name</th><th className="th">DOB</th><th className="th">Gender</th><th className="th">Phone</th><th className="th">Programs</th></tr>
+              </thead>
+              <tbody>
+                {search.data.items.map((b: any) => (
+                  <tr key={b.id} className="hover:bg-slate-50">
+                    <td className="td font-mono text-xs"><Link className="text-indigo-600 hover:underline" to={`/beneficiaries/${b.id}`}>{b.nirmaan_id}</Link></td>
+                    <td className="td"><Link className="hover:underline font-medium" to={`/beneficiaries/${b.id}`}>{b.full_name}</Link></td>
+                    <td className="td">{fmtDate(b.dob)}</td>
+                    <td className="td">{b.gender || "-"}</td>
+                    <td className="td font-mono text-xs">{b.phone || "-"}</td>
+                    <td className="td"><div className="flex gap-1">{(b.programs || []).map((c: string) => <ProgramChip key={c} code={c} />)}</div></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </Card>
 
@@ -224,7 +248,7 @@ export default function FieldDashboard() {
           ) : (
             <ul className="divide-y divide-slate-100 text-sm">
               {d.incomplete_profiles.map((b: any) => (
-                <li key={b.id} className="py-1.5 flex items-center justify-between gap-2">
+                <li key={b.id} className="py-1.5 flex flex-wrap items-center justify-between gap-2">
                   <Link className="text-indigo-700 hover:underline" to={`/beneficiaries/${b.id}`}>{b.full_name}</Link>
                   <div className="flex gap-1">{b.missing.map((m: string) => <Badge key={m} tone="amber">no {m}</Badge>)}</div>
                 </li>

@@ -47,9 +47,9 @@ export default function Suggestions() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="h1">Next-stage suggestions</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button className="btn-secondary" disabled={refresh.isPending} onClick={() => refresh.mutate()}>{refresh.isPending ? "Refreshing..." : "Re-run eligibility"}</button>
           <button className="btn-primary" disabled={!list.data?.total} onClick={() => setCompose(true)}>
             Message {selected.size ? `${selected.size} selected` : `all ${list.data?.total ?? 0} filtered`}
@@ -59,58 +59,60 @@ export default function Suggestions() {
       {msg && <div className="rounded-md bg-emerald-50 border border-emerald-200 px-3 py-2 text-sm text-emerald-800">{msg}</div>}
       <Card>
         <div className="flex flex-wrap gap-2 mb-3 items-center">
-          <div className="flex gap-1">
+          <div className="flex flex-wrap gap-1">
             {STATUSES.map((s) => (
               <button key={s} className={status === s ? "btn-primary" : "btn-secondary"} onClick={() => { setStatus(s); setPage(1); setSelected(new Set()); }}>
                 {s} <span className="opacity-70">({list.data?.counts?.[s] ?? 0})</span>
               </button>
             ))}
           </div>
-          <select className="input w-44" value={program} onChange={(e) => { setProgram(e.target.value); setPage(1); }} aria-label="Target program">
+          <select className="input w-full md:w-44" value={program} onChange={(e) => { setProgram(e.target.value); setPage(1); }} aria-label="Target program">
             <option value="">Any target program</option><option value="SD">Skill Development</option><option value="IH">Impact Hiring</option>
           </select>
-          <select className="input w-44" value={district} onChange={(e) => { setDistrict(e.target.value); setPage(1); }} aria-label="District">
+          <select className="input w-full md:w-44" value={district} onChange={(e) => { setDistrict(e.target.value); setPage(1); }} aria-label="District">
             <option value="">All districts</option>
             {districts.data?.districts?.map((d: string) => <option key={d}>{d}</option>)}
           </select>
-          <input className="input w-56" placeholder="Search name" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
+          <input className="input w-full md:w-56" placeholder="Search name" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
         </div>
         <ErrorBox error={list.error || patch.error} />
         {list.isLoading ? <Spinner /> : items.length === 0 ? <Empty>No suggestions.</Empty> : (
-          <table className="w-full text-sm">
-            <thead>
-              <tr>
-                <th className="th w-8"><input type="checkbox" checked={allOnPage} onChange={() => setSelected((s) => { const n = new Set(s); items.forEach((i: any) => (allOnPage ? n.delete(i.id) : n.add(i.id))); return n; })} aria-label="Select page" /></th>
-                <th className="th">Beneficiary</th><th className="th">Suggested</th><th className="th">Why</th><th className="th">Contact</th><th className="th">Status</th><th className="th"></th>
-              </tr>
-            </thead>
-            <tbody className={list.isFetching ? "opacity-60" : ""}>
-              {items.map((s: any) => (
-                <tr key={s.id} className="align-top">
-                  <td className="td"><input type="checkbox" checked={selected.has(s.id)} onChange={() => toggle(s.id)} aria-label={`Select ${s.beneficiary.full_name}`} /></td>
-                  <td className="td">
-                    <Link className="text-indigo-700 hover:underline font-medium" to={`/beneficiaries/${s.beneficiary.id}`}>{s.beneficiary.full_name}</Link>
-                    <div className="text-xs text-slate-500">{s.beneficiary.nirmaan_id} · {s.beneficiary.district || "-"}</div>
-                  </td>
-                  <td className="td"><ProgramChip code={s.to_program} /> <span className="text-xs text-slate-500">rule v{s.rule_version}</span></td>
-                  <td className="td"><ul className="text-xs text-slate-600 list-disc ml-4">{s.reasons.map((r: string, i: number) => <li key={i}>{r}</li>)}</ul></td>
-                  <td className="td text-xs">
-                    <span className="font-mono">{s.beneficiary.phone || "-"}</span>
-                    {!s.beneficiary.consent_contact && <div><Badge tone="red">no contact consent</Badge></div>}
-                  </td>
-                  <td className="td"><StatusBadge status={s.status} /></td>
-                  <td className="td">
-                    <div className="flex flex-wrap gap-1">
-                      {NEXT[s.status].map((n) => (
-                        <button key={n} className="text-xs text-indigo-600 hover:underline" onClick={() => patch.mutate({ id: s.id, s: n })}>{n === "open" ? "reopen" : n}</button>
-                      ))}
-                      {s.status === "contacted" && <span />}
-                    </div>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr>
+                  <th className="th w-8"><input type="checkbox" checked={allOnPage} onChange={() => setSelected((s) => { const n = new Set(s); items.forEach((i: any) => (allOnPage ? n.delete(i.id) : n.add(i.id))); return n; })} aria-label="Select page" /></th>
+                  <th className="th">Beneficiary</th><th className="th">Suggested</th><th className="th">Why</th><th className="th">Contact</th><th className="th">Status</th><th className="th"></th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className={list.isFetching ? "opacity-60" : ""}>
+                {items.map((s: any) => (
+                  <tr key={s.id} className="align-top">
+                    <td className="td"><input type="checkbox" checked={selected.has(s.id)} onChange={() => toggle(s.id)} aria-label={`Select ${s.beneficiary.full_name}`} /></td>
+                    <td className="td">
+                      <Link className="text-indigo-700 hover:underline font-medium" to={`/beneficiaries/${s.beneficiary.id}`}>{s.beneficiary.full_name}</Link>
+                      <div className="text-xs text-slate-500">{s.beneficiary.nirmaan_id} · {s.beneficiary.district || "-"}</div>
+                    </td>
+                    <td className="td"><ProgramChip code={s.to_program} /> <span className="text-xs text-slate-500">rule v{s.rule_version}</span></td>
+                    <td className="td"><ul className="text-xs text-slate-600 list-disc ml-4">{s.reasons.map((r: string, i: number) => <li key={i}>{r}</li>)}</ul></td>
+                    <td className="td text-xs">
+                      <span className="font-mono">{s.beneficiary.phone || "-"}</span>
+                      {!s.beneficiary.consent_contact && <div><Badge tone="red">no contact consent</Badge></div>}
+                    </td>
+                    <td className="td"><StatusBadge status={s.status} /></td>
+                    <td className="td">
+                      <div className="flex flex-wrap gap-1">
+                        {NEXT[s.status].map((n) => (
+                          <button key={n} className="text-xs text-indigo-600 hover:underline" onClick={() => patch.mutate({ id: s.id, s: n })}>{n === "open" ? "reopen" : n}</button>
+                        ))}
+                        {s.status === "contacted" && <span />}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
         {list.data && <Pagination page={page} pageSize={25} total={list.data.total} onPage={setPage} />}
       </Card>
@@ -178,7 +180,7 @@ export function ComposeCampaign({ open, onClose, selection, onSent }: { open: bo
         )}
       </div>
       <ErrorBox error={send.error} />
-      <div className="flex gap-2 mt-4 justify-end">
+      <div className="flex flex-wrap gap-2 mt-4 justify-end">
         <button className="btn-secondary" onClick={onClose}>Cancel</button>
         <button className="btn-primary" disabled={!p?.will_send || send.isPending} onClick={() => send.mutate()}>
           {send.isPending ? "Queuing..." : `Confirm and send ${p?.will_send ?? 0}`}

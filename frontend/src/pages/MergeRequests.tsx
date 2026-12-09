@@ -38,7 +38,7 @@ export default function MergeRequests() {
             Review duplicate suggestions (phone + DOB, or name + DOB + centre). Unmerge is restricted to Admins.
           </p>
         </div>
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {(["pending", "approved", "rejected"] as const).map((s) => (
             <button
               key={s}
@@ -63,7 +63,7 @@ export default function MergeRequests() {
             {q.data.items.map((mr: any) => (
               <div key={mr.id} className="rounded-lg border border-slate-200 p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-sm">Request #{mr.id}</span>
                     <Badge tone="amber">Score {(mr.match_score * 100).toFixed(0)}%</Badge>
                     <StatusBadge status={mr.status} />
@@ -77,7 +77,7 @@ export default function MergeRequests() {
                   <ProfileBox label="Duplicate Candidate" ben={mr.duplicate} />
                 </div>
 
-                <div className="flex gap-2 justify-end">
+                <div className="flex flex-wrap gap-2 justify-end">
                   {mr.status === "pending" && (
                     <>
                       <button

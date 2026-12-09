@@ -58,9 +58,9 @@ export default function ReviewQueue() {
   const counts = list.data?.counts || {};
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="h1">Review queue</h1>
-        <div className="flex gap-2 text-sm">
+        <div className="flex flex-wrap gap-2 text-sm">
           <Badge tone="amber">{counts.pending ?? 0} pending</Badge>
           <Badge tone="green">{counts.confirmed ?? 0} confirmed</Badge>
           <Badge tone="gray">{counts.rejected ?? 0} rejected</Badge>
@@ -68,7 +68,7 @@ export default function ReviewQueue() {
       </div>
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-4">
         <Card className="xl:col-span-2" title="Pairs to review" actions={
-          <select className="input w-36" value={range} onChange={(e) => { setRange(Number(e.target.value)); setPage(1); }} aria-label="Score range">
+          <select className="input w-full sm:w-36" value={range} onChange={(e) => { setRange(Number(e.target.value)); setPage(1); }} aria-label="Score range">
             {RANGES.map((x, i) => <option key={i} value={i}>{x.label}</option>)}
           </select>
         }>
@@ -107,46 +107,50 @@ function Comparison({ c, onDecide, busy }: { c: any; onDecide: (d: string) => vo
   return (
     <div className="space-y-4">
       {c.reason && <div className="text-xs text-amber-700 bg-amber-50 rounded px-2 py-1">Sent to review because: {c.reason.replace(/_/g, " ")}</div>}
-      <table className="w-full text-sm">
-        <thead>
-          <tr>
-            <th className="th w-40">Field</th>
-            <th className="th">{a.portal} · {a.portal_record_id}{c.master_a && <Link className="ml-1 text-indigo-600 normal-case" to={`/beneficiaries/${c.master_a.id}`}>({c.master_a.nirmaan_id})</Link>}</th>
-            <th className="th">{b.portal} · {b.portal_record_id}{c.beneficiary && <Link className="ml-1 text-indigo-600 normal-case" to={`/beneficiaries/${c.beneficiary.id}`}>({c.beneficiary.nirmaan_id})</Link>}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {c.fields.map((f: any) => {
-            const st = c.field_status?.[f.field] || "neutral";
-            return (
-              <tr key={f.field} className={FIELD_STYLE[st]} data-status={st}>
-                <td className="td font-medium">{f.label}</td>
-                <td className="td">{a.fields[f.field] ?? <span className="italic">missing</span>}</td>
-                <td className="td">{b.fields[f.field] ?? <span className="italic">missing</span>}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <div className="flex gap-3 text-xs">
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr>
+              <th className="th w-28 md:w-40">Field</th>
+              <th className="th">{a.portal} · {a.portal_record_id}{c.master_a && <Link className="ml-1 text-indigo-600 normal-case" to={`/beneficiaries/${c.master_a.id}`}>({c.master_a.nirmaan_id})</Link>}</th>
+              <th className="th">{b.portal} · {b.portal_record_id}{c.beneficiary && <Link className="ml-1 text-indigo-600 normal-case" to={`/beneficiaries/${c.beneficiary.id}`}>({c.beneficiary.nirmaan_id})</Link>}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {c.fields.map((f: any) => {
+              const st = c.field_status?.[f.field] || "neutral";
+              return (
+                <tr key={f.field} className={FIELD_STYLE[st]} data-status={st}>
+                  <td className="td font-medium">{f.label}</td>
+                  <td className="td">{a.fields[f.field] ?? <span className="italic">missing</span>}</td>
+                  <td className="td">{b.fields[f.field] ?? <span className="italic">missing</span>}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div className="flex flex-wrap gap-3 text-xs">
         <Legend cls="bg-emerald-100" label="match" /><Legend cls="bg-amber-100" label="near match" />
         <Legend cls="bg-rose-100" label="conflict" /><Legend cls="bg-slate-100" label="missing" />
       </div>
       <div>
         <h3 className="text-sm font-semibold text-slate-700 mb-1">Evidence</h3>
-        <table className="w-full text-sm">
-          <tbody>
-            {c.evidence.map((e: any, i: number) => (
-              <tr key={i}>
-                <td className="td">{e.signal.replace(/_/g, " ")}{e.note && <span className="text-xs text-slate-400"> · {e.note}</span>}</td>
-                <td className={`td text-right font-mono ${e.weight > 0 ? "text-emerald-700" : "text-rose-700"}`}>{e.weight > 0 ? "+" : ""}{e.weight}</td>
-              </tr>
-            ))}
-            <tr><td className="td font-semibold">Total</td><td className="td text-right font-mono font-semibold">{c.score.toFixed(2)}</td></tr>
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <tbody>
+              {c.evidence.map((e: any, i: number) => (
+                <tr key={i}>
+                  <td className="td">{e.signal.replace(/_/g, " ")}{e.note && <span className="text-xs text-slate-400"> · {e.note}</span>}</td>
+                  <td className={`td text-right font-mono ${e.weight > 0 ? "text-emerald-700" : "text-rose-700"}`}>{e.weight > 0 ? "+" : ""}{e.weight}</td>
+                </tr>
+              ))}
+              <tr><td className="td font-semibold">Total</td><td className="td text-right font-mono font-semibold">{c.score.toFixed(2)}</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button className="btn-success" disabled={busy} onClick={() => onDecide("same")}>Same person</button>
         <button className="btn-danger" disabled={busy} onClick={() => onDecide("different")}>Different people</button>
         <button className="btn-secondary" disabled={busy} onClick={() => onDecide("skip")}>Skip</button>

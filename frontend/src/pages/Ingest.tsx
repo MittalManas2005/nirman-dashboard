@@ -19,7 +19,7 @@ export default function Ingest() {
   return (
     <div className="space-y-4">
       <h1 className="h1">Ingest data</h1>
-      <div className="flex gap-1 border-b border-slate-200">
+      <div className="flex gap-1 border-b border-slate-200 overflow-x-auto whitespace-nowrap">
         {TABS.map((t) => (
           <button key={t.key} onClick={() => setSp({ tab: t.key })}
             className={`px-3 py-2 text-sm -mb-px border-b-2 ${tab === t.key ? "border-indigo-600 text-indigo-700 font-medium" : "border-transparent text-slate-500 hover:text-slate-700"}`}>
@@ -106,7 +106,7 @@ function SpreadsheetWizard({ portals, initialPortal }: { portals: Portal[]; init
               <input type="file" accept=".xlsx,.xlsm,.csv" className="input" onChange={(e) => setFile(e.target.files?.[0] || null)} />
             </div>
           </div>
-          <div className="flex gap-2 mt-4">
+          <div className="flex flex-wrap gap-2 mt-4">
             <button className="btn-primary" disabled={!file || doPreview.isPending} onClick={() => doPreview.mutate({})}>
               {doPreview.isPending ? "Reading..." : "Read file"}
             </button>
@@ -128,7 +128,7 @@ function SpreadsheetWizard({ portals, initialPortal }: { portals: Portal[]; init
               </Badge>
             </div>
             {preview.saved_mappings.length > 0 && (
-              <div className="flex gap-2 items-center mb-3 text-sm">
+              <div className="flex flex-wrap gap-2 items-center mb-3 text-sm">
                 <span className="text-slate-500">Apply saved mapping:</span>
                 {preview.saved_mappings.map((m: any) => (
                   <button key={m.id} className="btn-secondary" onClick={() => {
@@ -140,9 +140,9 @@ function SpreadsheetWizard({ portals, initialPortal }: { portals: Portal[]; init
             )}
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
               {preview.headers.map((h: string) => (
-                <div key={h} className="flex items-center gap-2">
-                  <span className="text-sm w-1/2 truncate" title={h}>{h}</span>
-                  <select className={`input w-1/2 ${mapping[h] && used[mapping[h]!] > 1 ? "border-rose-400" : ""}`}
+                <div key={h} className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                  <span className="text-sm sm:w-1/2 truncate" title={h}>{h}</span>
+                  <select className={`input sm:w-1/2 ${mapping[h] && used[mapping[h]!] > 1 ? "border-rose-400" : ""}`}
                     value={mapping[h] || ""} onChange={(e) => setMapping({ ...mapping, [h]: e.target.value || null })} aria-label={`Map ${h}`}>
                     <option value="">— ignore —</option>
                     {preview.canonical_fields.map((f: string) => <option key={f} value={f}>{f}</option>)}
@@ -198,7 +198,7 @@ function SpreadsheetWizard({ portals, initialPortal }: { portals: Portal[]; init
             <div className="flex flex-wrap gap-3 items-end">
               <div>
                 <label className="label">Save this mapping as (optional)</label>
-                <input className="input w-64" placeholder={`e.g. ${portal} export`} value={saveName} onChange={(e) => setSaveName(e.target.value)} />
+                <input className="input w-full md:w-64" placeholder={`e.g. ${portal} export`} value={saveName} onChange={(e) => setSaveName(e.target.value)} />
               </div>
               <button className="btn-primary" disabled={missingRequired.length > 0 || dupes.length > 0 || commit.isPending} onClick={() => commit.mutate()}>
                 Import {preview.totals.rows - preview.totals.with_errors} rows
@@ -220,7 +220,7 @@ function SpreadsheetWizard({ portals, initialPortal }: { portals: Portal[]; init
 
 function Steps({ step, labels }: { step: number; labels: string[] }) {
   return (
-    <ol className="flex gap-2 text-sm">
+    <ol className="flex flex-wrap gap-2 text-sm">
       {labels.map((l, i) => (
         <li key={l} className={`flex items-center gap-2 ${i + 1 <= step ? "text-indigo-700" : "text-slate-400"}`}>
           <span className={`h-6 w-6 rounded-full flex items-center justify-center text-xs ${i + 1 < step ? "bg-indigo-600 text-white" : i + 1 === step ? "border-2 border-indigo-600" : "border border-slate-300"}`}>{i + 1}</span>
@@ -272,7 +272,7 @@ export function JobProgress({ jobId }: { jobId: number }) {
             <Mini label="Sent to review" value={s.review ?? 0} tone="text-amber-600" />
             <Mini label="New beneficiaries" value={s.new_master ?? 0} tone="text-indigo-600" />
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {job.data.error_count > 0 && <button className="btn-secondary" onClick={() => download(`/api/ingestion-jobs/${jobId}/errors.csv`, `import-${jobId}-errors.csv`)}>Download error rows (CSV)</button>}
             {(s.review ?? 0) > 0 && <Link className="btn-secondary" to="/review">Open review queue</Link>}
             <Link className="btn-secondary" to="/beneficiaries">View beneficiaries</Link>
@@ -361,7 +361,7 @@ function ManualEntry({ portals }: { portals: Portal[] }) {
         {check.data?.warnings?.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-3">{check.data.warnings.map((w: string) => <Badge key={w} tone="amber">{w.replace(/_/g, " ")}</Badge>)}</div>
         )}
-        <div className="flex gap-2 mt-4">
+        <div className="flex flex-wrap gap-2 mt-4">
           <button className="btn-primary" disabled={!fields.full_name || save.isPending} onClick={() => save.mutate()}>Save record</button>
           <button className="btn-secondary" onClick={() => setFields({})}>Clear</button>
         </div>
@@ -407,29 +407,31 @@ function JobHistory() {
     <Card title="Import history">
       <ErrorBox error={q.error} />
       {q.isLoading ? <Spinner /> : q.data.items.length === 0 ? <Empty>No imports yet.</Empty> : (
-        <table className="w-full text-sm">
-          <thead><tr>{["#", "When", "Mode", "Portal", "File", "Status", "Rows", "Linked", "Review", "New", "Errors"].map((h) => <th key={h} className="th">{h}</th>)}</tr></thead>
-          <tbody>
-            {q.data.items.map((j: any) => (
-              <Fragment key={j.id}>
-                <tr className="hover:bg-slate-50 cursor-pointer" onClick={() => setOpen(open === j.id ? null : j.id)}>
-                  <td className="td">{j.id}</td>
-                  <td className="td text-xs">{fmtDateTime(j.created_at)}</td>
-                  <td className="td">{j.mode}</td>
-                  <td className="td">{j.portal}</td>
-                  <td className="td text-xs truncate max-w-48">{j.filename || "-"}</td>
-                  <td className="td"><StatusBadge status={j.status} /></td>
-                  <td className="td">{j.stats?.rows_read ?? j.stats?.rows_total ?? "-"}</td>
-                  <td className="td">{j.stats?.auto_linked ?? "-"}</td>
-                  <td className="td">{j.stats?.review ?? "-"}</td>
-                  <td className="td">{j.stats?.new_master ?? "-"}</td>
-                  <td className="td">{j.error_count > 0 ? <button className="text-indigo-600 hover:underline" onClick={(e) => { e.stopPropagation(); download(`/api/ingestion-jobs/${j.id}/errors.csv`, `import-${j.id}-errors.csv`); }}>{j.error_count} ↓</button> : 0}</td>
-                </tr>
-                {open === j.id && <tr><td className="td" colSpan={11}><JobProgress jobId={j.id} /></td></tr>}
-              </Fragment>
-            ))}
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead><tr>{["#", "When", "Mode", "Portal", "File", "Status", "Rows", "Linked", "Review", "New", "Errors"].map((h) => <th key={h} className="th">{h}</th>)}</tr></thead>
+            <tbody>
+              {q.data.items.map((j: any) => (
+                <Fragment key={j.id}>
+                  <tr className="hover:bg-slate-50 cursor-pointer" onClick={() => setOpen(open === j.id ? null : j.id)}>
+                    <td className="td">{j.id}</td>
+                    <td className="td text-xs">{fmtDateTime(j.created_at)}</td>
+                    <td className="td">{j.mode}</td>
+                    <td className="td">{j.portal}</td>
+                    <td className="td text-xs truncate max-w-48">{j.filename || "-"}</td>
+                    <td className="td"><StatusBadge status={j.status} /></td>
+                    <td className="td">{j.stats?.rows_read ?? j.stats?.rows_total ?? "-"}</td>
+                    <td className="td">{j.stats?.auto_linked ?? "-"}</td>
+                    <td className="td">{j.stats?.review ?? "-"}</td>
+                    <td className="td">{j.stats?.new_master ?? "-"}</td>
+                    <td className="td">{j.error_count > 0 ? <button className="text-indigo-600 hover:underline" onClick={(e) => { e.stopPropagation(); download(`/api/ingestion-jobs/${j.id}/errors.csv`, `import-${j.id}-errors.csv`); }}>{j.error_count} ↓</button> : 0}</td>
+                  </tr>
+                  {open === j.id && <tr><td className="td" colSpan={11}><JobProgress jobId={j.id} /></td></tr>}
+                </Fragment>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       {q.data && <Pagination page={page} pageSize={20} total={q.data.total} onPage={setPage} />}
     </Card>

@@ -57,35 +57,51 @@ export default function AdminDashboard() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="h1">Admin Dashboard</h1>
-          <p className="text-xs text-slate-500">System-wide overview, user governance, merge approvals, and audit trail</p>
+          <p className="text-xs text-slate-500 mt-0.5">System-wide overview, user governance, merge approvals, and audit trail</p>
         </div>
         <div className="flex flex-wrap gap-2 items-end">
           <Link to="/users" className="btn-primary">Manage Users</Link>
           <Link to="/merge-requests" className="btn-secondary">Merge Approvals ({sum.pending_merge_requests})</Link>
-          <select className="input w-40" value={program} onChange={(e) => setProgram(e.target.value)} aria-label="Program filter">
+          <select className="input w-full md:w-40" value={program} onChange={(e) => setProgram(e.target.value)} aria-label="Program filter">
             <option value="">All programs</option>
             {d.programs.map((p: any) => <option key={p.code} value={p.code}>{p.name}</option>)}
           </select>
-          <select className="input w-40" value={district} onChange={(e) => setDistrict(e.target.value)} aria-label="District filter">
+          <select className="input w-full md:w-40" value={district} onChange={(e) => setDistrict(e.target.value)} aria-label="District filter">
             <option value="">All districts</option>
             {d.districts.map((x: string) => <option key={x}>{x}</option>)}
           </select>
-          <label className="text-xs text-slate-500">From<input type="date" className="input" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
-          <label className="text-xs text-slate-500">To<input type="date" className="input" value={to} onChange={(e) => setTo(e.target.value)} /></label>
+          <label className="text-xs text-slate-500 w-full sm:w-auto">From<input type="date" className="input" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+          <label className="text-xs text-slate-500 w-full sm:w-auto">To<input type="date" className="input" value={to} onChange={(e) => setTo(e.target.value)} /></label>
           {(program || district || from || to) && (
             <button className="btn-secondary" onClick={() => { setProgram(""); setDistrict(""); setFrom(""); setTo(""); }}>Clear</button>
           )}
         </div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <Stat label="Total beneficiaries" value={sum.total_beneficiaries.toLocaleString()} hint="deduplicated active profiles" />
-        <Link to="/projects"><Stat label="Total projects" value={sum.total_projects.toLocaleString()} hint="manage cohorts & centres →" /></Link>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <Stat
+          label="Total beneficiaries"
+          value={sum.total_beneficiaries.toLocaleString()}
+          hint="deduplicated active profiles"
+          tone="emerald"
+          icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>}
+        />
+        <Link to="/projects">
+          <Stat
+            label="Total projects"
+            value={sum.total_projects.toLocaleString()}
+            hint="manage cohorts & centres →"
+            tone="blue"
+            icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" /></svg>}
+          />
+        </Link>
         <Link to="/users">
           <Stat
             label="Users by role"
             value={sum.total_users.toLocaleString()}
             hint={`Admin ${roles.admin ?? 0} · PM ${roles.project_manager ?? 0} · Field ${roles.field_operator ?? 0}`}
+            tone="violet"
+            icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197" /></svg>}
           />
         </Link>
         <Link to="/merge-requests">
@@ -93,38 +109,70 @@ export default function AdminDashboard() {
             label="Pending merge requests"
             value={sum.pending_merge_requests.toLocaleString()}
             hint={`+ ${sum.pending_review_queue ?? 0} batch review queue →`}
+            tone="amber"
+            icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg>}
           />
         </Link>
-        <Stat label="Dropout rate" value={`${sum.dropout_rate}%`} hint={`${sum.dropped_out_beneficiaries} unique beneficiaries`} />
-        <Stat label="In 2+ programs" value={k.multi_program.toLocaleString()} hint="linked across programs" />
-        <Link to="/suggestions"><Stat label="Open suggestions" value={k.open_suggestions.toLocaleString()} hint="next-stage eligibility →" /></Link>
-        <Link to="/audit"><Stat label="Recent app logs" value={(d.recent_app_logs?.length ?? 0).toLocaleString()} hint="audit & change log →" /></Link>
+        <Stat
+          label="Dropout rate"
+          value={`${sum.dropout_rate}%`}
+          hint={`${sum.dropped_out_beneficiaries} unique beneficiaries`}
+          tone="rose"
+          icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" /></svg>}
+        />
+        <Stat
+          label="In 2+ programs"
+          value={k.multi_program.toLocaleString()}
+          hint="linked across programs"
+          tone="teal"
+          icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>}
+        />
+        <Link to="/suggestions">
+          <Stat
+            label="Open suggestions"
+            value={k.open_suggestions.toLocaleString()}
+            hint="next-stage eligibility →"
+            tone="indigo"
+            icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>}
+          />
+        </Link>
+        <Link to="/audit">
+          <Stat
+            label="Recent app logs"
+            value={(d.recent_app_logs?.length ?? 0).toLocaleString()}
+            hint="audit & change log →"
+            tone="blue"
+            icon={<svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>}
+          />
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
         <Card title="Funnel across all programs" className="xl:col-span-2">
-          <table className="w-full text-sm mb-4">
-            <thead>
-              <tr>
-                <th className="th">Program</th>
-                <th className="th">Unique Beneficiaries</th>
-                <th className="th">Completed</th>
-                <th className="th">Dropped Out</th>
-                <th className="th">Dropout Rate</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(d.program_funnel || []).map((pf: any) => (
-                <tr key={pf.code}>
-                  <td className="td"><ProgramChip code={pf.code} /> <span className="ml-1 font-medium">{pf.name}</span></td>
-                  <td className="td font-semibold">{pf.beneficiaries.toLocaleString()}</td>
-                  <td className="td text-emerald-700">{pf.completed.toLocaleString()}</td>
-                  <td className="td text-rose-700">{pf.dropped_out.toLocaleString()}</td>
-                  <td className="td">{pf.dropout_rate}%</td>
+          <div className="overflow-x-auto mb-4">
+            <table className="w-full text-sm">
+              <thead>
+                <tr>
+                  <th className="th">Program</th>
+                  <th className="th">Unique Beneficiaries</th>
+                  <th className="th">Completed</th>
+                  <th className="th">Dropped Out</th>
+                  <th className="th">Dropout Rate</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {(d.program_funnel || []).map((pf: any) => (
+                  <tr key={pf.code}>
+                    <td className="td"><ProgramChip code={pf.code} /> <span className="ml-1 font-medium">{pf.name}</span></td>
+                    <td className="td font-semibold">{pf.beneficiaries.toLocaleString()}</td>
+                    <td className="td text-emerald-700">{pf.completed.toLocaleString()}</td>
+                    <td className="td text-rose-700">{pf.dropped_out.toLocaleString()}</td>
+                    <td className="td">{pf.dropout_rate}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <Journey funnel={d.funnel} />
         </Card>
 
@@ -155,10 +203,10 @@ export default function AdminDashboard() {
               <CartesianGrid stroke="#f1f5f9" />
               <XAxis dataKey="month" tick={{ fontSize: 11 }} minTickGap={24} />
               <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
-              <Tooltip />
+              <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", boxShadow: "0 10px 25px -5px rgba(15,23,42,0.08)", fontSize: 12 }} />
               <Legend />
               {["SA", "SD", "IH"].map((c) => (
-                <Line key={c} type="monotone" dataKey={c} name={NAMES[c]} stroke={PROGRAM_COLORS[c]} dot={false} strokeWidth={2} />
+                <Line key={c} type="monotone" dataKey={c} name={NAMES[c]} stroke={PROGRAM_COLORS[c]} dot={false} strokeWidth={2.5} activeDot={{ r: 5, strokeWidth: 2, stroke: "#ffffff" }} />
               ))}
             </LineChart>
           </ResponsiveContainer>
@@ -226,24 +274,28 @@ function Journey({ funnel }: { funnel: any }) {
       {data.links.length === 0 ? (
         <div className="text-sm text-slate-400 py-6 text-center">No cross-stage flows for this filter.</div>
       ) : (
-        <ResponsiveContainer width="100%" height={240}>
-          <Sankey
-            data={data}
-            nodePadding={20}
-            margin={{ left: 10, right: 180, top: 10, bottom: 10 }}
-            link={{ stroke: "#cbd5e1" }}
-            node={({ x, y, width, height, payload }: any) => (
-              <g>
-                <rect x={x} y={y} width={width} height={height} fill={nodeColor(payload.name)} rx={2} />
-                <text x={x + width + 6} y={y + height / 2} dy={4} fontSize={11} fill="#334155">
-                  {payload.name} ({payload.value.toLocaleString()})
-                </text>
-              </g>
-            )}
-          >
-            <Tooltip />
-          </Sankey>
-        </ResponsiveContainer>
+        <div className="overflow-x-auto">
+          <div className="min-w-[540px] md:min-w-0">
+            <ResponsiveContainer width="100%" height={240}>
+              <Sankey
+                data={data}
+                nodePadding={20}
+                margin={{ left: 10, right: 180, top: 10, bottom: 10 }}
+                link={{ stroke: "#cbd5e1" }}
+                node={({ x, y, width, height, payload }: any) => (
+                  <g>
+                    <rect x={x} y={y} width={width} height={height} fill={nodeColor(payload.name)} rx={2} />
+                    <text x={x + width + 6} y={y + height / 2} dy={4} fontSize={11} fill="#334155">
+                      {payload.name} ({payload.value.toLocaleString()})
+                    </text>
+                  </g>
+                )}
+              >
+                <Tooltip />
+              </Sankey>
+            </ResponsiveContainer>
+          </div>
+        </div>
       )}
     </div>
   );

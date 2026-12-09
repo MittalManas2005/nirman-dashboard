@@ -38,13 +38,13 @@ export default function OcrList() {
       <h1 className="h1">Scanned paper records (OCR)</h1>
       <Card title="Upload scans">
         <div className="flex flex-wrap gap-3 items-end">
-          <div>
+          <div className="w-full md:w-auto">
             <label className="label">Images or PDFs</label>
             <input type="file" multiple accept=".png,.jpg,.jpeg,.pdf" className="input" onChange={(e) => setFiles(e.target.files)} />
           </div>
-          <div>
+          <div className="w-full md:w-auto">
             <label className="label">Layout</label>
-            <select className="input w-48" value={layout} onChange={(e) => setLayout(e.target.value)}>
+            <select className="input w-full md:w-48" value={layout} onChange={(e) => setLayout(e.target.value)}>
               <option value="auto">Detect automatically</option>
               <option value="form">Single-person form</option>
               <option value="register">Register page (table)</option>
@@ -66,7 +66,7 @@ export default function OcrList() {
         <p className="text-xs text-slate-400 mt-3">Nothing from a scan enters the system until a person verifies it. Low-confidence fields are highlighted on the verification screen.</p>
       </Card>
       <Card title="Documents" actions={
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {["pending_review", "verified", "rejected"].map((s) => (
             <button key={s} className={status === s ? "btn-primary" : "btn-secondary"} onClick={() => { setStatus(s); setPage(1); }}>
               {s.replace("_", " ")} ({counts[s] ?? 0})
@@ -76,24 +76,26 @@ export default function OcrList() {
       }>
         <ErrorBox error={docs.error} />
         {docs.isLoading ? <Spinner /> : docs.data.items.length === 0 ? <Empty>No documents.</Empty> : (
-          <table className="w-full text-sm">
-            <thead><tr>{["#", "File", "Page", "Layout", "Records", "Low-confidence fields", "Uploaded", "Status", ""].map((h) => <th key={h} className="th">{h}</th>)}</tr></thead>
-            <tbody>
-              {docs.data.items.map((d: any) => (
-                <tr key={d.id} className="hover:bg-slate-50">
-                  <td className="td">{d.id}</td>
-                  <td className="td">{d.original_name}</td>
-                  <td className="td">{d.page_no}</td>
-                  <td className="td">{d.layout}</td>
-                  <td className="td">{d.records}</td>
-                  <td className="td">{d.low_confidence_fields > 0 ? <Badge tone="amber">{d.low_confidence_fields}</Badge> : <Badge tone="green">0</Badge>}</td>
-                  <td className="td text-xs">{fmtDateTime(d.created_at)}</td>
-                  <td className="td"><StatusBadge status={d.status} /></td>
-                  <td className="td"><Link className="text-indigo-600 hover:underline" to={`/ocr/${d.id}`}>{d.status === "pending_review" ? "Verify" : "Open"}</Link></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead><tr>{["#", "File", "Page", "Layout", "Records", "Low-confidence fields", "Uploaded", "Status", ""].map((h) => <th key={h} className="th">{h}</th>)}</tr></thead>
+              <tbody>
+                {docs.data.items.map((d: any) => (
+                  <tr key={d.id} className="hover:bg-slate-50">
+                    <td className="td">{d.id}</td>
+                    <td className="td">{d.original_name}</td>
+                    <td className="td">{d.page_no}</td>
+                    <td className="td">{d.layout}</td>
+                    <td className="td">{d.records}</td>
+                    <td className="td">{d.low_confidence_fields > 0 ? <Badge tone="amber">{d.low_confidence_fields}</Badge> : <Badge tone="green">0</Badge>}</td>
+                    <td className="td text-xs">{fmtDateTime(d.created_at)}</td>
+                    <td className="td"><StatusBadge status={d.status} /></td>
+                    <td className="td"><Link className="text-indigo-600 hover:underline" to={`/ocr/${d.id}`}>{d.status === "pending_review" ? "Verify" : "Open"}</Link></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
         {docs.data && <Pagination page={page} pageSize={20} total={docs.data.total} onPage={setPage} />}
       </Card>

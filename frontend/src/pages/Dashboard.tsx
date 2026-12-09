@@ -48,17 +48,18 @@ export default function Dashboard() {
       <div className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Overview</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Overview</h1>
             <p className="text-sm text-slate-500 mt-0.5">
               {fmt(k.beneficiaries)} people from {fmt(k.source_records)} records across {Object.values(k.records_per_portal).filter((n: any) => n > 0).length} sources
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <BulkUploadButton />
             <AddPersonButton />
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/80 px-3.5 py-2.5 shadow-2xs">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Filters</span>
           <Select value={program} onChange={setProgram} label="Program"
             options={[["", "All programs"], ...d.programs.map((p: any) => [p.code, p.name])]} />
           <Select value={district} onChange={setDistrict} label="District"
@@ -66,7 +67,7 @@ export default function Dashboard() {
           <Select value={year} onChange={setYear} label="Enrollment year"
             options={[["", "All years"], ...years.map((y) => [y, y])]} />
           {filtered && (
-            <button className="text-sm text-slate-500 hover:text-slate-800 px-2" onClick={() => { setProgram(""); setDistrict(""); setYear(""); }}>
+            <button className="text-xs font-medium text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded-lg px-2.5 py-1.5 transition cursor-pointer" onClick={() => { setProgram(""); setDistrict(""); setYear(""); }}>
               Clear
             </button>
           )}
@@ -74,11 +75,53 @@ export default function Dashboard() {
       </div>
 
       {/* headline numbers */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Tile label="People" value={fmt(k.beneficiaries)} hint={`${fmt(k.active_enrollments)} currently enrolled`} />
-        <Tile label="In more than one program" value={fmt(k.multi_program)} hint={`${pct(k.multi_program, k.beneficiaries)}% of people, linked across portals`} />
-        <Tile label="Ready for the next stage" value={fmt(k.open_suggestions)} hint="Review suggestions" to="/suggestions" />
-        <Tile label="Possible duplicates" value={fmt(k.review_queue)} hint="Open review queue" to="/review" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <Tile
+          label="People"
+          value={fmt(k.beneficiaries)}
+          hint={`${fmt(k.active_enrollments)} currently enrolled`}
+          tone="emerald"
+          icon={
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          }
+        />
+        <Tile
+          label="In more than one program"
+          value={fmt(k.multi_program)}
+          hint={`${pct(k.multi_program, k.beneficiaries)}% of people, linked across portals`}
+          tone="blue"
+          icon={
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+          }
+        />
+        <Tile
+          label="Ready for the next stage"
+          value={fmt(k.open_suggestions)}
+          hint="Review suggestions"
+          to="/suggestions"
+          tone="violet"
+          icon={
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          }
+        />
+        <Tile
+          label="Possible duplicates"
+          value={fmt(k.review_queue)}
+          hint="Open review queue"
+          to="/review"
+          tone="amber"
+          icon={
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          }
+        />
       </div>
 
       {/* journey */}
@@ -117,7 +160,7 @@ export default function Dashboard() {
 function Select({ value, onChange, options, label }: { value: string; onChange: (v: string) => void; options: string[][]; label: string }) {
   return (
     <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}
-      className={`rounded-lg border px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 ${value ? "border-indigo-300 text-indigo-700" : "border-slate-200 text-slate-600"}`}>
+      className={`w-full sm:w-auto rounded-lg border px-3 py-1.5 text-sm bg-white transition-all focus:outline-none focus:ring-4 focus:ring-blue-500/10 ${value ? "border-blue-300 text-blue-700 bg-blue-50/50 font-medium" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}>
       {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
     </select>
   );
@@ -125,10 +168,10 @@ function Select({ value, onChange, options, label }: { value: string; onChange: 
 
 function Panel({ title, subtitle, right, children, className = "" }: { title: string; subtitle?: string; right?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-2xl border border-slate-200/80 bg-white p-5 ${className}`}>
-      <div className="flex items-start justify-between gap-3 mb-4">
+    <section className={`card p-5 ${className}`}>
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
         <div>
-          <h2 className="text-sm font-semibold text-slate-800">{title}</h2>
+          <h2 className="text-sm font-semibold text-slate-800 tracking-tight">{title}</h2>
           {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
         </div>
         {right}
@@ -138,12 +181,30 @@ function Panel({ title, subtitle, right, children, className = "" }: { title: st
   );
 }
 
-function Tile({ label, value, hint, to }: { label: string; value: string; hint: string; to?: string }) {
+const TILE_TONE: Record<string, { badge: string; hint: string; glow: string }> = {
+  emerald: { badge: "bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-emerald-500/25", hint: "text-emerald-600", glow: "from-emerald-500/12" },
+  blue: { badge: "bg-gradient-to-br from-blue-500 to-sky-600 text-white shadow-blue-500/25", hint: "text-blue-600", glow: "from-blue-500/12" },
+  violet: { badge: "bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-violet-500/25", hint: "text-violet-600", glow: "from-violet-500/12" },
+  amber: { badge: "bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-amber-500/25", hint: "text-amber-600", glow: "from-amber-500/12" },
+};
+
+function Tile({ label, value, hint, to, icon, tone = "emerald" }: { label: string; value: string; hint: string; to?: string; icon?: ReactNode; tone?: string }) {
+  const t = TILE_TONE[tone] || TILE_TONE.emerald;
   const body = (
-    <div className={`rounded-2xl border border-slate-200/80 bg-white px-5 py-4 h-full ${to ? "hover:border-indigo-300 transition-colors" : ""}`}>
-      <div className="text-sm text-slate-500">{label}</div>
-      <div className="text-3xl font-semibold text-slate-900 mt-1">{value}</div>
-      <div className={`text-xs mt-1 ${to ? "text-indigo-600" : "text-slate-400"}`}>{hint}{to && " →"}</div>
+    <div className={`card relative overflow-hidden px-5 py-4 h-full transition-all duration-200 hover:-translate-y-0.5 ${to ? "hover:border-blue-300/80" : ""}`}>
+      <div className={`pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br ${t.glow} to-transparent blur-xl`} />
+      <div className="relative flex items-center gap-4">
+        {icon && (
+          <div className={`h-12 w-12 shrink-0 rounded-full flex items-center justify-center shadow-md ${t.badge}`}>
+            {icon}
+          </div>
+        )}
+        <div className="min-w-0 flex-1">
+          <div className="text-xs font-medium text-slate-500 truncate">{label}</div>
+          <div className="text-2xl font-bold tracking-tight text-slate-900 mt-0.5 tabular-nums">{value}</div>
+          <div className={`text-xs font-medium mt-0.5 truncate ${t.hint}`}>{hint}{to && " →"}</div>
+        </div>
+      </div>
     </div>
   );
   return to ? <Link to={to} className="block">{body}</Link> : body;
@@ -202,20 +263,24 @@ function Journey({ funnel }: { funnel: any }) {
       {data.links.length === 0 ? (
         <div className="h-64 flex items-center justify-center text-sm text-slate-400">No movement between programs for this filter.</div>
       ) : (
-        <ResponsiveContainer width="100%" height={300}>
-          <Sankey data={data} nodeWidth={10} nodePadding={28} iterations={64}
-            margin={{ top: 12, right: 230, bottom: 12, left: 8 }}
-            link={{ stroke: "#e2e8f0", strokeOpacity: 1 }}
-            node={({ x, y, width, height, payload }: any) => (
-              <g>
-                <rect x={x} y={y} width={width} height={Math.max(height, 2)} rx={3} fill={payload.color} />
-                <text x={x + width + 8} y={y + height / 2 - 2} fontSize={12} fill="#191919" dominantBaseline="middle">{payload.name}</text>
-                <text x={x + width + 8} y={y + height / 2 + 13} fontSize={11} fill="#666666" dominantBaseline="middle">{fmt(payload.value)} people</text>
-              </g>
-            )}>
-            <Tooltip contentStyle={{ borderRadius: 10, border: "1px solid #e2e8f0", fontSize: 12 }} />
-          </Sankey>
-        </ResponsiveContainer>
+        <div className="overflow-x-auto">
+          <div className="min-w-[560px] md:min-w-0">
+            <ResponsiveContainer width="100%" height={300}>
+              <Sankey data={data} nodeWidth={10} nodePadding={28} iterations={64}
+                margin={{ top: 12, right: 230, bottom: 12, left: 8 }}
+                link={{ stroke: "#e2e8f0", strokeOpacity: 1 }}
+                node={({ x, y, width, height, payload }: any) => (
+                  <g>
+                    <rect x={x} y={y} width={width} height={Math.max(height, 2)} rx={3} fill={payload.color} />
+                    <text x={x + width + 8} y={y + height / 2 - 2} fontSize={12} fill="#191919" dominantBaseline="middle">{payload.name}</text>
+                    <text x={x + width + 8} y={y + height / 2 + 13} fontSize={11} fill="#666666" dominantBaseline="middle">{fmt(payload.value)} people</text>
+                  </g>
+                )}>
+                <Tooltip contentStyle={{ borderRadius: 10, border: "1px solid #e2e8f0", fontSize: 12 }} />
+              </Sankey>
+            </ResponsiveContainer>
+          </div>
+        </div>
       )}
       {Object.keys(waiting).length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
@@ -248,11 +313,11 @@ function YearTrend({ rows }: { rows: any[] }) {
         <CartesianGrid vertical={false} stroke="#e7e7e7" />
         <XAxis dataKey="year" tick={{ fontSize: 12, fill: "#666666" }} axisLine={{ stroke: "#c2c2c2" }} tickLine={false} />
         <YAxis tick={{ fontSize: 12, fill: "#666666" }} axisLine={false} tickLine={false} allowDecimals={false} width={48} />
-        <Tooltip cursor={{ stroke: "#c2c2c2" }} contentStyle={{ borderRadius: 10, border: "1px solid #e2e8f0", fontSize: 12 }}
+        <Tooltip cursor={{ stroke: "#cbd5e1", strokeDasharray: "4 4" }} contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", boxShadow: "0 10px 25px -5px rgba(15,23,42,0.08)", fontSize: 12 }}
           formatter={(v: any, name: any) => [fmt(v), PROGRAM_NAMES[name] || name]} />
         {CODES.map((c) => (
-          <Line key={c} type="monotone" dataKey={c} stroke={PROGRAM_COLORS[c]} strokeWidth={2} dot={false}
-            activeDot={{ r: 4, strokeWidth: 2, stroke: "#ffffff" }} />
+          <Line key={c} type="monotone" dataKey={c} stroke={PROGRAM_COLORS[c]} strokeWidth={2.5} dot={false}
+            activeDot={{ r: 5, strokeWidth: 2, stroke: "#ffffff" }} />
         ))}
       </LineChart>
     </ResponsiveContainer>
@@ -298,11 +363,11 @@ function Districts({ rows }: { rows: any[] }) {
       {top.map((r) => (
         <div key={r.district} title={`${r.district}: ${fmt(r.total)} people`}>
           <div className="flex justify-between text-sm">
-            <span className="text-slate-700 truncate">{r.district}</span>
-            <span className="text-slate-500 tabular-nums">{fmt(r.total)}</span>
+            <span className="text-slate-700 font-medium truncate">{r.district}</span>
+            <span className="text-slate-600 font-semibold tabular-nums">{fmt(r.total)}</span>
           </div>
-          <div className="mt-1 h-1.5 rounded-full bg-slate-100">
-            <div className="h-1.5 rounded-full" style={{ width: `${(100 * r.total) / max}%`, background: "#257de0" }} />
+          <div className="mt-1.5 h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div className="h-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500" style={{ width: `${(100 * r.total) / max}%` }} />
           </div>
         </div>
       ))}
@@ -331,10 +396,10 @@ function DataHealth({ q }: { q: any }) {
           <div key={label}>
             <div className="flex justify-between text-sm">
               <span className="text-slate-700">{label}</span>
-              <span className="font-medium text-slate-800 tabular-nums">{v}%</span>
+              <span className="font-semibold text-slate-800 tabular-nums">{v}%</span>
             </div>
-            <div className="mt-1 h-1.5 rounded-full bg-slate-100">
-              <div className="h-1.5 rounded-full" style={{ width: `${v}%`, background: "#257de0" }} />
+            <div className="mt-1.5 h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div className="h-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500" style={{ width: `${v}%` }} />
             </div>
           </div>
         ))}
@@ -362,13 +427,13 @@ function DataHealth({ q }: { q: any }) {
 function Activity({ items }: { items: any[] }) {
   if (items.length === 0) return <div className="text-sm text-slate-400">Nothing yet.</div>;
   return (
-    <ol className="space-y-3">
-      {items.slice(0, 6).map((a) => (
-        <li key={a.id} className="flex gap-3">
-          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" />
+    <ol className="relative space-y-3.5 before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200">
+      {items.slice(0, 6).map((a, idx) => (
+        <li key={a.id} className="relative flex gap-3 pl-4">
+          <span className={`absolute left-0 top-1.5 h-2.5 w-2.5 shrink-0 rounded-full ring-4 ring-white ${idx === 0 ? "bg-emerald-500" : "bg-blue-400"}`} />
           <div className="min-w-0">
             <div className="text-sm text-slate-700 leading-snug">{a.summary}</div>
-            <div className="text-xs text-slate-400">{fmtDateTime(a.ts)}</div>
+            <div className="text-xs text-slate-400 mt-0.5">{fmtDateTime(a.ts)}</div>
           </div>
         </li>
       ))}

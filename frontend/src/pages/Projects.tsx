@@ -96,7 +96,7 @@ export default function Projects() {
         ) : (
           <div className="space-y-3">
             {q.data.items.map((p: any) => (
-              <div key={p.id} className="rounded-lg border border-slate-200 p-3 space-y-2">
+              <div key={p.id} className="rounded-xl border border-slate-200/90 bg-slate-50/40 p-4 space-y-2.5 transition-all hover:border-blue-200 hover:bg-white hover:shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <ProgramChip code={p.program_code} />
@@ -125,9 +125,9 @@ export default function Projects() {
                     </span>
                   ))}
                   {q.data.field_operators?.length > 0 && (
-                    <div className="flex items-center gap-1 ml-auto">
+                    <div className="flex flex-wrap items-center gap-1 w-full md:w-auto md:ml-auto">
                       <select
-                        className="input w-48 py-1 text-xs"
+                        className="input w-full sm:w-48 py-1 text-xs"
                         value={assignSel[p.id] || ""}
                         onChange={(e) => setAssignSel({ ...assignSel, [p.id]: e.target.value })}
                       >

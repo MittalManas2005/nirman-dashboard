@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, download } from "../lib/api";
 import { normalizeRole, useOptionalAuth } from "../lib/auth";
 import { AddPersonButton, BulkUploadButton } from "../components/AddData";
-import { Card, Empty, ErrorBox, Pagination, ProgramChip, Spinner, fmtDate, useDebounced } from "../components/ui";
+import { Avatar, Card, Empty, ErrorBox, Pagination, ProgramChip, Spinner, fmtDate, useDebounced } from "../components/ui";
 
 type Item = {
   id: number; nirmaan_id: string; full_name: string; dob: string | null; dob_precision: string | null; age: number | null;
@@ -40,7 +40,7 @@ export default function Beneficiaries() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="h1">Beneficiaries</h1>
         <div className="flex flex-wrap gap-2">
           {canExport && (
@@ -55,16 +55,16 @@ export default function Beneficiaries() {
       <Card>
         <div className="flex flex-wrap gap-2 mb-3">
           <input
-            className="input max-w-md" placeholder="Search name (typos ok), phone, portal ID, NOP-ID, email"
+            className="input w-full md:max-w-md" placeholder="Search name (typos ok), phone, portal ID, NOP-ID, email"
             value={q} onChange={(e) => { setQ(e.target.value); set("page", ""); }} aria-label="Search"
           />
-          <select className="input w-40" value={program} onChange={(e) => set("program", e.target.value)} aria-label="Program">
+          <select className="input w-full md:w-40" value={program} onChange={(e) => set("program", e.target.value)} aria-label="Program">
             <option value="">All programs</option>
             <option value="SA">School Adoption</option>
             <option value="SD">Skill Development</option>
             <option value="IH">Impact Hiring</option>
           </select>
-          <select className="input w-48" value={district} onChange={(e) => set("district", e.target.value)} aria-label="District">
+          <select className="input w-full md:w-48" value={district} onChange={(e) => set("district", e.target.value)} aria-label="District">
             <option value="">All districts</option>
             {query.data?.districts.map((d) => <option key={d}>{d}</option>)}
           </select>
@@ -85,9 +85,14 @@ export default function Beneficiaries() {
                 </thead>
                 <tbody className={query.isFetching ? "opacity-60" : ""}>
                   {query.data?.items.map((b) => (
-                    <tr key={b.id} className="hover:bg-slate-50">
-                      <td className="td font-mono text-xs"><Link className="text-indigo-600 hover:underline" to={`/beneficiaries/${b.id}`}>{b.nirmaan_id}</Link></td>
-                      <td className="td"><Link className="hover:underline" to={`/beneficiaries/${b.id}`}>{b.full_name}</Link></td>
+                    <tr key={b.id}>
+                      <td className="td font-mono text-xs"><Link className="inline-flex items-center rounded-md bg-blue-50 px-2 py-0.5 font-medium text-blue-700 hover:bg-blue-100 transition" to={`/beneficiaries/${b.id}`}>{b.nirmaan_id}</Link></td>
+                      <td className="td">
+                        <Link className="inline-flex items-center gap-2 font-medium text-slate-800 hover:text-blue-700 hover:underline" to={`/beneficiaries/${b.id}`}>
+                          <Avatar name={b.full_name} seed={b.id} />
+                          <span>{b.full_name}</span>
+                        </Link>
+                      </td>
                       <td className="td">{b.dob_precision === "exact" ? fmtDate(b.dob) : b.age != null ? `~${b.age} yrs` : "-"}</td>
                       <td className="td">{b.gender || "-"}</td>
                       <td className="td">{b.district || "-"}</td>

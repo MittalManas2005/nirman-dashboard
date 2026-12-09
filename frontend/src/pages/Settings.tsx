@@ -15,7 +15,7 @@ export default function Settings() {
   return (
     <div className="space-y-4">
       <h1 className="h1">Settings</h1>
-      <div className="flex gap-1 border-b border-slate-200">
+      <div className="flex gap-1 border-b border-slate-200 overflow-x-auto whitespace-nowrap">
         {TABS.map(([k, l]) => (
           <button key={k} onClick={() => setSp({ tab: k })}
             className={`px-3 py-2 text-sm -mb-px border-b-2 ${tab === k ? "border-indigo-600 text-indigo-700 font-medium" : "border-transparent text-slate-500 hover:text-slate-700"}`}>{l}</button>
@@ -43,12 +43,14 @@ function Programs() {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
       <Card title="Programs (stages of the journey)">
-        <table className="w-full text-sm">
-          <thead><tr><th className="th">Stage</th><th className="th">Program</th><th className="th">Portal</th></tr></thead>
-          <tbody>{q.data.programs.map((p: any) => (
-            <tr key={p.id}><td className="td">{p.stage_order}</td><td className="td"><ProgramChip code={p.code} /> {p.name}<div className="text-xs text-slate-500">{p.description}</div></td><td className="td">{p.portal}</td></tr>
-          ))}</tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead><tr><th className="th">Stage</th><th className="th">Program</th><th className="th">Portal</th></tr></thead>
+            <tbody>{q.data.programs.map((p: any) => (
+              <tr key={p.id}><td className="td">{p.stage_order}</td><td className="td"><ProgramChip code={p.code} /> {p.name}<div className="text-xs text-slate-500">{p.description}</div></td><td className="td">{p.portal}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
       </Card>
       <Card title="Portals">
         {key && (
@@ -59,7 +61,7 @@ function Programs() {
         <ErrorBox error={rotate.error} />
         {q.data.portals.map((p: any) => (
           <div key={p.id} className="border-b border-slate-100 py-2 last:border-0">
-            <div className="flex justify-between items-center">
+            <div className="flex flex-wrap justify-between items-center gap-2">
               <div><b>{p.name}</b> <Badge>{p.code}</Badge> <span className="text-xs text-slate-500">IDs: {p.id_prefix}…</span></div>
               <button className="btn-secondary" onClick={() => rotate.mutate(p.code)}>{p.has_api_key ? "Rotate API key" : "Create API key"}</button>
             </div>
@@ -123,8 +125,8 @@ function Rules() {
             {refresh.data && <span className="text-sm text-slate-600">{refresh.data.created} new, {refresh.data.dismissed_not_eligible} no longer eligible, {refresh.data.open} open</span>}
           </div>
           <div className="border-t border-slate-100 mt-4 pt-3">
-            <div className="flex gap-2 items-end">
-              <div><label className="label">Test against beneficiary (Nirmaan ID)</label><input className="input w-56" placeholder="NOP-000123" value={nid} onChange={(e) => setNid(e.target.value)} /></div>
+            <div className="flex flex-wrap gap-2 items-end">
+              <div className="w-full sm:w-auto"><label className="label">Test against beneficiary (Nirmaan ID)</label><input className="input w-full sm:w-56" placeholder="NOP-000123" value={nid} onChange={(e) => setNid(e.target.value)} /></div>
               <button className="btn-secondary" disabled={!nid} onClick={() => { const j = parsed(); if (j) test.mutate({ nirmaan_id: nid, rule_json: j, from_program: rule.from_program }); }}>Test</button>
             </div>
             <ErrorBox error={test.error} />
@@ -132,12 +134,14 @@ function Rules() {
               <div className="mt-3 text-sm">
                 <div className="mb-2">{test.data.beneficiary.full_name}: {test.data.passed ? <Badge tone="green">eligible</Badge> : <Badge tone="red">not eligible</Badge>}
                   {!test.data.applicable && <span className="text-xs text-slate-500 ml-2">(not enrolled in {rule.from_program}, so this rule does not apply)</span>}</div>
-                <table className="w-full text-xs">
-                  <thead><tr><th className="th">Field</th><th className="th">Condition</th><th className="th">Actual</th><th className="th"></th></tr></thead>
-                  <tbody>{test.data.trace.map((t: any, i: number) => (
-                    <tr key={i}><td className="td font-mono">{t.field}</td><td className="td font-mono">{t.op} {JSON.stringify(t.value)}</td><td className="td font-mono">{JSON.stringify(t.actual)}</td><td className="td">{t.passed ? "✓" : "✕"}</td></tr>
-                  ))}</tbody>
-                </table>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead><tr><th className="th">Field</th><th className="th">Condition</th><th className="th">Actual</th><th className="th"></th></tr></thead>
+                    <tbody>{test.data.trace.map((t: any, i: number) => (
+                      <tr key={i}><td className="td font-mono">{t.field}</td><td className="td font-mono">{t.op} {JSON.stringify(t.value)}</td><td className="td font-mono">{JSON.stringify(t.actual)}</td><td className="td">{t.passed ? "✓" : "✕"}</td></tr>
+                    ))}</tbody>
+                  </table>
+                </div>
               </div>
             )}
           </div>
@@ -170,7 +174,7 @@ function Matching() {
         <p className="text-xs text-slate-500 mt-2">Score ≥ <b>auto</b> links automatically; between <b>review</b> and auto goes to the review queue; below review creates a new person. Changes apply to new records.</p>
       </Card>
       <Card title="Evidence weights" className="xl:col-span-2">
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4">
           {Object.entries(w).map(([k, v]) => (
             <div key={k} className="flex items-center justify-between py-1">
               <label className="text-xs" htmlFor={`w-${k}`}>{k.replace(/_/g, " ")}</label>
@@ -179,7 +183,7 @@ function Matching() {
           ))}
         </div>
         <ErrorBox error={save.error} />
-        <div className="flex gap-2 mt-3 items-center">
+        <div className="flex flex-wrap gap-2 mt-3 items-center">
           <button className="btn-primary" onClick={() => save.mutate()}>Save</button>
           <button className="btn-secondary" onClick={() => reset.mutate()}>Reset to defaults</button>
           <Saved show={save.isSuccess} />
@@ -205,7 +209,7 @@ function Templates() {
   const cur = code || codes[0];
   return (
     <Card title="Message templates" actions={
-      <select className="input w-56" value={cur} onChange={(e) => setCode(e.target.value)}>{codes.map((c) => <option key={c}>{c}</option>)}</select>
+      <select className="input w-full sm:w-56" value={cur} onChange={(e) => setCode(e.target.value)}>{codes.map((c) => <option key={c}>{c}</option>)}</select>
     }>
       <p className="text-xs text-slate-500 mb-3">Variables: {"{{name}} {{program_name}} {{guardian_name}} {{apply_link}} {{contact_phone}}"}. Missing languages fall back to English.</p>
       <ErrorBox error={save.error} />
@@ -241,9 +245,9 @@ function Mappings() {
         <Card key={m.id} title={<span>{m.name} <Badge>{m.portal}</Badge></span>} actions={<button className="btn-danger" onClick={() => del.mutate(m.id)}>Delete</button>}>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
             {Object.entries(m.mapping).map(([h, f]: any) => (
-              <div key={h} className="flex items-center gap-2 text-sm">
-                <span className="w-1/2 truncate" title={h}>{h}</span>
-                <select className="input w-1/2" value={f || ""} onChange={(e) => upd.mutate({ id: m.id, mapping: { ...m.mapping, [h]: e.target.value || null } })}>
+              <div key={h} className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-sm">
+                <span className="sm:w-1/2 truncate" title={h}>{h}</span>
+                <select className="input sm:w-1/2" value={f || ""} onChange={(e) => upd.mutate({ id: m.id, mapping: { ...m.mapping, [h]: e.target.value || null } })}>
                   <option value="">— ignore —</option>
                   {q.data.canonical_fields.map((c: string) => <option key={c}>{c}</option>)}
                 </select>

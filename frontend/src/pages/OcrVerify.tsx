@@ -50,7 +50,7 @@ export default function OcrVerify() {
       <div className="flex items-center justify-between">
         <div>
           <div className="text-xs text-slate-500"><Link to="/ocr" className="hover:underline">Scanned records</Link> / #{d.id}</div>
-          <h1 className="h1 flex items-center gap-2">{d.original_name} <Badge>{d.layout}</Badge> <StatusBadge status={verify.data?.status || d.status} /></h1>
+          <h1 className="h1 flex flex-wrap items-center gap-2">{d.original_name} <Badge>{d.layout}</Badge> <StatusBadge status={verify.data?.status || d.status} /></h1>
         </div>
       </div>
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
@@ -60,9 +60,9 @@ export default function OcrVerify() {
           </div>
         </Card>
         <Card title={`Extracted fields (${records.length} record${records.length === 1 ? "" : "s"})`}>
-          <div className="flex items-center gap-2 mb-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2 mb-3 text-sm">
             <label className="text-slate-600">Program / portal</label>
-            <select className="input w-56" value={portal} disabled={!editable} onChange={(e) => setPortal(e.target.value)}>
+            <select className="input w-full md:w-56" value={portal} disabled={!editable} onChange={(e) => setPortal(e.target.value)}>
               <option value="">— choose —</option>
               {portals.data?.map((p: any) => <option key={p.code} value={p.code}>{p.name}</option>)}
             </select>
@@ -76,7 +76,7 @@ export default function OcrVerify() {
                     <input type="checkbox" checked={r.include} disabled={!editable} onChange={(e) => set(i, "include", e.target.checked)} /> Row {i + 1}
                   </label>
                 )}
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {FIELDS.map(([k, label]) => {
                     const c = d.confidences?.[i]?.[k] ?? 0;
                     const low = c < th && (r[k] || ["full_name", "dob", "phone"].includes(k));
@@ -93,7 +93,7 @@ export default function OcrVerify() {
             ))}
           </div>
           {editable && (
-            <div className="flex gap-2 mt-4">
+            <div className="flex flex-wrap gap-2 mt-4">
               <button className="btn-success" disabled={verify.isPending || !portal} onClick={() => verify.mutate("approve")}>Approve & import</button>
               <button className="btn-danger" disabled={verify.isPending} onClick={() => verify.mutate("reject")}>Reject</button>
               <button className="btn-secondary" onClick={() => nav("/ocr")}>Back</button>

@@ -48,10 +48,10 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
         <div>
           <div className="text-xs text-slate-500"><Link to="/beneficiaries" className="hover:underline">Beneficiaries</Link> / {p.nirmaan_id}</div>
-          <h1 className="h1 flex items-center gap-2 mt-1">
+          <h1 className="h1 flex flex-wrap items-center gap-2 mt-1">
             {p.full_name}
             {p.status !== "active" && <Badge tone="gray">merged</Badge>}
             {p.is_minor && <Badge tone="amber">minor</Badge>}
@@ -130,37 +130,41 @@ export default function ProfilePage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card title={`Linked source records (${p.source_records.length})`}>
-          <table className="w-full">
-            <thead><tr><th className="th">Portal</th><th className="th">Portal ID</th><th className="th">Name as recorded</th><th className="th">Link</th><th className="th"></th></tr></thead>
-            <tbody>
-              {p.source_records.map((r: any) => (
-                <tr key={r.id}>
-                  <td className="td"><Badge tone="indigo">{r.portal}</Badge> <span className="text-xs text-slate-400">{r.source_mode}</span></td>
-                  <td className="td font-mono text-xs">{r.portal_record_id}</td>
-                  <td className="td">{r.name}<div className="text-xs text-slate-400">{r.dob_precision === "exact" ? r.dob : r.dob_precision} · {r.district || "-"}</div></td>
-                  <td className="td"><StatusBadge status={r.match_status} /></td>
-                  <td className="td">
-                    {isAdmin && p.source_records.length > 1 && <ConfirmButton label="Unlink" onConfirm={() => unlink.mutate(r.id)} />}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead><tr><th className="th">Portal</th><th className="th">Portal ID</th><th className="th">Name as recorded</th><th className="th">Link</th><th className="th"></th></tr></thead>
+              <tbody>
+                {p.source_records.map((r: any) => (
+                  <tr key={r.id}>
+                    <td className="td"><Badge tone="indigo">{r.portal}</Badge> <span className="text-xs text-slate-400">{r.source_mode}</span></td>
+                    <td className="td font-mono text-xs">{r.portal_record_id}</td>
+                    <td className="td">{r.name}<div className="text-xs text-slate-400">{r.dob_precision === "exact" ? r.dob : r.dob_precision} · {r.district || "-"}</div></td>
+                    <td className="td"><StatusBadge status={r.match_status} /></td>
+                    <td className="td">
+                      {isAdmin && p.source_records.length > 1 && <ConfirmButton label="Unlink" onConfirm={() => unlink.mutate(r.id)} />}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Card>
         <Card title="Identifiers">
-          <table className="w-full">
-            <thead><tr><th className="th">Type</th><th className="th">Value</th><th className="th">Source</th><th className="th">Seen</th></tr></thead>
-            <tbody>
-              {p.identifiers.map((i: any, k: number) => (
-                <tr key={k}>
-                  <td className="td">{i.type.replace("_", " ")} {i.is_primary && <Badge tone="green">primary</Badge>}</td>
-                  <td className="td font-mono text-xs">{i.value}</td>
-                  <td className="td">{i.portal || "-"}</td>
-                  <td className="td text-xs text-slate-500">{fmtDate(i.first_seen)}{i.last_seen !== i.first_seen ? ` – ${fmtDate(i.last_seen)}` : ""}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead><tr><th className="th">Type</th><th className="th">Value</th><th className="th">Source</th><th className="th">Seen</th></tr></thead>
+              <tbody>
+                {p.identifiers.map((i: any, k: number) => (
+                  <tr key={k}>
+                    <td className="td">{i.type.replace("_", " ")} {i.is_primary && <Badge tone="green">primary</Badge>}</td>
+                    <td className="td font-mono text-xs">{i.value}</td>
+                    <td className="td">{i.portal || "-"}</td>
+                    <td className="td text-xs text-slate-500">{fmtDate(i.first_seen)}{i.last_seen !== i.first_seen ? ` – ${fmtDate(i.last_seen)}` : ""}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Card>
       </div>
 
@@ -178,19 +182,21 @@ export default function ProfilePage() {
         </Card>
         <Card title="Message history">
           {p.messages.length === 0 ? <Empty>No messages.</Empty> : (
-            <table className="w-full">
-              <thead><tr><th className="th">When</th><th className="th">Channel</th><th className="th">To</th><th className="th">Status</th></tr></thead>
-              <tbody>
-                {p.messages.map((m: any) => (
-                  <tr key={m.id} title={m.body}>
-                    <td className="td text-xs">{fmtDateTime(m.sent_at || m.scheduled_at)}</td>
-                    <td className="td">{m.channel} · {m.language}</td>
-                    <td className="td">{m.recipient_type}</td>
-                    <td className="td"><StatusBadge status={m.status} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead><tr><th className="th">When</th><th className="th">Channel</th><th className="th">To</th><th className="th">Status</th></tr></thead>
+                <tbody>
+                  {p.messages.map((m: any) => (
+                    <tr key={m.id} title={m.body}>
+                      <td className="td text-xs">{fmtDateTime(m.sent_at || m.scheduled_at)}</td>
+                      <td className="td">{m.channel} · {m.language}</td>
+                      <td className="td">{m.recipient_type}</td>
+                      <td className="td"><StatusBadge status={m.status} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </Card>
       </div>
@@ -198,7 +204,7 @@ export default function ProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card title="Merges into this record">
           {p.merges.length === 0 ? <Empty>No merges.</Empty> : p.merges.map((m: any) => (
-            <div key={m.id} className="flex items-center justify-between text-sm py-1">
+            <div key={m.id} className="flex flex-wrap items-center justify-between gap-2 text-sm py-1">
               <span>{m.from_nirmaan_id} · {m.reason} · {fmtDateTime(m.created_at)}</span>
               {m.undone_at ? <Badge>undone</Badge> : isAdmin ? <button className="btn-secondary" onClick={() => undo.mutate(m.id)}>Unmerge</button> : <Badge tone="gray">merged</Badge>}
             </div>
@@ -231,14 +237,14 @@ function ConfirmButton({ label, onConfirm }: { label: string; onConfirm: () => v
 }
 
 function Row({ k, v }: { k: string; v: any }) {
-  return (<><dt className="text-slate-500">{k}</dt><dd className="col-span-2 text-slate-800">{v}</dd></>);
+  return (<><dt className="text-slate-500">{k}</dt><dd className="col-span-2 text-slate-800 break-words min-w-0">{v}</dd></>);
 }
 
 function Journey({ enrollments }: { enrollments: any[] }) {
   const stages = ["SA", "SD", "IH"];
   const names: Record<string, string> = { SA: "School Adoption", SD: "Skill Development", IH: "Impact Hiring" };
   return (
-    <div className="flex items-stretch gap-2">
+    <div className="flex flex-col md:flex-row items-stretch gap-2">
       {stages.map((code, i) => {
         const es = enrollments.filter((e) => e.program === code);
         return (
@@ -253,7 +259,7 @@ function Journey({ enrollments }: { enrollments: any[] }) {
                 </div>
               ))}
             </div>
-            {i < stages.length - 1 && <span className="text-slate-300">›</span>}
+            {i < stages.length - 1 && <span className="text-slate-300 hidden md:inline">›</span>}
           </div>
         );
       })}
@@ -279,7 +285,7 @@ function MergeDialog({ open, onClose, intoId, onDone }: { open: boolean; onClose
       <ErrorBox error={m.error} />
       <ul className="divide-y divide-slate-100">
         {res.data?.items.filter((b: any) => b.id !== intoId).map((b: any) => (
-          <li key={b.id} className="flex items-center justify-between py-2 text-sm">
+          <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
             <span>{b.nirmaan_id} · {b.full_name} · {b.dob || "-"} · {b.district || "-"}</span>
             <button className="btn-primary" onClick={() => m.mutate(b.id)}>Merge</button>
           </li>

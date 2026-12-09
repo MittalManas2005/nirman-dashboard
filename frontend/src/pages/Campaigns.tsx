@@ -64,22 +64,24 @@ function CampaignDetail({ id }: { id: number }) {
         ))}
       </div>
       <ErrorBox error={retry.error} />
-      <table className="w-full text-sm">
-        <thead><tr>{["Beneficiary", "To", "Lang", "Status", "Attempts", "Sent", ""].map((h) => <th key={h} className="th">{h}</th>)}</tr></thead>
-        <tbody>
-          {c.notifications.items.map((n: any) => (
-            <tr key={n.id} title={n.body}>
-              <td className="td"><Link className="text-indigo-700 hover:underline" to={`/beneficiaries/${n.beneficiary_id}`}>{n.beneficiary_name}</Link></td>
-              <td className="td text-xs">{n.recipient_type} <span className="font-mono">{n.recipient || "-"}</span></td>
-              <td className="td">{n.language}</td>
-              <td className="td"><StatusBadge status={n.status} />{n.error && <div className="text-xs text-rose-600">{n.error}</div>}</td>
-              <td className="td">{n.attempts}</td>
-              <td className="td text-xs">{fmtDateTime(n.sent_at)}</td>
-              <td className="td">{n.status === "failed" && <button className="text-xs text-indigo-600 hover:underline" onClick={() => retry.mutate({ notification_ids: [n.id] })}>retry</button>}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead><tr>{["Beneficiary", "To", "Lang", "Status", "Attempts", "Sent", ""].map((h) => <th key={h} className="th">{h}</th>)}</tr></thead>
+          <tbody>
+            {c.notifications.items.map((n: any) => (
+              <tr key={n.id} title={n.body}>
+                <td className="td"><Link className="text-indigo-700 hover:underline" to={`/beneficiaries/${n.beneficiary_id}`}>{n.beneficiary_name}</Link></td>
+                <td className="td text-xs">{n.recipient_type} <span className="font-mono">{n.recipient || "-"}</span></td>
+                <td className="td">{n.language}</td>
+                <td className="td"><StatusBadge status={n.status} />{n.error && <div className="text-xs text-rose-600">{n.error}</div>}</td>
+                <td className="td">{n.attempts}</td>
+                <td className="td text-xs">{fmtDateTime(n.sent_at)}</td>
+                <td className="td">{n.status === "failed" && <button className="text-xs text-indigo-600 hover:underline" onClick={() => retry.mutate({ notification_ids: [n.id] })}>retry</button>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <Pagination page={page} pageSize={20} total={c.notifications.total} onPage={setPage} />
     </Card>
   );
@@ -97,16 +99,16 @@ function OptOuts() {
   const del = useMutation({ mutationFn: (id: number) => api(`/api/opt-outs/${id}`, { method: "DELETE" }), onSuccess: () => qc.invalidateQueries({ queryKey: ["opt-outs"] }) });
   return (
     <Card title="Opt-out list">
-      <div className="flex gap-2 mb-3">
+      <div className="flex flex-col sm:flex-row gap-2 mb-3">
         <input className="input" placeholder="Phone or email" value={contact} onChange={(e) => setContact(e.target.value)} />
         <input className="input" placeholder="Reason" value={reason} onChange={(e) => setReason(e.target.value)} />
-        <button className="btn-primary" disabled={!contact} onClick={() => add.mutate()}>Add</button>
+        <button className="btn-primary justify-center sm:justify-start" disabled={!contact} onClick={() => add.mutate()}>Add</button>
       </div>
       <ErrorBox error={add.error} />
       {q.data?.length === 0 ? <Empty>Nobody has opted out.</Empty> : (
         <ul className="text-sm divide-y divide-slate-100">
           {q.data?.map((o) => (
-            <li key={o.id} className="flex justify-between py-1">
+            <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 py-1">
               <span><span className="font-mono">{o.contact}</span> <span className="text-slate-400">{o.reason}</span></span>
               <button className="text-xs text-rose-600 hover:underline" onClick={() => del.mutate(o.id)}>remove</button>
             </li>

@@ -91,7 +91,7 @@ function AddPersonModal({ onClose }: { onClose: () => void }) {
     return (
       <Modal open onClose={onClose} title="Person saved">
         <p className="text-sm text-slate-700">{label[result.match_status] || "Saved."}</p>
-        <div className="flex gap-2 mt-4">
+        <div className="flex flex-wrap gap-2 mt-4">
           {result.beneficiary_id && <Link className="btn-primary" to={`/beneficiaries/${result.beneficiary_id}`} onClick={onClose}>Open profile</Link>}
           {result.match_status === "pending_review" && role !== "field_operator" && <Link className="btn-secondary" to="/review" onClick={onClose}>Review queue</Link>}
           <button className="btn-secondary" onClick={() => { setResult(null); setFields({ status: "Active" }); save.reset(); }}>Add another</button>
@@ -106,7 +106,7 @@ function AddPersonModal({ onClose }: { onClose: () => void }) {
         <div className="lg:col-span-2 space-y-4">
           <div>
             <div className="label">Program</div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {SOURCES.map((s) => (
                 <button key={s.portal} type="button" onClick={() => setSource(s.portal)}
                   className={`text-left rounded-lg border px-3 py-2 ${source === s.portal ? "border-indigo-500 bg-indigo-50" : "border-slate-200 hover:border-slate-300"}`}>
@@ -142,7 +142,7 @@ function AddPersonModal({ onClose }: { onClose: () => void }) {
           </div>
           <p className="text-xs text-slate-500">Only the name is required. Fill in whatever you know; more details give better duplicate detection.</p>
           <ErrorBox error={save.error} />
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button className="btn-primary" disabled={!fields.full_name?.trim() || (needsProject && !projectId) || save.isPending} onClick={() => save.mutate()}>
               {save.isPending ? "Saving..." : "Save person"}
             </button>
@@ -211,7 +211,7 @@ function BulkUploadModal({ onClose }: { onClose: () => void }) {
       <div className="space-y-4">
         <div>
           <div className="label">Program</div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {SOURCES.map((s) => (
               <button key={s.portal} type="button" onClick={() => setSource(s.portal)}
                 className={`text-left rounded-lg border px-3 py-2 ${source === s.portal ? "border-indigo-500 bg-indigo-50" : "border-slate-200 hover:border-slate-300"}`}>
@@ -226,7 +226,7 @@ function BulkUploadModal({ onClose }: { onClose: () => void }) {
           <div className="text-sm font-medium text-slate-700">{file ? file.name : "Choose a CSV or Excel file"}</div>
           <div className="text-xs text-slate-500 mt-1">Any column names: you match them to fields on the next screen</div>
         </label>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <button type="button" className="text-sm text-indigo-600 hover:underline disabled:opacity-50" disabled={!portal} onClick={template}>
             Download a blank template
           </button>

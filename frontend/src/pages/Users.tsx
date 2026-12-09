@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../lib/api";
-import { Badge, Card, Empty, ErrorBox, Spinner, fmtDateTime } from "../components/ui";
+import { Avatar, Badge, Card, Empty, ErrorBox, Spinner, fmtDateTime } from "../components/ui";
 
 const ROLES = [
   { value: "admin", label: "Admin" },
@@ -80,35 +80,42 @@ export default function Users() {
         ) : !q.data?.items?.length ? (
           <Empty>No users found.</Empty>
         ) : (
-          <table className="w-full text-sm">
-            <thead>
-              <tr><th className="th">ID</th><th className="th">Name</th><th className="th">Email</th><th className="th">Role</th><th className="th">Created</th><th className="th"></th></tr>
-            </thead>
-            <tbody>
-              {q.data.items.map((u: any) => (
-                <tr key={u.id}>
-                  <td className="td">{u.id}</td>
-                  <td className="td font-medium">{u.name}</td>
-                  <td className="td font-mono text-xs">{u.email}</td>
-                  <td className="td">
-                    <select
-                      className="input w-44"
-                      value={u.role}
-                      onChange={(e) => changeRole.mutate({ id: u.id, role: e.target.value })}
-                      aria-label={`Role for ${u.email}`}
-                    >
-                      {ROLES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
-                    </select>
-                  </td>
-                  <td className="td text-xs text-slate-500">{fmtDateTime(u.created_at)}</td>
-                  <td className="td text-right">
-                    <Badge tone={u.role === "admin" ? "indigo" : u.role === "project_manager" ? "blue" : "green"}>{u.role_label}</Badge>
-                    <button className="ml-3 text-xs text-rose-600 hover:underline" onClick={() => remove.mutate(u.id)}>Delete</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr><th className="th">ID</th><th className="th">Name</th><th className="th">Email</th><th className="th">Role</th><th className="th">Created</th><th className="th"></th></tr>
+              </thead>
+              <tbody>
+                {q.data.items.map((u: any) => (
+                  <tr key={u.id}>
+                    <td className="td text-slate-400 font-mono text-xs">{u.id}</td>
+                    <td className="td font-medium">
+                      <div className="flex items-center gap-2.5">
+                        <Avatar name={u.name || u.email} seed={u.id} />
+                        <span className="text-slate-900">{u.name}</span>
+                      </div>
+                    </td>
+                    <td className="td font-mono text-xs text-slate-600">{u.email}</td>
+                    <td className="td">
+                      <select
+                        className="input w-36 md:w-44"
+                        value={u.role}
+                        onChange={(e) => changeRole.mutate({ id: u.id, role: e.target.value })}
+                        aria-label={`Role for ${u.email}`}
+                      >
+                        {ROLES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
+                      </select>
+                    </td>
+                    <td className="td text-xs text-slate-500 whitespace-nowrap">{fmtDateTime(u.created_at)}</td>
+                    <td className="td text-right whitespace-nowrap">
+                      <Badge tone={u.role === "admin" ? "indigo" : u.role === "project_manager" ? "blue" : "green"}>{u.role_label}</Badge>
+                      <button className="ml-3 rounded-md px-2 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50 transition cursor-pointer" onClick={() => remove.mutate(u.id)}>Delete</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </Card>
     </div>
