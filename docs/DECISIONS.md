@@ -39,3 +39,8 @@ Decisions made where the plan was silent. Newest at the bottom of each section.
 
 ## Reference date
 - **`AS_OF_DATE`** fixes "today" for age and eligibility calculations. The synthetic world is generated as of 2025-06-30, so the Makefile exports `AS_OF_DATE=2025-06-30` for `make seed` / `make dev` / `make eval`; ground-truth eligibility in `datagen/out/truth` uses the same date. In a real deployment leave it empty (= today).
+
+## OCR
+- **Scanned records get synthetic portal IDs** `SCAN-<document>-<row>` under the portal of the program written on the form (the reviewer can change it). They have no portal ID in common with spreadsheets, so they link only through name/DOB/phone/guardian/village evidence, exactly like a real paper form would.
+- **Greyscale, not binarized, input to Tesseract**; ruling lines are painted out. Register rows come from detected horizontal ruling lines when present, falling back to text-line grouping.
+- **If Tesseract is not installed** the app falls back to the mock engine with a warning (unknown images then extract nothing and are typed in on the verification screen).
