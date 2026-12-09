@@ -155,9 +155,8 @@ export default function Layout() {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 md:w-56 md:static shrink-0 bg-gradient-to-b from-[#071a33] via-[#092140] to-[#061529] text-slate-200 border-r border-slate-800/80 flex flex-col transform transition-transform duration-200 md:translate-x-0 ${
-          menuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed inset-y-0 left-0 z-40 w-64 md:w-56 md:static shrink-0 bg-gradient-to-b from-[#071a33] via-[#092140] to-[#061529] text-slate-200 border-r border-slate-800/80 flex flex-col transform transition-transform duration-200 md:translate-x-0 ${menuOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
       >
         <div className="px-4 py-4 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -190,10 +189,9 @@ export default function Layout() {
               end={n.end}
               onClick={() => setMenuOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-2.5 px-3 py-2.5 md:py-2 rounded-xl text-[13px] transition-all duration-150 ${
-                  isActive
-                    ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold shadow-md shadow-emerald-950/40"
-                    : "text-slate-300/90 hover:bg-white/[0.08] hover:text-white"
+                `flex items-center gap-2.5 px-3 py-2.5 md:py-2 rounded-xl text-[13px] transition-all duration-150 ${isActive
+                  ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold shadow-md shadow-emerald-950/40"
+                  : "text-slate-300/90 hover:bg-white/[0.08] hover:text-white"
                 }`
               }
             >
