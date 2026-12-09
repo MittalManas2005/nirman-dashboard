@@ -64,6 +64,6 @@
    - Removes one `identity_links` row (detaching the merged source from `primary_beneficiary_id`), restores `duplicate_beneficiary.status = 'active'`, `merged_into_id = NULL`, restores its enrollments and milestones from the `MergeLog` snapshot without deleting any records, updates `merge_requests` / `MergeLog`, and logs `unmerge` in `app_logs` + `audit_log`.
 5. **Funnel Deduplication:**
    - All dashboard funnel queries (`admin`, `pm`, `field`) count distinct `beneficiary_id` where `beneficiary.status == 'active'`, guaranteeing merged beneficiaries are counted once.
-6. **Preservation of Batch Pipeline:**
-   - Existing `process_batch` (`backend/app/matching/engine.py`) for batch spreadsheet/portal-API tests continues to work cleanly and also records `identity_links` and `app_logs` on link/merge/unmerge so no existing features break.
+6. **Preservation of Batch Pipeline & Direct Entry:**
+   - Existing `process_batch` (`backend/app/matching/engine.py`) for batch spreadsheet/portal-API/direct (`DIRECT` portal via `+ Add person`) workflows continues to work cleanly and also records `app_logs` on merge/unmerge so no existing features break; Field Operators entering beneficiaries via `/api/projects/{id}/beneficiaries` or `+ Add person` (which requires an assigned `project_id`) route through the non-auto-merge `identity_links` + `merge_requests` workflow.
 

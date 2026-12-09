@@ -18,12 +18,18 @@ Requirements:
 - Optional: Tesseract (for real OCR) and Poppler (for PDF scans)
 
 ```bash
-make install   # venv + backend deps + frontend deps
-make seed      # synthetic data + scans, fresh SQLite DB, load 3 portal files, compute suggestions (~20 s)
-make dev       # API on :8000 (with background worker), UI on http://127.0.0.1:5173
+make install     # venv + backend deps + frontend deps
+make seed        # synthetic data + scans, fresh SQLite DB, load 3 portal files, compute suggestions (~20 s)
+make seed-local  # idempotent role-testing seed: 3 users, sample projects, assignments & pending merge request
+make dev         # API on :8000 (with background worker), UI on http://127.0.0.1:5173
 ```
 
-Log in as `admin@nirmaan.local` / `admin123`. These are development defaults: set `ADMIN_PASSWORD` and `SECRET_KEY` in `.env` (see `.env.example`). The app logs a warning while defaults are in use.
+Seeded local accounts (overridable in `.env`, see `.env.example` and [`README_LOCAL_TESTING.md`](README_LOCAL_TESTING.md)):
+- **Admin**: `admin@nirmaan.local` / `admin123` → Overview (`/dashboard/admin`) & Admin Console (`/admin`)
+- **Project Manager**: `pm@nirmaan.local` / `pm123` → `/dashboard/pm`
+- **Field Operator**: `field@nirmaan.local` / `field123` → `/dashboard/field`
+
+The app logs a warning while development defaults (`ADMIN_PASSWORD` / `SECRET_KEY`) are in use.
 
 Then follow [`docs/DEMO.md`](docs/DEMO.md). Running `make demo-pointers` prints concrete records to open for each demo step.
 
@@ -33,14 +39,14 @@ PostgreSQL: set `DATABASE_URL=postgresql+psycopg://...` or run `docker-compose u
 
 | Area | Where |
 |---|---|
-| Ingest spreadsheets (messy XLSX/CSV, fuzzy column mapping, preview, error CSV), manual entry with live duplicate hints, portal API push (per-portal hashed API keys) | `backend/app/ingest`, `api/ingest.py`, **Ingest** page |
+| Ingest spreadsheets (messy XLSX/CSV, fuzzy column mapping, preview, error CSV), manual/direct entry (`DIRECT` portal via `+ Add person` with live duplicate hints, `Bulk upload`), portal API push (per-portal hashed API keys) | `backend/app/ingest`, `api/ingest.py`, **Ingest** / **Add person** |
 | Scanned paper forms and registers: preprocessing, Tesseract, field extraction with confidences, mandatory verification | `backend/app/ocr`, `ocr_pipeline.py`, **Scanned (OCR)** pages |
 | Normalisation of Indian names (honorifics, s/o, spelling variants, phonetics), phones, dates, places, education | `backend/app/normalize` |
-| Identity resolution: blocking, explainable evidence scoring, sibling/twin guards, common-name down-weighting, union-find clustering, golden record, merge/unmerge/unlink | `backend/app/matching`, **Review queue**, **Profile** |
+| Identity resolution: blocking, explainable evidence scoring, sibling/twin guards, common-name down-weighting, union-find clustering, golden record, `identity_links` + `merge_requests`, merge/unmerge/unlink | `backend/app/matching`, **Review queue**, **Merge approvals**, **Profile** |
 | Eligibility rules (safe JSON evaluator) and next-stage suggestions with reasons | `backend/app/eligibility`, **Suggestions**, **Settings → Eligibility rules** |
 | Notifications: templates in en/hi/kn, guardian routing for minors, consent, opt-out, 14-day dedupe, dry run, retries | `backend/app/notify`, **Messages & campaigns** |
-| Dashboard: KPIs, journey Sankey, trends, data quality, geography, activity | `api/dashboard.py`, **Dashboard** |
-| Settings and audit log | `api/settings.py`, `api/audit_log.py` |
+| Role-based RBAC, projects & dashboards: Admin Overview (`/dashboard/admin`), Admin Console (`/admin`), PM Dashboard (`/dashboard/pm`), Field Dashboard (`/dashboard/field`) | `api/dashboard.py`, `api/projects.py`, `api/users.py`, `security.py` |
+| Settings, audit log, and structured `app_logs` | `api/settings.py`, `api/audit_log.py`, `logs.py` |
 
 Architecture:
 - **Backend:** FastAPI + SQLAlchemy 2 + Alembic, JWT auth (bcrypt).
@@ -51,8 +57,8 @@ Architecture:
 
 | Check | Command | Result (N = 3,000 synthetic people) |
 |---|---|---|
-| Backend unit/integration tests | `make test-backend` | 292 passed (+1 Postgres-only test, run with `PG_TEST_URL`) |
-| Frontend tests | `make test-frontend` | Vitest |
+| Backend unit/integration tests | `make test-backend` | 297 passed (+1 Postgres-only test, run with `PG_TEST_URL`) |
+| Frontend tests | `make test-frontend` | 24 passed across 4 Vitest suites |
 | Matching + suggestion quality gate | `make test-quality` | See [`docs/MATCHING_REPORT.md`](docs/MATCHING_REPORT.md) |
 | OCR accuracy (report only) | `make ocr-eval` | See [`docs/OCR_REPORT.md`](docs/OCR_REPORT.md) |
 
@@ -84,4 +90,4 @@ datagen/            synthetic data generator, scans, evaluation harness, OCR eva
 docs/               DECISIONS.md, PROGRESS.md, DEMO.md, MATCHING_REPORT.md, OCR_REPORT.md
 ```
 
-Design decisions and their rationale are in [`docs/DECISIONS.md`](docs/DECISIONS.md). Milestone progress is in [`docs/PROGRESS.md`](docs/PROGRESS.md).
+Design decisions and their rationale are in [`docs/DECISIONS.md`](docs/DECISIONS.md). Milestone progress is in [`docs/PROGRESS.md`](docs/PROGRESS.md). Role mapping, merge audit, and local testing guides are in [`ROLES_MAPPING.md`](ROLES_MAPPING.md), [`MERGE_AUDIT.md`](MERGE_AUDIT.md), and [`README_LOCAL_TESTING.md`](README_LOCAL_TESTING.md).
