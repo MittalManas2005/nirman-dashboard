@@ -78,6 +78,7 @@ def rebuild_master(db: Session, ben: Beneficiary, programs: dict[int, Program] |
     ben.gender = pick(lambda n: n.get("gender"))
     ben.guardian_name = pick(lambda n: (n.get("guardian") or {}).get("display"))
     ben.district = pick(lambda n: n.get("district") if n.get("program") != "IH" else None) or pick(lambda n: n.get("district"))
+    ben.state = pick(lambda n: n.get("state") if n.get("program") != "IH" else None) or pick(lambda n: n.get("state"))
     ben.village = pick(lambda n: (n.get("village") or {}).get("display"))
     ben.primary_email = pick(lambda n: n.get("email"))
     ben.primary_phone = pick(lambda n: next((p["value"] for p in n.get("phones") or [] if p["role"] in ("self",)), None)) \
@@ -235,7 +236,7 @@ def merge(db: Session, from_id: int, into_id: int, user_id: int | None, reason: 
     snapshot = {
         "from": {c: _json(getattr(src, c)) for c in (
             "full_name", "dob", "dob_precision", "gender", "guardian_name", "primary_phone", "primary_email", "district",
-            "village", "consent_cross_program", "consent_contact", "preferred_language")},
+            "state", "village", "consent_cross_program", "consent_contact", "preferred_language")},
         "source_record_ids": rec_ids,
         "manual_enrollment_ids": manual_enr,
         "event_ids": events,

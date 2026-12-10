@@ -27,6 +27,7 @@ ALIASES: dict[str, list[str]] = {
     "email": ["email", "email id", "e mail", "mail id", "email address"],
     "village": ["village", "village name", "habitation", "gram", "locality"],
     "district": ["district", "dist", "district name"],
+    "state": ["state", "state name", "province"],
     "address": ["address", "full address", "residential address", "home address"],
     "city": ["city", "work location", "location", "town"],
     "education": ["class", "standard", "qualification", "highest education", "education", "highest qualification",

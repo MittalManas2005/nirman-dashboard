@@ -29,7 +29,7 @@ TRANSITIONS = {
 }
 
 
-def suggestion_filter(stmt, status=None, program=None, district=None, q=None, db=None, ids=None, consent_only=False):
+def suggestion_filter(stmt, status=None, program=None, district=None, q=None, db=None, ids=None, consent_only=False, state=None):
     stmt = stmt.join(Beneficiary, Beneficiary.id == NextStageSuggestion.beneficiary_id).where(Beneficiary.status == "active")
     if ids:
         stmt = stmt.where(NextStageSuggestion.id.in_(ids))
@@ -39,6 +39,8 @@ def suggestion_filter(stmt, status=None, program=None, district=None, q=None, db
         stmt = stmt.join(Program, Program.id == NextStageSuggestion.to_program_id).where(Program.code == program)
     if district:
         stmt = stmt.where(Beneficiary.district == district)
+    if state:
+        stmt = stmt.where(Beneficiary.state == state)
     if consent_only:
         stmt = stmt.where(Beneficiary.consent_contact.is_(True), Beneficiary.consent_cross_program.is_(True))
     if q:
@@ -57,7 +59,7 @@ def _out(db: Session, s: NextStageSuggestion, progs: dict[int, Program]) -> dict
         "to_program_name": progs[s.to_program_id].name, "rule_id": s.rule_id, "rule_version": s.rule_version,
         "reasons": s.reasons if consent else ["A record exists in another program (no cross-program consent)"],
         "created_at": iso(s.created_at), "updated_at": iso(s.updated_at),
-        "beneficiary": {"id": b.id, "nirmaan_id": b.nirmaan_id, "full_name": b.full_name, "district": b.district,
+        "beneficiary": {"id": b.id, "nirmaan_id": b.nirmaan_id, "full_name": b.full_name, "district": b.district, "state": b.state,
                         "phone": mask_phone(b.primary_phone or b.guardian_phone), "consent_contact": b.consent_contact,
                         "consent_cross_program": consent, "preferred_language": b.preferred_language},
     }
@@ -65,11 +67,11 @@ def _out(db: Session, s: NextStageSuggestion, progs: dict[int, Program]) -> dict
 
 @router.get("/api/suggestions")
 def list_suggestions(page: Page = Depends(), status: str | None = "open", program: str | None = None,
-                     district: str | None = None, q: str | None = None, db: Session = Depends(get_db),
-                     user: AppUser = Depends(pm_or_admin_required)):
+                     district: str | None = None, state: str | None = None, q: str | None = None,
+                     db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     progs = {p.id: p for p in db.scalars(select(Program))}
     allowed = accessible_beneficiary_ids(db, user)
-    stmt = suggestion_filter(select(NextStageSuggestion), status or None, program, district, q, db)
+    stmt = suggestion_filter(select(NextStageSuggestion), status or None, program, district, q, db, state=state)
     if allowed is not None:
         stmt = stmt.where(NextStageSuggestion.beneficiary_id.in_(allowed)) if allowed else stmt.where(NextStageSuggestion.id == -1)
     total = db.scalar(select(func.count()).select_from(stmt.subquery()))

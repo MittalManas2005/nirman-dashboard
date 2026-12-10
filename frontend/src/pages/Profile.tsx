@@ -87,6 +87,7 @@ export default function ProfilePage() {
             <Row k="Email" v={revealed ? revealed.email || "-" : p.email || "-"} />
             <Row k="Village" v={p.village || "-"} />
             <Row k="District" v={p.district || "-"} />
+            <Row k="State" v={p.state || "-"} />
             <Row k="Education" v={p.education_level || "-"} />
           </dl>
           <div className="flex flex-wrap gap-2 mt-3">
@@ -138,7 +139,7 @@ export default function ProfilePage() {
                   <tr key={r.id}>
                     <td className="td"><Badge tone="indigo">{r.portal}</Badge> <span className="text-xs text-slate-400">{r.source_mode}</span></td>
                     <td className="td font-mono text-xs">{r.portal_record_id}</td>
-                    <td className="td">{r.name}<div className="text-xs text-slate-400">{r.dob_precision === "exact" ? r.dob : r.dob_precision} · {r.district || "-"}</div></td>
+                    <td className="td">{r.name}<div className="text-xs text-slate-400">{r.dob_precision === "exact" ? r.dob : r.dob_precision} · {r.district || "-"}{r.state ? `, ${r.state}` : ""}</div></td>
                     <td className="td"><StatusBadge status={r.match_status} /></td>
                     <td className="td">
                       {isAdmin && p.source_records.length > 1 && <ConfirmButton label="Unlink" onConfirm={() => unlink.mutate(r.id)} />}
@@ -286,7 +287,7 @@ function MergeDialog({ open, onClose, intoId, onDone }: { open: boolean; onClose
       <ul className="divide-y divide-slate-100">
         {res.data?.items.filter((b: any) => b.id !== intoId).map((b: any) => (
           <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-            <span>{b.nirmaan_id} · {b.full_name} · {b.dob || "-"} · {b.district || "-"}</span>
+            <span>{b.nirmaan_id} · {b.full_name} · {b.dob || "-"} · {b.district || "-"}{b.state ? `, ${b.state}` : ""}</span>
             <button className="btn-primary" onClick={() => m.mutate(b.id)}>Merge</button>
           </li>
         ))}

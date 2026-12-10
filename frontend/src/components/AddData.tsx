@@ -26,6 +26,7 @@ const PERSON_FIELDS: { name: string; label: string; placeholder?: string; option
   { name: "guardian_phone", label: "Guardian mobile" },
   { name: "village", label: "Village / town" },
   { name: "district", label: "District" },
+  { name: "state", label: "State" },
   { name: "education", label: "Education", placeholder: "e.g. Class 10, ITI, BA" },
   { name: "portal_record_id", label: "Reference ID", placeholder: "optional" },
 ];
@@ -164,7 +165,7 @@ function AddPersonModal({ onClose }: { onClose: () => void }) {
                     {m.decision === "auto" ? "same person" : m.decision === "review" ? "maybe" : "weak"}
                   </Badge>
                 </div>
-                <div className="text-xs text-slate-500">{m.dob || "-"} · {m.district || "-"}</div>
+                <div className="text-xs text-slate-500">{m.dob || "-"} · {m.district || "-"}{m.state ? `, ${m.state}` : ""}</div>
               </li>
             ))}
           </ul>

@@ -20,9 +20,11 @@ from .models import (
     Program,
     Project,
     ProjectAssignment,
+    StateAlias,
 )
 from .normalize.dates import parse_dob
 from .normalize.names import name_features
+from .normalize.places import _STATE_ALIASES
 from .security import hash_api_key, hash_password
 
 F = lambda name, label, type_="text", required=False, **kw: {  # noqa: E731
@@ -51,6 +53,7 @@ PORTALS = [
                 F("guardian_name", "Father/Guardian Name"),
                 F("village", "Village"),
                 F("district", "District"),
+                F("state", "State"),
                 F("guardian_phone", "Guardian Mobile", "phone"),
                 F("attendance_pct", "Attendance %", "number"),
                 F("annual_grade", "Annual Grade"),
@@ -81,6 +84,7 @@ PORTALS = [
                 F("certified", "Certified (Y/N)", "select", options=["Y", "N"]),
                 F("score", "Score", "number"),
                 F("address", "Address"),
+                F("state", "State"),
                 F("aadhaar", "Aadhaar", "aadhaar"),
                 F("guardian_name", "Guardian Name (under 18)"),
                 F("start_date", "Batch Start", "date"),
@@ -110,6 +114,7 @@ PORTALS = [
                 F("salary_band", "Salary Band"),
                 F("start_date", "Date of Joining", "date"),
                 F("city", "City"),
+                F("state", "State"),
                 F("status", "Retention Status", "select", options=["active", "completed", "dropped_out", "on_hold"]),
                 F("exit_date", "Exit Date", "date"),
             ],
@@ -135,6 +140,7 @@ PORTALS = [
                 F("education", "Education"),
                 F("village", "Village / town"),
                 F("district", "District"),
+                F("state", "State"),
                 F("aadhaar", "Aadhaar", "aadhaar"),
             ],
         },
@@ -266,6 +272,7 @@ DEFAULT_MAPPINGS = {
         "Father/Guardian Name": "guardian_name",
         "Village": "village",
         "District": "district",
+        "State": "state",
         "Guardian Mobile": "guardian_phone",
         "Attendance %": "attendance_pct",
         "Annual Grade": "annual_grade",
@@ -380,6 +387,11 @@ def seed_reference(db: Session) -> None:
         if db.query(ColumnMapping).filter_by(portal_id=pid, name="default").one_or_none() is None:
             db.add(ColumnMapping(portal_id=pid, name="default", mapping_json=mapping))
 
+    existing_aliases = {a for (a,) in db.query(StateAlias.alias).all()}
+    for alias, canonical in _STATE_ALIASES.items():
+        if alias not in existing_aliases:
+            db.add(StateAlias(alias=alias, canonical_state=canonical))
+
     test_users = [
         (s.admin_email.lower(), "System Admin", s.admin_password, "admin"),
         (s.pm_email.lower(), "Priya Manager", s.pm_password, "project_manager"),
@@ -392,6 +404,10 @@ def seed_reference(db: Session) -> None:
         elif not user.name:
             user.name = u_name
     db.commit()
+
+    from .geo_view import ensure_geo_view
+
+    ensure_geo_view(db)
 
 
 def seed_local_data(db: Session) -> dict:
@@ -450,6 +466,7 @@ def seed_local_data(db: Session) -> dict:
             "dob": "2007-04-12",
             "phone": "9845011101",
             "district": "Bengaluru North",
+            "state": "Karnataka",
             "education_level": "Class 10",
             "education_ordinal": 10,
             "project": p_school,
@@ -467,6 +484,7 @@ def seed_local_data(db: Session) -> dict:
             "dob": "2006-08-21",
             "phone": "9845011102",
             "district": "Bengaluru North",
+            "state": "Karnataka",
             "education_level": "Class 9",
             "education_ordinal": 9,
             "project": p_school,
@@ -484,6 +502,7 @@ def seed_local_data(db: Session) -> dict:
             "dob": "2004-02-14",
             "phone": "9845011103",
             "district": "Mysuru",
+            "state": "Karnataka",
             "education_level": "Class 12",
             "education_ordinal": 12,
             "project": p_skills,
@@ -501,6 +520,7 @@ def seed_local_data(db: Session) -> dict:
             "dob": "2007-04-12",
             "phone": "9845011101",
             "district": "Mysuru",
+            "state": "Karnataka",
             "education_level": "Class 10",
             "education_ordinal": 10,
             "project": p_skills,
@@ -518,6 +538,7 @@ def seed_local_data(db: Session) -> dict:
             "dob": "2002-11-03",
             "phone": "9845011105",
             "district": "Bengaluru",
+            "state": "Karnataka",
             "education_level": "Graduate",
             "education_ordinal": 15,
             "project": p_hiring,
@@ -545,6 +566,7 @@ def seed_local_data(db: Session) -> dict:
             gender=item["gender"],
             primary_phone=item["phone"],
             district=item["district"],
+            state=item.get("state"),
             education_level=item["education_level"],
             education_ordinal=item["education_ordinal"],
             created_by=item["created_by"],

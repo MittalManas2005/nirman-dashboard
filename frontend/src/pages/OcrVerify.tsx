@@ -6,7 +6,7 @@ import { Badge, Card, ErrorBox, Spinner, StatusBadge } from "../components/ui";
 
 const FIELDS: [string, string][] = [
   ["full_name", "Name"], ["dob", "DOB / age"], ["gender", "Gender"], ["guardian_name", "Guardian"], ["village", "Village"],
-  ["district", "District"], ["phone", "Mobile"], ["education", "Education"],
+  ["district", "District"], ["state", "State"], ["phone", "Mobile"], ["education", "Education"],
 ];
 
 export default function OcrVerify() {

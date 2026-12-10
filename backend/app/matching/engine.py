@@ -298,7 +298,7 @@ def preview_matches(db: Session, n: dict, portal_code: str, limit: int = 5) -> l
             continue
         b = db.get(Beneficiary, mid)
         out.append({"beneficiary_id": mid, "nirmaan_id": b.nirmaan_id, "full_name": b.full_name,
-                    "dob": b.dob.isoformat() if b.dob else None, "district": b.district, "score": ps.score,
+                    "dob": b.dob.isoformat() if b.dob else None, "district": b.district, "state": b.state, "score": ps.score,
                     "decision": decide(ps, cfg), "evidence": ps.evidence})
     return out
 

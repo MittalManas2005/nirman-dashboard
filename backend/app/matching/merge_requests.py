@@ -32,6 +32,7 @@ from ..normalize.contact import normalize_phone
 from ..normalize.dates import parse_dob
 from ..normalize.misc import normalize_education, normalize_gender
 from ..normalize.names import name_features
+from ..normalize.places import infer_state_for_district, normalize_state
 from .masters import rebuild_master
 from .scoring import name_similarity
 
@@ -64,6 +65,7 @@ def pair_fingerprint(db: Session, ben_a: Beneficiary, ben_b: Beneficiary) -> str
                 "phone": b.primary_phone or "",
                 "gender": b.gender or "",
                 "district": (b.district or "").strip().lower(),
+                "state": (b.state or "").strip().lower(),
                 "centres": sorted(_ben_centres(db, b.id)),
             }
         )
@@ -258,6 +260,8 @@ def create_beneficiary_for_project(
 
     # Step 2: Create new beneficiary profile + identity_links + enrollment + milestone
     nf = name_features(full_name)
+    district_val = (data.get("district") or project.centre or "").strip() or None
+    state_val = normalize_state(data.get("state")) if data.get("state") else infer_state_for_district(district_val)
     ben = Beneficiary(
         nirmaan_id=f"TMP-FLD-{secrets.token_hex(4)}",
         full_name=full_name,
@@ -268,7 +272,8 @@ def create_beneficiary_for_project(
         guardian_name=(data.get("guardian_name") or "").strip() or None,
         primary_phone=norm_phone,
         primary_email=(data.get("email") or "").strip().lower() or None,
-        district=(data.get("district") or project.centre or "").strip() or None,
+        district=district_val,
+        state=state_val,
         village=(data.get("village") or "").strip() or None,
         education_level=edu_label,
         education_ordinal=edu_ord,
@@ -394,6 +399,8 @@ def accept_merge_request(db: Session, mr: MergeRequest, reviewer: AppUser) -> Me
             "dob": dup.dob.isoformat() if dup.dob else None,
             "gender": dup.gender,
             "primary_phone": dup.primary_phone,
+            "district": dup.district,
+            "state": dup.state,
         },
         "identity_links": [
             {

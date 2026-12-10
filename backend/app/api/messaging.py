@@ -37,7 +37,7 @@ def _select(db: Session, body: Selection) -> list[NextStageSuggestion]:
         raise HTTPException(422, f"unknown template {body.template_code}")
     f = body.filter or {}
     stmt = suggestion_filter(select(NextStageSuggestion), f.get("status", "open") or None, f.get("program"),
-                             f.get("district"), f.get("q"), db, ids=body.suggestion_ids)
+                             f.get("district"), f.get("q"), db, ids=body.suggestion_ids, state=f.get("state"))
     return list(db.scalars(stmt.order_by(NextStageSuggestion.id)))
 
 

@@ -41,6 +41,7 @@ from ..normalize.contact import mask_email, mask_phone, normalize_phone
 from ..normalize.dates import age_on, parse_dob
 from ..normalize.misc import normalize_education, normalize_gender
 from ..normalize.names import name_features
+from ..normalize.places import normalize_state
 from ..security import (
     accessible_beneficiary_ids,
     admin_required,
@@ -77,7 +78,7 @@ def _list_item(b: Beneficiary, programs: list[dict]) -> dict:
     return {
         "id": b.id, "nirmaan_id": b.nirmaan_id, "full_name": b.full_name, "dob": iso(b.dob),
         "dob_precision": b.dob_precision, "age": _age(b), "gender": b.gender, "district": b.district,
-        "village": b.village, "phone": mask_phone(b.primary_phone or b.guardian_phone),
+        "state": b.state, "village": b.village, "phone": mask_phone(b.primary_phone or b.guardian_phone),
         "programs": sorted({p["program"] for p in programs}, key=lambda c: {"SA": 1, "SD": 2, "IH": 3}.get(c, 9)),
         "enrollments": programs, "status": b.status,
     }
@@ -88,6 +89,7 @@ def search(
     q: str | None = None,
     program: str | None = None,
     district: str | None = None,
+    state: str | None = None,
     project_id: int | None = None,
     enrollment_status: str | None = None,
     multi_program: bool = False,
@@ -104,6 +106,8 @@ def search(
         stmt = stmt.where(Beneficiary.id.in_(select(Enrollment.beneficiary_id).where(Enrollment.project_id == project_id)))
     if district:
         stmt = stmt.where(Beneficiary.district == district)
+    if state:
+        stmt = stmt.where(Beneficiary.state == state)
     if program or enrollment_status:
         sub = select(Enrollment.beneficiary_id).join(Program, Program.id == Enrollment.program_id)
         if program:
@@ -157,10 +161,17 @@ def search(
     progs = _programs_of(db, page_ids)
     items = [_list_item(bens[i], progs.get(i, [])) for i in page_ids if i in bens]
     dist_stmt = select(Beneficiary.district).where(Beneficiary.status == "active")
+    state_stmt = select(Beneficiary.state).where(Beneficiary.status == "active")
     if allowed_ids is not None:
-        dist_stmt = dist_stmt.where(Beneficiary.id.in_(allowed_ids)) if allowed_ids else dist_stmt.where(Beneficiary.id == -1)
+        if allowed_ids:
+            dist_stmt = dist_stmt.where(Beneficiary.id.in_(allowed_ids))
+            state_stmt = state_stmt.where(Beneficiary.id.in_(allowed_ids))
+        else:
+            dist_stmt = dist_stmt.where(Beneficiary.id == -1)
+            state_stmt = state_stmt.where(Beneficiary.id == -1)
     districts = sorted(d for d in db.scalars(dist_stmt.distinct()) if d)
-    return {"items": items, "total": total, "page": page.page, "page_size": page.page_size, "districts": districts}
+    states = sorted(s for s in db.scalars(state_stmt.distinct()) if s)
+    return {"items": items, "total": total, "page": page.page, "page_size": page.page_size, "districts": districts, "states": states}
 
 
 class BeneficiaryCreateIn(BaseModel):
@@ -172,6 +183,7 @@ class BeneficiaryCreateIn(BaseModel):
     guardian_name: str | None = None
     email: str | None = None
     district: str | None = None
+    state: str | None = None
     village: str | None = None
     education: str | None = None
     status: str = "active"
@@ -292,7 +304,7 @@ def profile(ben_id: int, db: Session = Depends(get_db), user: AppUser = Depends(
         records.append({"id": r.id, "portal": portals.get(r.portal_id), "portal_record_id": r.portal_record_id,
                         "source_mode": r.source_mode, "match_status": r.match_status, "received_at": iso(r.received_at),
                         "name": n["name"]["display"], "dob": n.get("dob"), "dob_precision": n.get("dob_precision"),
-                        "district": n.get("district"), "job_id": r.ingestion_job_id})
+                        "district": n.get("district"), "state": n.get("state"), "job_id": r.ingestion_job_id})
     suggestions = [{"id": s.id, "to_program": progs[s.to_program_id].code, "to_program_name": progs[s.to_program_id].name,
                     "status": s.status, "reasons": s.reasons if consent else ["Eligibility details hidden (no cross-program consent)"],
                     "created_at": iso(s.created_at)}
@@ -316,7 +328,7 @@ def profile(ben_id: int, db: Session = Depends(get_db), user: AppUser = Depends(
         "id": b.id, "nirmaan_id": b.nirmaan_id, "full_name": b.full_name, "dob": iso(b.dob),
         "dob_precision": b.dob_precision, "age": _age(b), "gender": b.gender, "guardian_name": b.guardian_name,
         "phone": mask_phone(b.primary_phone), "guardian_phone": mask_phone(b.guardian_phone),
-        "email": mask_email(b.primary_email), "district": b.district, "village": b.village,
+        "email": mask_email(b.primary_email), "district": b.district, "state": b.state, "village": b.village,
         "education_level": b.education_level, "consent_cross_program": b.consent_cross_program,
         "consent_contact": b.consent_contact, "preferred_language": b.preferred_language, "status": b.status,
         "merged_into_id": b.merged_into_id, "created_at": iso(b.created_at), "updated_at": iso(b.updated_at),
@@ -349,6 +361,7 @@ class PatchIn(BaseModel):
     dob: str | None = None
     phone: str | None = None
     district: str | None = None
+    state: str | None = None
     village: str | None = None
     education_level: str | None = None
     consent_cross_program: bool | None = None
@@ -368,6 +381,7 @@ def patch(ben_id: int, body: PatchIn, db: Session = Depends(get_db), user: AppUs
         "dob": iso(b.dob),
         "primary_phone": b.primary_phone,
         "district": b.district,
+        "state": b.state,
         "village": b.village,
         "education_level": b.education_level,
     }
@@ -388,10 +402,11 @@ def patch(ben_id: int, body: PatchIn, db: Session = Depends(get_db), user: AppUs
         norm_p, _ = normalize_phone(changes["phone"])
         b.primary_phone = norm_p or changes["phone"]
         data_changed = True
-    for k in ("district", "village", "consent_cross_program", "consent_contact", "preferred_language"):
+    for k in ("district", "state", "village", "consent_cross_program", "consent_contact", "preferred_language"):
         if k in changes:
-            setattr(b, k, changes[k])
-            if k in ("district", "village"):
+            val = normalize_state(changes[k]) if k == "state" and changes[k] else changes[k]
+            setattr(b, k, val)
+            if k in ("district", "state", "village"):
                 data_changed = True
     if "education_level" in changes:
         lbl, ord_val = normalize_education(changes["education_level"])
@@ -403,6 +418,7 @@ def patch(ben_id: int, body: PatchIn, db: Session = Depends(get_db), user: AppUs
         "dob": iso(b.dob),
         "primary_phone": b.primary_phone,
         "district": b.district,
+        "state": b.state,
         "village": b.village,
         "education_level": b.education_level,
     }
@@ -509,6 +525,7 @@ def add_enrollment(ben_id: int, body: EnrollIn, db: Session = Depends(get_db), u
 
 @router.get("/api/beneficiaries-export.csv")
 def export(q: str | None = None, program: str | None = None, district: str | None = Query(None),
+           state: str | None = Query(None),
            db: Session = Depends(get_db), user: AppUser = Depends(pm_or_admin_required)):
     stmt = select(Beneficiary).where(Beneficiary.status == "active")
     allowed_ids = accessible_beneficiary_ids(db, user)
@@ -516,17 +533,19 @@ def export(q: str | None = None, program: str | None = None, district: str | Non
         stmt = stmt.where(Beneficiary.id.in_(allowed_ids)) if allowed_ids else stmt.where(Beneficiary.id == -1)
     if district:
         stmt = stmt.where(Beneficiary.district == district)
+    if state:
+        stmt = stmt.where(Beneficiary.state == state)
     if program:
         stmt = stmt.where(Beneficiary.id.in_(select(Enrollment.beneficiary_id).join(Program).where(Program.code == program)))
     bens = list(db.scalars(stmt.order_by(Beneficiary.id)))
     progs = _programs_of(db, [b.id for b in bens])
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(["nirmaan_id", "full_name", "dob", "gender", "district", "village", "programs", "phone_masked"])
+    w.writerow(["nirmaan_id", "full_name", "dob", "gender", "district", "state", "village", "programs", "phone_masked"])
     for b in bens:
-        w.writerow([b.nirmaan_id, b.full_name, iso(b.dob), b.gender, b.district, b.village,
+        w.writerow([b.nirmaan_id, b.full_name, iso(b.dob), b.gender, b.district, b.state, b.village,
                     ";".join(sorted({p["program"] for p in progs.get(b.id, [])})), mask_phone(b.primary_phone or b.guardian_phone)])
-    audit(db, user.id, "export", "beneficiary", None, {"rows": len(bens), "program": program, "district": district})
+    audit(db, user.id, "export", "beneficiary", None, {"rows": len(bens), "program": program, "district": district, "state": state})
     db.commit()
     return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
                              headers={"Content-Disposition": "attachment; filename=beneficiaries.csv"})

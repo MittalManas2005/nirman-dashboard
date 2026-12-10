@@ -25,6 +25,8 @@ def _check(url: str) -> None:
     eng = create_engine(url)
     tables = set(inspect(eng).get_table_names())
     assert {"beneficiary", "source_record", "match_candidate", "notification", "audit_log"} <= tables
+    ben_cols = {c["name"] for c in inspect(eng).get_columns("beneficiary")}
+    assert {"district", "state", "village"} <= ben_cols
     with eng.connect() as conn:
         diff = compare_metadata(MigrationContext.configure(conn), Base.metadata)
     assert diff == [], diff

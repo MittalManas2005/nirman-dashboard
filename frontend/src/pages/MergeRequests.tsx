@@ -127,7 +127,7 @@ function ProfileBox({ label, ben }: { label: string; ben: any }) {
         <span className="font-mono text-xs text-slate-500">({ben.nirmaan_id})</span>
       </div>
       <div className="text-xs text-slate-600">
-        DOB: {ben.dob || "-"} · Gender: {ben.gender || "-"} · Phone: {ben.phone || "-"} · District: {ben.district || "-"}
+        DOB: {ben.dob || "-"} · Gender: {ben.gender || "-"} · Phone: {ben.phone || "-"} · District: {ben.district || "-"} · State: {ben.state || "-"}
       </div>
       <div className="text-xs text-slate-500">
         Status: {ben.status} · Projects: {(ben.projects || []).map((p: any) => p.name).join(", ") || "-"}

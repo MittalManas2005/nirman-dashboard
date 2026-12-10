@@ -46,6 +46,8 @@ BASE = dict(full_name="Ravi Kumar Gowda", dob="05/03/2006", gender="M", guardian
     ({}, {"village": "Mandur"}, "village_fuzzy"),
     ({}, {"district": "Mandya Dist"}, "district_equal"),
     ({}, {"district": "Mysore"}, "district_conflict"),
+    ({"state": "Karnataka"}, {"state": "KA"}, "state_equal"),
+    ({"state": "Karnataka"}, {"state": "Maharashtra"}, "state_conflict"),
     ({}, {"full_name": "Mr. RAVI KUMAR GOWDA"}, "name_ge_095"),
     ({}, {"full_name": "Ravi Kumar Gowdaa"}, "name_ge_095"),
     ({}, {"full_name": "Suresh Naik"}, "name_lt_070"),

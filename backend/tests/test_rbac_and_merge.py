@@ -290,3 +290,57 @@ def test_name_dob_centre_creates_pending_merge_request(client, db):
     assert len(r2.json()["merge_requests_created"]) == 1
     assert "Name, DOB, and centre match" in r2.json()["merge_requests_created"][0]["reason"]
 
+
+def test_beneficiary_state_filter_patch_and_export(client, db):
+    from app.seed import seed_local_data
+
+    seed_local_data(db)
+    admin_h = _login(client, "admin@nirmaan.local", "admin123")
+
+    res = client.get("/api/beneficiaries", headers=admin_h, params={"state": "Karnataka"})
+    assert res.status_code == 200
+    data = res.json()
+    assert data["states"] == ["Karnataka"]
+    assert data["total"] == 5
+
+    bid = data["items"][0]["id"]
+    patch_r = client.patch(f"/api/beneficiaries/{bid}", headers=admin_h, json={"state": "MH"})
+    assert patch_r.status_code == 200
+    prof = client.get(f"/api/beneficiaries/{bid}", headers=admin_h).json()
+    assert prof["state"] == "Maharashtra"
+
+    filtered = client.get("/api/beneficiaries", headers=admin_h, params={"state": "Maharashtra"}).json()
+    assert filtered["total"] == 1 and filtered["items"][0]["id"] == bid
+
+    dash = client.get("/api/dashboard/admin", headers=admin_h, params={"state": "Maharashtra"}).json()
+    assert dash["kpis"]["beneficiaries"] == 1
+    assert dash["states"] == ["Karnataka", "Maharashtra"]
+
+    csv_r = client.get("/api/beneficiaries-export.csv", headers=admin_h, params={"state": "Maharashtra"})
+    assert csv_r.status_code == 200
+    assert "state" in csv_r.text.splitlines()[0]
+    assert "Maharashtra" in csv_r.text
+
+
+def test_admin_only_terminate_project(client, db):
+    from app.seed import seed_local_data
+
+    seed_local_data(db)
+    admin_h = _login(client, "admin@nirmaan.local", "admin123")
+    pm_h = _login(client, "pm@nirmaan.local", "pm123")
+    field_h = _login(client, "field@nirmaan.local", "field123")
+
+    proj = db.scalars(select(Project).where(Project.name == "Bengaluru North School Cohort 2025")).one()
+
+    # PM and Field Operator cannot terminate a project
+    assert client.post(f"/api/projects/{proj.id}/terminate", headers=field_h).status_code == 403
+    assert client.post(f"/api/projects/{proj.id}/terminate", headers=pm_h).status_code == 403
+    assert client.patch(f"/api/projects/{proj.id}", headers=pm_h, json={"status": "terminated"}).status_code == 403
+
+    # Admin can terminate it
+    r = client.post(f"/api/projects/{proj.id}/terminate", headers=admin_h)
+    assert r.status_code == 200, r.text
+    assert r.json()["status"] == "terminated"
+    # Terminating again returns 409
+    assert client.post(f"/api/projects/{proj.id}/terminate", headers=admin_h).status_code == 409
+

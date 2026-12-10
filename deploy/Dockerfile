@@ -8,7 +8,7 @@ COPY frontend/ ./
 RUN npx vite build
 
 FROM python:3.12-slim
-RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr libgl1 libglib2.0-0 fonts-dejavu-core \
+RUN apt-get update && apt-get install -y --no-install-recommends poppler-utils tesseract-ocr libgl1 libglib2.0-0 fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY backend/pyproject.toml backend/pyproject.toml
@@ -19,8 +19,9 @@ COPY datagen datagen
 COPY deploy/start.sh deploy/seed_demo.sh deploy/
 COPY --from=web /web/dist /app/static
 ENV STATIC_DIR=/app/static UPLOAD_DIR=/data/storage AS_OF_DATE=2025-06-30 PYTHONUNBUFFERED=1
-RUN useradd --create-home --uid 10001 app && mkdir -p /data/storage && chown -R app /data /app
+RUN sed -i 's/\r$//' /app/deploy/start.sh /app/deploy/seed_demo.sh \
+    && chmod +x /app/deploy/start.sh /app/deploy/seed_demo.sh \
+    && useradd --create-home --uid 10001 app && mkdir -p /data/storage && chown -R app /data /app
 USER app
-WORKDIR /app/backend
 EXPOSE 8000
-CMD ["sh", "/app/deploy/start.sh"]
+CMD ["./deploy/start.sh"]

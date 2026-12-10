@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../lib/api";
-import { Badge, Card, Empty, ErrorBox, Pagination, Spinner } from "../components/ui";
+import { Badge, Card, Empty, ErrorBox, Modal, Pagination, Spinner } from "../components/ui";
 
 const RANGES = [
   { label: "All scores", min: undefined, max: undefined },
@@ -24,6 +24,7 @@ export default function ReviewQueue() {
   const [page, setPage] = useState(1);
   const [range, setRange] = useState(0);
   const [selected, setSelected] = useState<number | null>(sp.get("focus") ? Number(sp.get("focus")) : null);
+  const [modalOpen, setModalOpen] = useState(false);
   const qc = useQueryClient();
   const r = RANGES[range];
 
@@ -66,8 +67,8 @@ export default function ReviewQueue() {
           <Badge tone="gray">{counts.rejected ?? 0} rejected</Badge>
         </div>
       </div>
-      <div className="grid grid-cols-1 xl:grid-cols-5 gap-4">
-        <Card className="xl:col-span-2" title="Pairs to review" actions={
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <Card className="lg:col-span-5" title="Pairs to review" actions={
           <select className="input w-full sm:w-36" value={range} onChange={(e) => { setRange(Number(e.target.value)); setPage(1); }} aria-label="Score range">
             {RANGES.map((x, i) => <option key={i} value={i}>{x.label}</option>)}
           </select>
@@ -77,7 +78,13 @@ export default function ReviewQueue() {
             <ul className="divide-y divide-slate-100">
               {list.data?.items.map((c: any) => (
                 <li key={c.id}>
-                  <button className={`w-full text-left px-2 py-2 rounded ${selected === c.id ? "bg-indigo-50" : "hover:bg-slate-50"}`} onClick={() => setSelected(c.id)}>
+                  <button
+                    className={`w-full text-left px-2.5 py-2.5 rounded-lg transition-colors cursor-pointer ${selected === c.id ? "bg-indigo-50 ring-1 ring-indigo-200" : "hover:bg-slate-50"}`}
+                    onClick={() => {
+                      setSelected(c.id);
+                      if (typeof window !== "undefined" && window.innerWidth < 1024) setModalOpen(true);
+                    }}
+                  >
                     <div className="flex justify-between text-sm">
                       <span className="font-medium">{c.record_a?.fields.name} <span className="text-slate-400">vs</span> {c.record_b?.fields.name}</span>
                       <span className="font-mono text-xs">{c.score.toFixed(1)}</span>
@@ -91,13 +98,29 @@ export default function ReviewQueue() {
           {list.data && <Pagination page={page} pageSize={15} total={list.data.total} onPage={setPage} />}
         </Card>
 
-        <Card className="xl:col-span-3" title={detail.data ? `Candidate #${detail.data.id} · score ${detail.data.score.toFixed(2)}` : "Comparison"}>
+        <Card
+          className="hidden lg:block lg:col-span-7 lg:sticky lg:top-4"
+          title={detail.data ? `Candidate #${detail.data.id} · score ${detail.data.score.toFixed(2)}` : "Comparison"}
+          actions={detail.data ? <button type="button" className="btn-secondary text-xs" onClick={() => setModalOpen(true)}>Pop out</button> : undefined}
+        >
           {!selected ? <Empty>Select a pair.</Empty> : detail.isLoading ? <Spinner /> : detail.error ? <ErrorBox error={detail.error} /> : detail.data && (
             <Comparison c={detail.data} busy={decide.isPending} onDecide={(d) => decide.mutate(d)} />
           )}
           <ErrorBox error={decide.error} />
         </Card>
       </div>
+
+      <Modal
+        open={modalOpen && !!selected}
+        onClose={() => setModalOpen(false)}
+        title={detail.data ? `Candidate #${detail.data.id} · score ${detail.data.score.toFixed(2)}` : "Comparison"}
+        wide
+      >
+        {detail.isLoading ? <Spinner /> : detail.error ? <ErrorBox error={detail.error} /> : detail.data && (
+          <Comparison c={detail.data} busy={decide.isPending} onDecide={(d) => { decide.mutate(d); }} />
+        )}
+        <ErrorBox error={decide.error} />
+      </Modal>
     </div>
   );
 }

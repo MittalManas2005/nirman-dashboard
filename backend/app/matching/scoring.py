@@ -301,6 +301,13 @@ def score_pair(a: dict, b: dict, cfg: dict, portal_a: str | None = None, portal_
             r.add("district_equal", w["district_equal"], da_, db_)
         elif not weak:
             r.add("district_conflict", w["district_conflict"], da_, db_)
+    sa_, sb_ = a.get("state"), b.get("state")
+    if sa_ and sb_:
+        weak = a.get("program") == "IH" or b.get("program") == "IH"
+        if sa_ == sb_:
+            r.add("state_equal", w.get("state_equal", 0.5), sa_, sb_)
+        elif not weak:
+            r.add("state_conflict", w.get("state_conflict", -0.5), sa_, sb_)
 
     # plausibility
     why = _implausible(a, b, cfg.get("min_age", {}))

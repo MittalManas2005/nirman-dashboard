@@ -9,7 +9,7 @@ from rapidfuzz import fuzz
 from ..normalize.contact import normalize_phone
 from ..normalize.dates import parse_dob
 from ..normalize.misc import normalize_gender
-from ..normalize.places import normalize_district
+from ..normalize.places import normalize_district, normalize_state
 
 FORM_LABELS: dict[str, list[str]] = {
     "full_name": ["full name", "name of beneficiary", "name of applicant", "name"],
@@ -19,6 +19,7 @@ FORM_LABELS: dict[str, list[str]] = {
     "guardian_name": ["father guardian name", "father/guardian name", "guardian name", "father name", "fathers name", "guardian"],
     "village": ["village", "village town", "town"],
     "district": ["district"],
+    "state": ["state"],
     "phone": ["mobile", "mobile no", "phone", "phone no", "contact no"],
     "education": ["education", "qualification", "class"],
     "program": ["program", "programme"],
@@ -32,7 +33,7 @@ REGISTER_HEADERS: dict[str, list[str]] = {
     "phone": ["phone", "mobile"],
 }
 PROGRAMS = {"SA": "school adoption", "SD": "skill development", "IH": "impact hiring"}
-OUTPUT_FIELDS = ["full_name", "dob", "gender", "guardian_name", "village", "district", "phone", "education"]
+OUTPUT_FIELDS = ["full_name", "dob", "gender", "guardian_name", "village", "district", "state", "phone", "education"]
 _JUNK = re.compile(r"^[\W_]+$")
 
 
@@ -99,6 +100,9 @@ def _validate(field: str, value: str) -> tuple[str, float]:
     if field == "district":
         d = normalize_district(value)
         return (d or value), (1.0 if d else 0.8)
+    if field == "state":
+        st = normalize_state(value)
+        return (st or value), (1.0 if st else 0.8)
     if field == "program":
         best = max(PROGRAMS.items(), key=lambda kv: fuzz.ratio(kv[1], value.lower()))
         return (best[0] if fuzz.ratio(best[1], value.lower()) >= 70 else ""), (1.0 if fuzz.ratio(best[1], value.lower()) >= 70 else 0.0)

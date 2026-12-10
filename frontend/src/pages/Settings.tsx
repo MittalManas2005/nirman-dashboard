@@ -108,7 +108,7 @@ function Rules() {
         </ul>
         <p className="text-xs text-slate-400 mt-3">
           Grammar: <code>all</code> / <code>any</code> / <code>not</code> of leaves <code>{"{field, op, value}"}</code>. Ops: == != &gt; &gt;= &lt; &lt;= in not_in between has not exists not_exists.
-          Fields: age, education_ordinal, district, gender, has_enrollment_in, certified, months_since_exit, current_enrollment.status, current_enrollment.program_data.*, enrollment.&lt;CODE&gt;.status.
+          Fields: age, education_ordinal, district, state, gender, has_enrollment_in, certified, months_since_exit, current_enrollment.status, current_enrollment.program_data.*, enrollment.&lt;CODE&gt;.status.
         </p>
       </Card>
       {rule && (

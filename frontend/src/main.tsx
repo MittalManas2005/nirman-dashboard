@@ -22,6 +22,7 @@ const OcrVerify = lazy(() => import("./pages/OcrVerify"));
 const ReviewQueue = lazy(() => import("./pages/ReviewQueue"));
 const Suggestions = lazy(() => import("./pages/Suggestions"));
 const Campaigns = lazy(() => import("./pages/Campaigns"));
+const Geography = lazy(() => import("./pages/Geography"));
 const Settings = lazy(() => import("./pages/Settings"));
 const AuditLog = lazy(() => import("./pages/AuditLog"));
 
@@ -79,6 +80,7 @@ createRoot(document.getElementById("root")!).render(
                 <Route path="merge-requests" element={<RequireRole roles={["admin", "project_manager"]}><MergeRequests /></RequireRole>} />
                 <Route path="beneficiaries" element={<RequireRole roles={["admin", "project_manager", "field_operator"]}><Beneficiaries /></RequireRole>} />
                 <Route path="beneficiaries/:id" element={<RequireRole roles={["admin", "project_manager", "field_operator"]}><Profile /></RequireRole>} />
+                <Route path="geography" element={<RequireRole roles={["admin", "project_manager", "field_operator"]}><Geography /></RequireRole>} />
                 <Route path="ingest" element={<RequireRole roles={["admin", "project_manager"]}><Ingest /></RequireRole>} />
                 <Route path="ocr" element={<RequireRole roles={["admin", "project_manager"]}><OcrList /></RequireRole>} />
                 <Route path="ocr/:id" element={<RequireRole roles={["admin", "project_manager"]}><OcrVerify /></RequireRole>} />

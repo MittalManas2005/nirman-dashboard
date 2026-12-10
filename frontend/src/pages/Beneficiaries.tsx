@@ -8,7 +8,7 @@ import { Avatar, Card, Empty, ErrorBox, Pagination, ProgramChip, Spinner, fmtDat
 
 type Item = {
   id: number; nirmaan_id: string; full_name: string; dob: string | null; dob_precision: string | null; age: number | null;
-  gender: string | null; district: string | null; village: string | null; phone: string | null; programs: string[];
+  gender: string | null; district: string | null; state: string | null; village: string | null; phone: string | null; programs: string[];
 };
 
 export default function Beneficiaries() {
@@ -21,6 +21,7 @@ export default function Beneficiaries() {
   const page = Number(sp.get("page") || 1);
   const program = sp.get("program") || "";
   const district = sp.get("district") || "";
+  const state = sp.get("state") || "";
   const multi = sp.get("multi") === "1";
 
   const set = (k: string, v: string) => {
@@ -31,9 +32,9 @@ export default function Beneficiaries() {
   };
 
   const query = useQuery({
-    queryKey: ["beneficiaries", dq, page, program, district, multi],
-    queryFn: () => api<{ items: Item[]; total: number; page: number; page_size: number; districts: string[] }>("/api/beneficiaries", {
-      query: { q: dq, page, page_size: 25, program, district, multi_program: multi || undefined },
+    queryKey: ["beneficiaries", dq, page, program, district, state, multi],
+    queryFn: () => api<{ items: Item[]; total: number; page: number; page_size: number; districts: string[]; states?: string[] }>("/api/beneficiaries", {
+      query: { q: dq, page, page_size: 25, program, district, state, multi_program: multi || undefined },
     }),
     placeholderData: keepPreviousData,
   });
@@ -44,7 +45,7 @@ export default function Beneficiaries() {
         <h1 className="h1">Beneficiaries</h1>
         <div className="flex flex-wrap gap-2">
           {canExport && (
-            <button className="btn-secondary" onClick={() => download(`/api/beneficiaries-export.csv?program=${program}&district=${encodeURIComponent(district)}`, "beneficiaries.csv")}>
+            <button className="btn-secondary" onClick={() => download(`/api/beneficiaries-export.csv?program=${program}&district=${encodeURIComponent(district)}&state=${encodeURIComponent(state)}`, "beneficiaries.csv")}>
               Export CSV
             </button>
           )}
@@ -66,7 +67,11 @@ export default function Beneficiaries() {
           </select>
           <select className="input w-full md:w-48" value={district} onChange={(e) => set("district", e.target.value)} aria-label="District">
             <option value="">All districts</option>
-            {query.data?.districts.map((d) => <option key={d}>{d}</option>)}
+            {(query.data?.districts || []).map((d) => <option key={d}>{d}</option>)}
+          </select>
+          <select className="input w-full md:w-44" value={state} onChange={(e) => set("state", e.target.value)} aria-label="State">
+            <option value="">All states</option>
+            {(query.data?.states || []).map((s) => <option key={s}>{s}</option>)}
           </select>
           <label className="flex items-center gap-1 text-sm text-slate-600">
             <input type="checkbox" checked={multi} onChange={(e) => set("multi", e.target.checked ? "1" : "")} /> In 2+ programs
@@ -80,7 +85,7 @@ export default function Beneficiaries() {
                 <thead>
                   <tr>
                     <th className="th">Nirmaan ID</th><th className="th">Name</th><th className="th">DOB / age</th>
-                    <th className="th">Gender</th><th className="th">District</th><th className="th">Phone</th><th className="th">Programs</th>
+                    <th className="th">Gender</th><th className="th">District</th><th className="th">State</th><th className="th">Phone</th><th className="th">Programs</th>
                   </tr>
                 </thead>
                 <tbody className={query.isFetching ? "opacity-60" : ""}>
@@ -96,6 +101,7 @@ export default function Beneficiaries() {
                       <td className="td">{b.dob_precision === "exact" ? fmtDate(b.dob) : b.age != null ? `~${b.age} yrs` : "-"}</td>
                       <td className="td">{b.gender || "-"}</td>
                       <td className="td">{b.district || "-"}</td>
+                      <td className="td">{b.state || "-"}</td>
                       <td className="td font-mono text-xs">{b.phone || "-"}</td>
                       <td className="td"><div className="flex gap-1">{b.programs.map((p) => <ProgramChip key={p} code={p} />)}</div></td>
                     </tr>

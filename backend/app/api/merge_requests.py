@@ -29,6 +29,7 @@ def _ben_summary(db: Session, ben_id: int) -> dict | None:
         "gender": b.gender,
         "phone": b.primary_phone,
         "district": b.district,
+        "state": b.state,
         "status": b.status,
         "project_ids": proj_ids,
         "projects": [{"id": p.id, "name": p.name, "centre": p.centre} for p in projs if p],

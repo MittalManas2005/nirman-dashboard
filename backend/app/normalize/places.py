@@ -43,6 +43,114 @@ DISTRICTS: dict[str, list[str]] = {
     "Yadgir": ["yadgir", "yadagiri"],
 }
 _ALIASES = {alias: canon for canon, aliases in DISTRICTS.items() for alias in aliases + [canon.lower()]}
+
+# Major districts in other states for district-to-state inference and canonicalization.
+STATE_DISTRICTS: dict[str, dict[str, list[str]]] = {
+    "Telangana": {
+        "Hyderabad": ["hyderabad", "hyd", "secunderabad"],
+        "Warangal": ["warangal", "hanamkonda", "hanumakonda"],
+        "Nizamabad": ["nizamabad"],
+        "Karimnagar": ["karimnagar"],
+        "Khammam": ["khammam"],
+        "Rangareddy": ["rangareddy", "ranga reddy", "shamshabad"],
+        "Medchal-Malkajgiri": ["medchal", "malkajgiri", "medchal malkajgiri"],
+        "Nalgonda": ["nalgonda"],
+        "Mahabubnagar": ["mahabubnagar", "mahbubnagar"],
+    },
+    "Andhra Pradesh": {
+        "Visakhapatnam": ["visakhapatnam", "vizag", "vishakhapatnam"],
+        "Vijayawada": ["vijayawada", "ntr", "krishna"],
+        "Guntur": ["guntur"],
+        "Tirupati": ["tirupati", "chittoor"],
+        "Kurnool": ["kurnool"],
+        "Kakinada": ["kakinada", "east godavari"],
+        "Nellore": ["nellore", "spsr nellore"],
+        "Anantapur": ["anantapur", "anantapuramu"],
+    },
+    "Tamil Nadu": {
+        "Chennai": ["chennai", "madras"],
+        "Coimbatore": ["coimbatore", "kovai"],
+        "Madurai": ["madurai"],
+        "Tiruchirappalli": ["tiruchirappalli", "trichy", "tiruchy"],
+        "Salem": ["salem"],
+        "Tirunelveli": ["tirunelveli", "nellai"],
+        "Erode": ["erode"],
+        "Vellore": ["vellore"],
+    },
+    "Maharashtra": {
+        "Mumbai": ["mumbai", "bombay", "mumbai suburban"],
+        "Pune": ["pune", "poona"],
+        "Nagpur": ["nagpur"],
+        "Nashik": ["nashik", "nasik"],
+        "Thane": ["thane"],
+        "Aurangabad": ["aurangabad", "chhatrapati sambhajinagar"],
+    },
+    "Kerala": {
+        "Ernakulam": ["ernakulam", "kochi", "cochin"],
+        "Thiruvananthapuram": ["thiruvananthapuram", "trivandrum"],
+        "Kozhikode": ["kozhikode", "calicut"],
+        "Thrissur": ["thrissur", "trichur"],
+    },
+}
+_OTHER_DISTRICT_ALIASES: dict[str, tuple[str, str]] = {
+    alias: (canon, state_name)
+    for state_name, dist_map in STATE_DISTRICTS.items()
+    for canon, aliases in dist_map.items()
+    for alias in aliases + [canon.lower()]
+}
+_KARNATAKA_DISTRICT_ALIASES = set(_ALIASES) | {
+    "bengaluru",
+    "bengaluru north",
+    "bengaluru south",
+    "bengaluru east",
+    "bengaluru west",
+    "bangalore north",
+    "bangalore south",
+}
+
+# Indian states and union territories (canonical) with common abbreviations and legacy spellings.
+STATES: dict[str, list[str]] = {
+    "Andhra Pradesh": ["ap", "andhra"],
+    "Arunachal Pradesh": ["ar"],
+    "Assam": ["as"],
+    "Bihar": ["br"],
+    "Chhattisgarh": ["cg", "ct", "chattisgarh"],
+    "Goa": ["ga"],
+    "Gujarat": ["gj"],
+    "Haryana": ["hr"],
+    "Himachal Pradesh": ["hp"],
+    "Jharkhand": ["jh"],
+    "Karnataka": ["ka", "kar", "karnatak"],
+    "Kerala": ["kl"],
+    "Madhya Pradesh": ["mp"],
+    "Maharashtra": ["mh"],
+    "Manipur": ["mn"],
+    "Meghalaya": ["ml"],
+    "Mizoram": ["mz"],
+    "Nagaland": ["nl"],
+    "Odisha": ["od", "or", "orissa"],
+    "Punjab": ["pb"],
+    "Rajasthan": ["rj"],
+    "Sikkim": ["sk"],
+    "Tamil Nadu": ["tn", "tamilnadu"],
+    "Telangana": ["tg", "ts"],
+    "Tripura": ["tr"],
+    "Uttar Pradesh": ["up"],
+    "Uttarakhand": ["uk", "ua", "uttaranchal"],
+    "West Bengal": ["wb"],
+    "Andaman and Nicobar Islands": ["an", "andaman and nicobar", "andaman & nicobar", "andaman & nicobar islands"],
+    "Chandigarh": ["ch"],
+    "Dadra and Nagar Haveli and Daman and Diu": [
+        "dn", "dd", "dnhdd", "dadra and nagar haveli", "daman and diu", "dadra & nagar haveli", "daman & diu",
+    ],
+    "Delhi": ["dl", "new delhi", "nct of delhi"],
+    "Jammu and Kashmir": ["jk", "j&k", "jammu & kashmir"],
+    "Ladakh": ["la"],
+    "Lakshadweep": ["ld"],
+    "Puducherry": ["py", "pondicherry"],
+}
+_STATE_ALIASES = {alias: canon for canon, aliases in STATES.items() for alias in aliases + [canon.lower()]}
+_STATE_SUFFIX_RE = re.compile(r"\b(state|india)\b\.?", re.I)
 _SUFFIX_RE = re.compile(
     r"\b(dist|district|dt|tq|taluk|taluka|tehsil|village|vill|vlg|post|po|hobli|city|town|rural urban|karnataka|ka|india)\b\.?",
     re.I,
@@ -63,12 +171,73 @@ def _clean(s) -> str:
 
 
 @lru_cache(maxsize=20_000)
+def normalize_state(raw) -> str | None:
+    if raw is None:
+        return None
+    s = str(raw).lower()
+    s = _STATE_SUFFIX_RE.sub(" ", s)
+    s = re.sub(r"[^a-z\s]", " ", s)
+    s = " ".join(s.split())
+    if not s:
+        return None
+    if s in _STATE_ALIASES:
+        return _STATE_ALIASES[s]
+    if len(s) >= 4:
+        hit = process.extractOne(s, [k for k in _STATE_ALIASES if len(k) >= 4], scorer=fuzz.WRatio, score_cutoff=88)
+        if hit:
+            return _STATE_ALIASES[hit[0]]
+    return s.title()
+
+
+def extract_state_from_address(raw) -> str | None:
+    """Extract a recognized Indian state/UT name from a free-text address if present."""
+    if not raw:
+        return None
+    parts = [p.strip() for p in re.split(r"[,;\n]", str(raw)) if p.strip()]
+    for p in reversed(parts):
+        s = re.sub(r"[^a-z\s]", " ", _STATE_SUFFIX_RE.sub(" ", str(p).lower()))
+        s = " ".join(s.split())
+        if not s:
+            continue
+        if s in _STATE_ALIASES:
+            return _STATE_ALIASES[s]
+        if len(s) >= 4:
+            hit = process.extractOne(s, [k for k in _STATE_ALIASES if len(k) >= 4], scorer=fuzz.ratio, score_cutoff=88)
+            if hit:
+                return _STATE_ALIASES[hit[0]]
+    return None
+
+
+def infer_state_for_district(district: str | None) -> str | None:
+    """Infer state from a canonical or aliased district name when known."""
+    if not district:
+        return None
+    cleaned = _clean(district)
+    if not cleaned:
+        return None
+    if cleaned in _KARNATAKA_DISTRICT_ALIASES:
+        return "Karnataka"
+    if cleaned in _OTHER_DISTRICT_ALIASES:
+        return _OTHER_DISTRICT_ALIASES[cleaned][1]
+    norm = normalize_district(district)
+    if norm:
+        nl = norm.lower()
+        if nl in _KARNATAKA_DISTRICT_ALIASES:
+            return "Karnataka"
+        if nl in _OTHER_DISTRICT_ALIASES:
+            return _OTHER_DISTRICT_ALIASES[nl][1]
+    return None
+
+
+@lru_cache(maxsize=20_000)
 def normalize_district(raw) -> str | None:
     s = _clean(raw)
     if not s:
         return None
     if s in _ALIASES:
         return _ALIASES[s]
+    if s in _OTHER_DISTRICT_ALIASES:
+        return _OTHER_DISTRICT_ALIASES[s][0]
     hit = process.extractOne(s, list(_ALIASES), scorer=fuzz.WRatio, score_cutoff=86)
     if hit:
         return _ALIASES[hit[0]]

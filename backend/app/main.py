@@ -7,7 +7,10 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
 
+from . import db
 from .config import get_settings
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -17,6 +20,7 @@ ROUTERS = [
     "users",
     "projects",
     "dashboard",
+    "geography",
     "ingest",
     "ocr",
     "beneficiaries",
@@ -80,7 +84,13 @@ def create_app() -> FastAPI:
 
     @app.get("/api/health", tags=["system"])
     def health():
-        return {"ok": True}
+        try:
+            with db.engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            return {"ok": True, "db": "ok"}
+        except Exception:
+            logging.getLogger(__name__).exception("Health check database query failed")
+            return JSONResponse({"ok": False, "db": "error"}, status_code=503)
 
     if s.static_dir and (Path(s.static_dir) / "index.html").is_file():
         _serve_frontend(app, Path(s.static_dir).resolve())

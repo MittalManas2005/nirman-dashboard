@@ -65,7 +65,7 @@ export function Badge({ tone = "gray", children, title }: { tone?: keyof typeof 
 }
 
 const STATUS_TONE: Record<string, string> = {
-  active: "blue", completed: "green", dropped_out: "red", on_hold: "amber",
+  active: "blue", completed: "green", dropped_out: "red", on_hold: "amber", terminated: "red",
   open: "indigo", contacted: "blue", enrolled: "green", declined: "gray", dismissed: "gray",
   pending: "amber", confirmed: "green", rejected: "gray",
   auto_linked: "green", new_master: "blue", pending_review: "amber", linked_manual: "purple", unmatched: "gray",

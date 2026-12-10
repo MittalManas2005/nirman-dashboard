@@ -92,6 +92,14 @@ class AppSetting(Base):
     value: Mapped[dict] = mapped_column(JSON)
 
 
+class StateAlias(Base):
+    """Maps raw/variant state spellings to canonical state names for geography analytics."""
+
+    __tablename__ = "state_aliases"
+    alias: Mapped[str] = mapped_column(String(128), primary_key=True)
+    canonical_state: Mapped[str] = mapped_column(String(64), index=True)
+
+
 # ---------------------------------------------------------------- ingestion
 
 
@@ -176,6 +184,7 @@ class Beneficiary(Base):
     primary_phone: Mapped[str | None] = mapped_column(String(16), nullable=True, index=True)
     primary_email: Mapped[str | None] = mapped_column(String(256), nullable=True)
     district: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    state: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
     village: Mapped[str | None] = mapped_column(String(128), nullable=True)
     education_level: Mapped[str | None] = mapped_column(String(32), nullable=True)
     education_ordinal: Mapped[int | None] = mapped_column(Integer, nullable=True)

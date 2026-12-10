@@ -51,8 +51,9 @@ def _in_range(d: date | None, start: date | None, end: date | None) -> bool:
 
 
 @router.get("/api/dashboard")
-def dashboard(program: str | None = None, district: str | None = None, date_from: date | None = None,
-              date_to: date | None = None, db: Session = Depends(get_db), _: AppUser = Depends(admin_required)):
+def dashboard(program: str | None = None, district: str | None = None, state: str | None = None,
+              date_from: date | None = None, date_to: date | None = None,
+              db: Session = Depends(get_db), _: AppUser = Depends(admin_required)):
     progs = {p.id: p for p in db.scalars(select(Program).order_by(Program.stage_order))}
     code_of = {pid: p.code for pid, p in progs.items()}
     portals = {p.id: p for p in db.scalars(select(Portal).order_by(Portal.id))}
@@ -67,6 +68,8 @@ def dashboard(program: str | None = None, district: str | None = None, date_from
     def in_scope(bid: int) -> bool:
         b = bens[bid]
         if district and b.district != district:
+            return False
+        if state and b.state != state:
             return False
         es = enr_by.get(bid, [])
         if program and not any(code_of[e.program_id] == program for e in es):
@@ -88,7 +91,7 @@ def dashboard(program: str | None = None, district: str | None = None, date_from
 
     # ---- KPIs
     open_sugg = db.scalar(select(func.count()).select_from(NextStageSuggestion).where(NextStageSuggestion.status == "open")
-                          .where(NextStageSuggestion.beneficiary_id.in_(scope) if (program or district or date_from or date_to) else True))
+                          .where(NextStageSuggestion.beneficiary_id.in_(scope) if (program or district or state or date_from or date_to) else True))
     review = db.scalar(select(func.count()).select_from(MatchCandidate).where(MatchCandidate.status == "pending"))
     month_start = datetime.now().replace(day=1, hour=0, minute=0, second=0, microsecond=0)
     sent_month = db.scalar(select(func.count()).select_from(Notification).where(
@@ -180,10 +183,12 @@ def dashboard(program: str | None = None, district: str | None = None, date_from
                  "user": users.get(a.user_id, "system"), "summary": _summary(a)} for a in acts]
 
     districts = sorted({b.district for b in bens.values() if b.district})
+    states = sorted({b.state for b in bens.values() if b.state})
     return {"kpis": kpis, "funnel": funnel, "trend": trend_rows,
             "status": {k: dict(v) for k, v in status.items()}, "quality": quality, "geography": geography,
-            "activity": activity, "districts": districts, "programs": [{"code": p.code, "name": p.name} for p in progs.values()],
-            "filters": {"program": program, "district": district, "date_from": iso(date_from), "date_to": iso(date_to)}}
+            "activity": activity, "districts": districts, "states": states,
+            "programs": [{"code": p.code, "name": p.name} for p in progs.values()],
+            "filters": {"program": program, "district": district, "state": state, "date_from": iso(date_from), "date_to": iso(date_to)}}
 
 
 def _summary(a: AuditLog) -> str:
@@ -210,12 +215,13 @@ def _summary(a: AuditLog) -> str:
 def dashboard_admin(
     program: str | None = None,
     district: str | None = None,
+    state: str | None = None,
     date_from: date | None = None,
     date_to: date | None = None,
     db: Session = Depends(get_db),
     user: AppUser = Depends(admin_required),
 ):
-    base = dashboard(program=program, district=district, date_from=date_from, date_to=date_to, db=db, _=user)
+    base = dashboard(program=program, district=district, state=state, date_from=date_from, date_to=date_to, db=db, _=user)
 
     users = list(db.scalars(select(AppUser)))
     users_by_role = dict(Counter(normalize_role(u.role) for u in users))
@@ -593,6 +599,7 @@ def dashboard_field(db: Session = Depends(get_db), user: AppUser = Depends(field
                 "dob": iso(b.dob),
                 "phone": b.primary_phone,
                 "district": b.district,
+                "state": b.state,
             }
             for b in bens[:25]
         ],

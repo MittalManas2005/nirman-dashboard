@@ -1,16 +1,20 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../lib/api";
-import { Badge, Card, Empty, ErrorBox, ProgramChip, Spinner } from "../components/ui";
+import { normalizeRole, useOptionalAuth } from "../lib/auth";
+import { Card, Empty, ErrorBox, ProgramChip, Spinner, StatusBadge } from "../components/ui";
 
 export default function Projects() {
   const qc = useQueryClient();
+  const { user } = useOptionalAuth();
+  const isAdmin = normalizeRole(user?.role) === "admin";
   const q = useQuery({ queryKey: ["projects"], queryFn: () => api<any>("/api/projects") });
   const [name, setName] = useState("");
   const [programCode, setProgramCode] = useState("SA");
   const [centre, setCentre] = useState("");
   const [cohort, setCohort] = useState("");
   const [assignSel, setAssignSel] = useState<Record<number, string>>({});
+  const [confirmTerminateId, setConfirmTerminateId] = useState<number | null>(null);
 
   const create = useMutation({
     mutationFn: () =>
@@ -46,6 +50,17 @@ export default function Projects() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["projects"] });
       qc.invalidateQueries({ queryKey: ["dashboard-pm"] });
+    },
+  });
+
+  const terminate = useMutation({
+    mutationFn: (projectId: number) => api(`/api/projects/${projectId}/terminate`, { method: "POST" }),
+    onSuccess: () => {
+      setConfirmTerminateId(null);
+      qc.invalidateQueries({ queryKey: ["projects"] });
+      qc.invalidateQueries({ queryKey: ["dashboard-pm"] });
+      qc.invalidateQueries({ queryKey: ["dashboard-admin"] });
+      qc.invalidateQueries({ queryKey: ["geo-states"] });
     },
   });
 
@@ -85,7 +100,7 @@ export default function Projects() {
             {create.isPending ? "Creating..." : "Create Project"}
           </button>
         </form>
-        <div className="mt-2"><ErrorBox error={create.error || assign.error || unassign.error} /></div>
+        <div className="mt-2"><ErrorBox error={create.error || assign.error || unassign.error || terminate.error} /></div>
       </Card>
 
       <Card title="Managed Projects">
@@ -101,10 +116,42 @@ export default function Projects() {
                   <div className="flex items-center gap-2">
                     <ProgramChip code={p.program_code} />
                     <span className="font-semibold text-slate-900">{p.name}</span>
-                    <Badge tone="green">{p.status}</Badge>
+                    <StatusBadge status={p.status} />
                   </div>
-                  <div className="text-xs text-slate-500">
-                    Centre: <b>{p.centre || "-"}</b> · Cohort: <b>{p.cohort || "-"}</b> · Beneficiaries: <b>{p.beneficiary_count}</b>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                    <span>
+                      Centre: <b>{p.centre || "-"}</b> · Cohort: <b>{p.cohort || "-"}</b> · Beneficiaries: <b>{p.beneficiary_count}</b>
+                    </span>
+                    {isAdmin && p.status !== "terminated" && (
+                      confirmTerminateId === p.id ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            className="btn-danger text-xs py-1 px-2.5"
+                            disabled={terminate.isPending}
+                            onClick={() => terminate.mutate(p.id)}
+                          >
+                            {terminate.isPending ? "Terminating..." : "Confirm Terminate"}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn-secondary text-xs py-1 px-2"
+                            disabled={terminate.isPending}
+                            onClick={() => setConfirmTerminateId(null)}
+                          >
+                            Cancel
+                          </button>
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer"
+                          onClick={() => setConfirmTerminateId(p.id)}
+                        >
+                          Terminate
+                        </button>
+                      )
+                    )}
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 text-xs">
@@ -124,7 +171,7 @@ export default function Projects() {
                       )}
                     </span>
                   ))}
-                  {q.data.field_operators?.length > 0 && (
+                  {q.data.field_operators?.length > 0 && p.status !== "terminated" && (
                     <div className="flex flex-wrap items-center gap-1 w-full md:w-auto md:ml-auto">
                       <select
                         className="input w-full sm:w-48 py-1 text-xs"

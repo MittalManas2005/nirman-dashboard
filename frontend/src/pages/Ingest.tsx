@@ -168,7 +168,7 @@ function SpreadsheetWizard({ portals, initialPortal }: { portals: Portal[]; init
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead>
-                  <tr>{["Row", "ID", "Name", "DOB", "Gender", "Guardian", "Phones", "Village", "District", "Education", "Status", "Issues"].map((h) => <th key={h} className="th">{h}</th>)}</tr>
+                  <tr>{["Row", "ID", "Name", "DOB", "Gender", "Guardian", "Phones", "Village", "District", "State", "Education", "Status", "Issues"].map((h) => <th key={h} className="th">{h}</th>)}</tr>
                 </thead>
                 <tbody>
                   {preview.preview.map((r: any) => (
@@ -182,6 +182,7 @@ function SpreadsheetWizard({ portals, initialPortal }: { portals: Portal[]; init
                       <td className="td font-mono">{r.normalized.phones.join(", ") || "-"}</td>
                       <td className="td">{r.normalized.village || "-"}</td>
                       <td className="td">{r.normalized.district || "-"}</td>
+                      <td className="td">{r.normalized.state || "-"}</td>
                       <td className="td">{r.normalized.education || "-"}</td>
                       <td className="td">{r.normalized.status || "-"}</td>
                       <td className="td">
@@ -305,6 +306,7 @@ const MANUAL_BASE = [
   { name: "email", label: "Email" },
   { name: "village", label: "Village / town" },
   { name: "district", label: "District" },
+  { name: "state", label: "State" },
   { name: "education", label: "Education" },
   { name: "aadhaar", label: "Aadhaar (hashed, only last 4 kept)" },
   { name: "start_date", label: "Start date" },
@@ -385,7 +387,7 @@ function ManualEntry({ portals }: { portals: Portal[] }) {
                   <Link className="text-sm font-medium text-indigo-700 hover:underline" to={`/beneficiaries/${m.beneficiary_id}`}>{m.full_name}</Link>
                   <Badge tone={m.decision === "auto" ? "green" : m.decision === "review" ? "amber" : "gray"}>{m.score.toFixed(1)}</Badge>
                 </div>
-                <div className="text-xs text-slate-500">{m.nirmaan_id} · {m.dob || "-"} · {m.district || "-"}</div>
+                <div className="text-xs text-slate-500">{m.nirmaan_id} · {m.dob || "-"} · {m.district || "-"}{m.state ? `, ${m.state}` : ""}</div>
                 <div className="text-xs text-slate-500 mt-1">{m.evidence.filter((e: any) => e.weight > 0).map((e: any) => e.signal.replace(/_/g, " ")).join(", ")}</div>
               </li>
             ))}

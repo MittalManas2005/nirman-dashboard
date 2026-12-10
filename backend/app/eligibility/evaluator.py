@@ -4,7 +4,7 @@ Rule grammar:
     {"all": [rule, ...]} | {"any": [rule, ...]} | {"not": rule} | leaf
     leaf = {"field": <path>, "op": <op>, "value": <json>}
 
-Fields (see `build_context`): age, education_ordinal, district, gender, has_enrollment_in, certified,
+Fields (see `build_context`): age, education_ordinal, district, state, gender, has_enrollment_in, certified,
 current_enrollment.{status,months_since_exit,start_date,exit_date,program_data.<key>},
 enrollment.<CODE>.{status,months_since_exit,certified,program_data.<key>}, months_since_exit.
 """
@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import Any
 
 OPS = {"==", "!=", ">", ">=", "<", "<=", "in", "not_in", "contains", "not", "has", "exists", "not_exists", "between"}
-TOP_FIELDS = {"age", "education_ordinal", "district", "gender", "has_enrollment_in", "certified", "months_since_exit",
+TOP_FIELDS = {"age", "education_ordinal", "district", "state", "gender", "has_enrollment_in", "certified", "months_since_exit",
               "village", "dob_precision"}
 PREFIXES = ("current_enrollment.", "enrollment.")
 

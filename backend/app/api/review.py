@@ -18,12 +18,12 @@ router = APIRouter(prefix="/api/review-queue", tags=["review"])
 COMPARE_FIELDS = [
     ("name", "Name"), ("dob", "Date of birth / age"), ("gender", "Gender"), ("guardian", "Guardian"),
     ("phones", "Phone"), ("email", "Email"), ("village", "Village"), ("district", "District / city"),
-    ("education", "Education"), ("aadhaar", "Aadhaar"), ("program", "Program"), ("status", "Enrollment status"),
+    ("state", "State"), ("education", "Education"), ("aadhaar", "Aadhaar"), ("program", "Program"), ("status", "Enrollment status"),
 ]
 # which evidence signals speak for which field
 SIGNAL_FIELD = {
     "name": "name", "name_initials": "name", "name_common": "name", "dob": "dob", "age": "dob", "guardian": "guardian",
-    "gender": "gender", "phone": "phones", "email": "email", "village": "village", "district": "district",
+    "gender": "gender", "phone": "phones", "email": "email", "village": "village", "district": "district", "state": "state",
     "aadhaar": "aadhaar",
 }
 
@@ -41,6 +41,7 @@ def _field_values(n: dict) -> dict:
         "email": n.get("email"),
         "village": (n.get("village") or {}).get("display"),
         "district": n.get("district"),
+        "state": n.get("state"),
         "education": (n.get("education") or {}).get("label"),
         "aadhaar": ("xxxx-" + n["aadhaar"]["last4"]) if n.get("aadhaar") else None,
         "program": n.get("program"),
@@ -58,7 +59,7 @@ def _field_status(evidence: list[dict], a: dict, b: dict) -> dict:
               and e["signal"] not in ("name_common",)]
         if not ws:
             out[f] = "match" if str(a[f]).lower() == str(b[f]).lower() else "neutral"
-        elif max(ws) >= 2.5 or (f in ("gender", "district", "village", "phones", "email") and max(ws) > 0):
+        elif max(ws) >= 2.5 or (f in ("gender", "district", "state", "village", "phones", "email") and max(ws) > 0):
             out[f] = "match"
         elif min(ws) < 0:
             out[f] = "conflict"

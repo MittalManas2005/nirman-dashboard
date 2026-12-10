@@ -15,6 +15,7 @@ export default function Suggestions() {
   const [status, setStatus] = useState("open");
   const [program, setProgram] = useState("");
   const [district, setDistrict] = useState("");
+  const [stateFilter, setStateFilter] = useState("");
   const [q, setQ] = useState("");
   const dq = useDebounced(q);
   const [page, setPage] = useState(1);
@@ -23,8 +24,8 @@ export default function Suggestions() {
   const [msg, setMsg] = useState<string | null>(null);
 
   const list = useQuery({
-    queryKey: ["suggestions", status, program, district, dq, page],
-    queryFn: () => api<any>("/api/suggestions", { query: { status, program, district, q: dq, page, page_size: 25 } }),
+    queryKey: ["suggestions", status, program, district, stateFilter, dq, page],
+    queryFn: () => api<any>("/api/suggestions", { query: { status, program, district, state: stateFilter, q: dq, page, page_size: 25 } }),
     placeholderData: keepPreviousData,
   });
   const districts = useQuery({ queryKey: ["districts"], queryFn: () => api<any>("/api/beneficiaries", { query: { page_size: 1 } }) });
@@ -43,7 +44,7 @@ export default function Suggestions() {
   const items = list.data?.items || [];
   const toggle = (id: number) => setSelected((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const allOnPage = items.length > 0 && items.every((i: any) => selected.has(i.id));
-  const filter = { status, program: program || undefined, district: district || undefined, q: dq || undefined };
+  const filter = { status, program: program || undefined, district: district || undefined, state: stateFilter || undefined, q: dq || undefined };
 
   return (
     <div className="space-y-4">
@@ -73,6 +74,10 @@ export default function Suggestions() {
             <option value="">All districts</option>
             {districts.data?.districts?.map((d: string) => <option key={d}>{d}</option>)}
           </select>
+          <select className="input w-full md:w-40" value={stateFilter} onChange={(e) => { setStateFilter(e.target.value); setPage(1); }} aria-label="State">
+            <option value="">All states</option>
+            {(districts.data?.states || []).map((s: string) => <option key={s}>{s}</option>)}
+          </select>
           <input className="input w-full md:w-56" placeholder="Search name" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
         </div>
         <ErrorBox error={list.error || patch.error} />
@@ -91,7 +96,7 @@ export default function Suggestions() {
                     <td className="td"><input type="checkbox" checked={selected.has(s.id)} onChange={() => toggle(s.id)} aria-label={`Select ${s.beneficiary.full_name}`} /></td>
                     <td className="td">
                       <Link className="text-indigo-700 hover:underline font-medium" to={`/beneficiaries/${s.beneficiary.id}`}>{s.beneficiary.full_name}</Link>
-                      <div className="text-xs text-slate-500">{s.beneficiary.nirmaan_id} · {s.beneficiary.district || "-"}</div>
+                      <div className="text-xs text-slate-500">{s.beneficiary.nirmaan_id} · {s.beneficiary.district || "-"}{s.beneficiary.state ? `, ${s.beneficiary.state}` : ""}</div>
                     </td>
                     <td className="td"><ProgramChip code={s.to_program} /> <span className="text-xs text-slate-500">rule v{s.rule_version}</span></td>
                     <td className="td"><ul className="text-xs text-slate-600 list-disc ml-4">{s.reasons.map((r: string, i: number) => <li key={i}>{r}</li>)}</ul></td>

@@ -12,6 +12,7 @@ from ..logs import log_app
 from ..models import AppUser, Beneficiary, Enrollment, Program, Project, ProjectAssignment
 from ..security import (
     accessible_project_ids,
+    admin_required,
     current_user,
     normalize_role,
     pm_or_admin_required,
@@ -144,9 +145,53 @@ def create_project(body: ProjectCreateIn, db: Session = Depends(get_db), user: A
     return _proj_out(db, p, progs, users)
 
 
+@router.post("/{project_id}/terminate")
+def terminate_project(
+    project_id: int,
+    db: Session = Depends(get_db),
+    user: AppUser = Depends(admin_required),
+):
+    p = db.get(Project, project_id)
+    if p is None:
+        raise HTTPException(404, "Project not found")
+    if p.status == "terminated":
+        raise HTTPException(409, "Project is already terminated")
+    old = {"name": p.name, "centre": p.centre, "cohort": p.cohort, "status": p.status}
+    p.status = "terminated"
+    new = {"name": p.name, "centre": p.centre, "cohort": p.cohort, "status": p.status}
+    audit(db, user.id, "terminate_project", "projects", p.id, new)
+    log_app(db, user, "terminate", "projects", p.id, old, new)
+    db.commit()
+    progs = {pr.id: pr for pr in db.scalars(select(Program))}
+    users = {u.id: u for u in db.scalars(select(AppUser))}
+    return _proj_out(db, p, progs, users)
+
+
 @router.get("/{project_id}")
 def get_project(project_id: int, db: Session = Depends(get_db), user: AppUser = Depends(current_user)):
     p = require_project_access(db, user, project_id, manage=False)
+    progs = {pr.id: pr for pr in db.scalars(select(Program))}
+    users = {u.id: u for u in db.scalars(select(AppUser))}
+    return _proj_out(db, p, progs, users)
+
+
+@router.post("/{project_id}/terminate")
+def terminate_project(
+    project_id: int,
+    db: Session = Depends(get_db),
+    user: AppUser = Depends(admin_required),
+):
+    p = db.get(Project, project_id)
+    if p is None:
+        raise HTTPException(404, "Project not found")
+    if p.status == "terminated":
+        raise HTTPException(409, "Project is already terminated")
+    old = {"name": p.name, "centre": p.centre, "cohort": p.cohort, "status": p.status}
+    p.status = "terminated"
+    new = {"name": p.name, "centre": p.centre, "cohort": p.cohort, "status": p.status}
+    audit(db, user.id, "terminate_project", "projects", p.id, new)
+    log_app(db, user, "terminate", "projects", p.id, old, new)
+    db.commit()
     progs = {pr.id: pr for pr in db.scalars(select(Program))}
     users = {u.id: u for u in db.scalars(select(AppUser))}
     return _proj_out(db, p, progs, users)
@@ -168,10 +213,34 @@ def update_project(
     if body.cohort is not None:
         p.cohort = body.cohort.strip()
     if body.status is not None:
+        if body.status == "terminated" and normalize_role(user.role) != "admin":
+            raise HTTPException(403, "Only Admins can terminate projects")
         p.status = body.status
     new = {"name": p.name, "centre": p.centre, "cohort": p.cohort, "status": p.status}
     audit(db, user.id, "update_project", "projects", p.id, new)
     log_app(db, user, "update", "projects", p.id, old, new)
+    db.commit()
+    progs = {pr.id: pr for pr in db.scalars(select(Program))}
+    users = {u.id: u for u in db.scalars(select(AppUser))}
+    return _proj_out(db, p, progs, users)
+
+
+@router.post("/{project_id}/terminate")
+def terminate_project(
+    project_id: int,
+    db: Session = Depends(get_db),
+    user: AppUser = Depends(admin_required),
+):
+    p = db.get(Project, project_id)
+    if p is None:
+        raise HTTPException(404, "Project not found")
+    if p.status == "terminated":
+        raise HTTPException(409, "Project is already terminated")
+    old = {"name": p.name, "centre": p.centre, "cohort": p.cohort, "status": p.status}
+    p.status = "terminated"
+    new = {"name": p.name, "centre": p.centre, "cohort": p.cohort, "status": p.status}
+    audit(db, user.id, "terminate_project", "projects", p.id, new)
+    log_app(db, user, "terminate", "projects", p.id, old, new)
     db.commit()
     progs = {pr.id: pr for pr in db.scalars(select(Program))}
     users = {u.id: u for u in db.scalars(select(AppUser))}
@@ -208,6 +277,28 @@ def assign_user(
             {"project_id": p.id, "user_id": target.id, "role": target_role},
         )
         db.commit()
+    progs = {pr.id: pr for pr in db.scalars(select(Program))}
+    users = {u.id: u for u in db.scalars(select(AppUser))}
+    return _proj_out(db, p, progs, users)
+
+
+@router.post("/{project_id}/terminate")
+def terminate_project(
+    project_id: int,
+    db: Session = Depends(get_db),
+    user: AppUser = Depends(admin_required),
+):
+    p = db.get(Project, project_id)
+    if p is None:
+        raise HTTPException(404, "Project not found")
+    if p.status == "terminated":
+        raise HTTPException(409, "Project is already terminated")
+    old = {"name": p.name, "centre": p.centre, "cohort": p.cohort, "status": p.status}
+    p.status = "terminated"
+    new = {"name": p.name, "centre": p.centre, "cohort": p.cohort, "status": p.status}
+    audit(db, user.id, "terminate_project", "projects", p.id, new)
+    log_app(db, user, "terminate", "projects", p.id, old, new)
+    db.commit()
     progs = {pr.id: pr for pr in db.scalars(select(Program))}
     users = {u.id: u for u in db.scalars(select(AppUser))}
     return _proj_out(db, p, progs, users)

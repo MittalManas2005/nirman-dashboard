@@ -20,12 +20,13 @@ const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : 0);
 export default function Dashboard() {
   const [program, setProgram] = useState("");
   const [district, setDistrict] = useState("");
+  const [stateFilter, setStateFilter] = useState("");
   const [year, setYear] = useState("");
   const [years, setYears] = useState<string[]>([]);
   const q = useQuery({
-    queryKey: ["dashboard", program, district, year],
+    queryKey: ["dashboard", program, district, stateFilter, year],
     queryFn: () => api<any>("/api/dashboard", {
-      query: { program, district, date_from: year ? `${year}-01-01` : "", date_to: year ? `${year}-12-31` : "" },
+      query: { program, district, state: stateFilter, date_from: year ? `${year}-01-01` : "", date_to: year ? `${year}-12-31` : "" },
     }),
     placeholderData: keepPreviousData,
     refetchInterval: 15000,
@@ -40,7 +41,7 @@ export default function Dashboard() {
   if (q.error) return <ErrorBox error={q.error} onRetry={() => q.refetch()} />;
   const d = q.data;
   const k = d.kpis;
-  const filtered = !!(program || district || year);
+  const filtered = !!(program || district || stateFilter || year);
 
   return (
     <div className={`mx-auto max-w-7xl space-y-6 transition-opacity ${q.isFetching ? "opacity-80" : ""}`}>
@@ -63,11 +64,13 @@ export default function Dashboard() {
           <Select value={program} onChange={setProgram} label="Program"
             options={[["", "All programs"], ...d.programs.map((p: any) => [p.code, p.name])]} />
           <Select value={district} onChange={setDistrict} label="District"
-            options={[["", "All districts"], ...d.districts.map((x: string) => [x, x])]} />
+            options={[["", "All districts"], ...(d.districts || []).map((x: string) => [x, x])]} />
+          <Select value={stateFilter} onChange={setStateFilter} label="State"
+            options={[["", "All states"], ...(d.states || []).map((x: string) => [x, x])]} />
           <Select value={year} onChange={setYear} label="Enrollment year"
             options={[["", "All years"], ...years.map((y) => [y, y])]} />
           {filtered && (
-            <button className="text-xs font-medium text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded-lg px-2.5 py-1.5 transition cursor-pointer" onClick={() => { setProgram(""); setDistrict(""); setYear(""); }}>
+            <button className="text-xs font-medium text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded-lg px-2.5 py-1.5 transition cursor-pointer" onClick={() => { setProgram(""); setDistrict(""); setStateFilter(""); setYear(""); }}>
               Clear
             </button>
           )}
@@ -79,7 +82,6 @@ export default function Dashboard() {
         <Tile
           label="People"
           value={fmt(k.beneficiaries)}
-          hint={`${fmt(k.active_enrollments)} currently enrolled`}
           tone="emerald"
           icon={
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -90,7 +92,6 @@ export default function Dashboard() {
         <Tile
           label="In more than one program"
           value={fmt(k.multi_program)}
-          hint={`${pct(k.multi_program, k.beneficiaries)}% of people, linked across portals`}
           tone="blue"
           icon={
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -188,7 +189,7 @@ const TILE_TONE: Record<string, { badge: string; hint: string; glow: string }> =
   amber: { badge: "bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-amber-500/25", hint: "text-amber-600", glow: "from-amber-500/12" },
 };
 
-function Tile({ label, value, hint, to, icon, tone = "emerald" }: { label: string; value: string; hint: string; to?: string; icon?: ReactNode; tone?: string }) {
+function Tile({ label, value, hint, to, icon, tone = "emerald" }: { label: string; value: string; hint?: string; to?: string; icon?: ReactNode; tone?: string }) {
   const t = TILE_TONE[tone] || TILE_TONE.emerald;
   const body = (
     <div className={`card relative overflow-hidden px-5 py-4 h-full transition-all duration-200 hover:-translate-y-0.5 ${to ? "hover:border-blue-300/80" : ""}`}>
@@ -200,9 +201,9 @@ function Tile({ label, value, hint, to, icon, tone = "emerald" }: { label: strin
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-medium text-slate-500 truncate">{label}</div>
+          <div className="text-xs font-medium text-slate-500">{label}</div>
           <div className="text-2xl font-bold tracking-tight text-slate-900 mt-0.5 tabular-nums">{value}</div>
-          <div className={`text-xs font-medium mt-0.5 truncate ${t.hint}`}>{hint}{to && " →"}</div>
+          {hint && <div className={`text-xs font-medium mt-0.5 ${t.hint}`}>{hint}{to && " →"}</div>}
         </div>
       </div>
     </div>

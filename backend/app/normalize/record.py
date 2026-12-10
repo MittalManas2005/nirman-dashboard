@@ -7,11 +7,18 @@ from .contact import normalize_aadhaar, normalize_email, normalize_phone
 from .dates import parse_date, parse_dob
 from .misc import normalize_bool, normalize_education, normalize_gender, normalize_status, to_number
 from .names import is_junk_name, name_features
-from .places import normalize_district, normalize_village, parse_address
+from .places import (
+    extract_state_from_address,
+    infer_state_for_district,
+    normalize_district,
+    normalize_state,
+    normalize_village,
+    parse_address,
+)
 
 CANONICAL_FIELDS = [
     "portal_record_id", "full_name", "gender", "dob", "age", "guardian_name", "phone", "alt_phone", "guardian_phone",
-    "email", "village", "district", "address", "city", "education", "aadhaar", "start_date", "exit_date", "status",
+    "email", "village", "district", "state", "address", "city", "education", "aadhaar", "start_date", "exit_date", "status",
     "project_name", "school_name", "attendance_pct", "annual_grade", "course", "batch", "certified", "score",
     "employer", "designation", "salary_band", "preferred_language", "consent_cross_program", "consent_contact",
 ]
@@ -112,12 +119,16 @@ def normalize_record(fields: dict, program_code: str, received: date | None = No
 
     village = normalize_village(f.get("village"))
     district = normalize_district(f.get("district")) if f.get("district") else None
+    state = normalize_state(f.get("state")) if f.get("state") else None
     if f.get("address"):
         av, ad = parse_address(f.get("address"))
         village = village or av
         district = district or ad
+        state = state or extract_state_from_address(f.get("address"))
     if not district and f.get("city"):
         district = normalize_district(f.get("city"))
+    if not state:
+        state = infer_state_for_district(district)
 
     aad, w = normalize_aadhaar(fields.get("aadhaar"))
     warnings += w
@@ -164,6 +175,7 @@ def normalize_record(fields: dict, program_code: str, received: date | None = No
         "email": email,
         "village": village,
         "district": district,
+        "state": state,
         "aadhaar": aad,
         "education": {"label": edu_label, "ordinal": edu_ord},
         "enrollment": {

@@ -87,7 +87,7 @@ def _preview_rows(rows: list[dict], mapping: dict, prog: str | None, limit: int 
                     "dob_precision": n["dob_precision"], "gender": n["gender"],
                     "guardian": (n["guardian"] or {}).get("display"),
                     "phones": [mask_phone(p["value"]) for p in n["phones"]], "email": n["email"],
-                    "village": (n["village"] or {}).get("display"), "district": n["district"],
+                    "village": (n["village"] or {}).get("display"), "district": n["district"], "state": n.get("state"),
                     "education": n["education"]["label"], "status": n["enrollment"]["status"],
                     "aadhaar_last4": (n["aadhaar"] or {}).get("last4"),
                 },

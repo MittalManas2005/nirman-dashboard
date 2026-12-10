@@ -50,6 +50,7 @@ def build_context(b: Beneficiary, enrollments: list[Enrollment], programs: dict[
         "education_ordinal": b.education_ordinal,
         "education_level": b.education_level,
         "district": b.district,
+        "state": b.state,
         "village": b.village,
         "gender": b.gender,
         "dob_precision": b.dob_precision,

@@ -11,8 +11,8 @@ const NAV_BY_ROLE: Record<string, { to: string; label: string; end?: boolean }[]
     { to: "/projects", label: "Projects & Cohorts" },
     { to: "/merge-requests", label: "Merge Approvals" },
     { to: "/beneficiaries", label: "Beneficiaries" },
+    { to: "/geography", label: "Geographical Analysis" },
     { to: "/ingest", label: "Ingest" },
-    { to: "/ocr", label: "OCR verification" },
     { to: "/review", label: "Review queue" },
     { to: "/suggestions", label: "Next-stage suggestions" },
     { to: "/campaigns", label: "Campaigns & messages" },
@@ -20,12 +20,14 @@ const NAV_BY_ROLE: Record<string, { to: string; label: string; end?: boolean }[]
     { to: "/audit", label: "Audit & app logs" },
     { to: "/dashboard/pm", label: "PM View" },
     { to: "/dashboard/field", label: "Field View" },
+    { to: "/ocr", label: "OCR verification" },
   ],
   project_manager: [
     { to: "/dashboard/pm", label: "PM Dashboard", end: true },
     { to: "/projects", label: "Projects & Cohorts" },
     { to: "/merge-requests", label: "Merge Approvals" },
     { to: "/beneficiaries", label: "Beneficiaries" },
+    { to: "/geography", label: "Geographical Analysis" },
     { to: "/review", label: "Review queue" },
     { to: "/suggestions", label: "Next-stage suggestions" },
     { to: "/ingest", label: "Ingest" },
@@ -34,6 +36,7 @@ const NAV_BY_ROLE: Record<string, { to: string; label: string; end?: boolean }[]
   field_operator: [
     { to: "/dashboard/field", label: "Field Dashboard", end: true },
     { to: "/beneficiaries", label: "Assigned Beneficiaries" },
+    { to: "/geography", label: "Geographical Analysis" },
   ],
 };
 
@@ -62,6 +65,9 @@ function NavIcon({ to }: { to: string }) {
   }
   if (to === "/beneficiaries") {
     return path(<path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197" />);
+  }
+  if (to === "/geography") {
+    return path(<path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />);
   }
   if (to === "/ingest") {
     return path(<path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />);
@@ -116,16 +122,16 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#f4f7fb]">
       {/* Mobile top bar (hidden on desktop md+) */}
-      <header className="md:hidden sticky top-0 z-30 flex items-center justify-between bg-[#071a33] text-white border-b border-slate-800 px-4 py-3 shadow-md">
+      <header className="md:hidden sticky top-0 z-30 flex items-center justify-between bg-gradient-to-r from-emerald-900 to-emerald-800 text-white border-b border-emerald-950/60 px-4 py-3 shadow-md">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center shadow-sm shadow-emerald-500/30">
+          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center shadow-sm shadow-emerald-950/40 ring-1 ring-white/20">
             <svg className="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
           <div>
             <div className="text-base font-bold text-white leading-tight">Nirmaan One</div>
-            <div className="text-[11px] text-slate-400">Beneficiary lifecycle</div>
+            <div className="text-[11px] text-emerald-200">Beneficiary lifecycle</div>
           </div>
         </div>
         <button
@@ -155,25 +161,25 @@ export default function Layout() {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 md:w-56 md:static shrink-0 bg-gradient-to-b from-[#071a33] via-[#092140] to-[#061529] text-slate-200 border-r border-slate-800/80 flex flex-col transform transition-transform duration-200 md:translate-x-0 ${menuOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 left-0 z-40 w-64 md:w-56 md:static shrink-0 bg-gradient-to-b from-emerald-900 via-emerald-800 to-emerald-950 text-emerald-50 border-r border-emerald-950/70 flex flex-col transform transition-transform duration-200 md:translate-x-0 ${menuOpen ? "translate-x-0" : "-translate-x-full"
           }`}
       >
-        <div className="px-4 py-4 border-b border-white/10 flex items-center justify-between">
+        <div className="px-4 py-4 border-b border-white/15 flex items-center justify-between">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="h-9 w-9 shrink-0 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-500 flex items-center justify-center shadow-md shadow-emerald-950/50">
-              <svg className="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="h-9 w-9 shrink-0 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-400 to-green-400 flex items-center justify-center shadow-md shadow-emerald-950/50 ring-1 ring-white/25">
+              <svg className="h-5 w-5 text-emerald-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 21c0-6.5 4.5-11 11-11h3v3c0 6.5-4.5 11-11 11H5z" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 21c2.5-4 6-7 11-9" />
               </svg>
             </div>
             <div className="min-w-0">
               <div className="text-base font-bold text-white tracking-tight truncate">Nirmaan One</div>
-              <div className="text-[11px] text-emerald-300/80 font-medium truncate">Beneficiary lifecycle</div>
+              <div className="text-[11px] text-emerald-200 font-medium truncate">Beneficiary lifecycle</div>
             </div>
           </div>
           <button
             type="button"
-            className="md:hidden text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition"
+            className="md:hidden text-emerald-100 hover:text-white p-1 rounded-lg hover:bg-white/10 transition"
             onClick={() => setMenuOpen(false)}
             aria-label="Close menu"
           >
@@ -190,8 +196,8 @@ export default function Layout() {
               onClick={() => setMenuOpen(false)}
               className={({ isActive }) =>
                 `flex items-center gap-2.5 px-3 py-2.5 md:py-2 rounded-xl text-[13px] transition-all duration-150 ${isActive
-                  ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold shadow-md shadow-emerald-950/40"
-                  : "text-slate-300/90 hover:bg-white/[0.08] hover:text-white"
+                  ? "bg-white text-emerald-900 font-semibold shadow-md shadow-emerald-950/25"
+                  : "text-emerald-50/90 hover:bg-white/10 hover:text-white"
                 }`
               }
             >
@@ -201,22 +207,22 @@ export default function Layout() {
           ))}
         </nav>
 
-        <div className="p-3 m-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-xs text-slate-300 space-y-2">
+        <div className="p-3 m-2.5 rounded-xl bg-emerald-950/45 border border-emerald-200/15 text-xs text-emerald-100 space-y-2">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 shrink-0 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-semibold text-xs flex items-center justify-center ring-2 ring-white/15">
+            <div className="h-8 w-8 shrink-0 rounded-full bg-gradient-to-br from-emerald-300 to-teal-400 text-emerald-950 font-bold text-xs flex items-center justify-center ring-2 ring-white/20">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
               <div className="truncate font-semibold text-white">{user?.name || user?.email}</div>
-              <div className="truncate text-[11px] text-slate-400">{user?.email}</div>
+              <div className="truncate text-[11px] text-emerald-200/90">{user?.email}</div>
             </div>
           </div>
-          <div className="flex items-center justify-between pt-1 border-t border-white/10">
+          <div className="flex items-center justify-between pt-1 border-t border-emerald-200/15">
             <Badge tone={role === "admin" ? "indigo" : role === "project_manager" ? "blue" : "green"}>
               {user?.role_label || role.replace("_", " ")}
             </Badge>
             <button
-              className="inline-flex items-center gap-1 text-slate-300 hover:text-white transition text-xs font-medium py-1 md:py-0 cursor-pointer"
+              className="inline-flex items-center gap-1 text-emerald-100 hover:text-white transition text-xs font-medium py-1 md:py-0 cursor-pointer"
               onClick={logout}
             >
               <span>Sign out</span>

@@ -4,9 +4,10 @@ from datetime import date, datetime
 import pytest
 
 from app.normalize import (
-    canon_token, clean_name, is_junk_name, mask_email, mask_phone, name_features, normalize_aadhaar,
-    normalize_bool, normalize_district, normalize_education, normalize_email, normalize_gender, normalize_phone,
-    normalize_record, normalize_status, normalize_village, parse_address, parse_date, parse_dob, same_village,
+    canon_token, clean_name, extract_state_from_address, infer_state_for_district, is_junk_name, mask_email, mask_phone,
+    name_features, normalize_aadhaar, normalize_bool, normalize_district, normalize_education, normalize_email,
+    normalize_gender, normalize_phone, normalize_record, normalize_state, normalize_status, normalize_village,
+    parse_address, parse_date, parse_dob, same_village,
 )
 from app.normalize.contact import hash_aadhaar
 
@@ -211,6 +212,36 @@ def test_district(raw, expected):
     assert normalize_district(raw) == expected
 
 
+@pytest.mark.parametrize("raw,expected", [
+    ("Karnataka", "Karnataka"), ("KA", "Karnataka"), ("karnatak", "Karnataka"),
+    ("Maharashtra", "Maharashtra"), ("mh", "Maharashtra"), ("Tamilnadu", "Tamil Nadu"),
+    ("Orissa", "Odisha"), ("New Delhi", "Delhi"), ("Pondicherry", "Puducherry"),
+    (None, None), ("", None),
+])
+def test_state(raw, expected):
+    assert normalize_state(raw) == expected
+
+
+def test_extract_state_from_address():
+    assert extract_state_from_address("#12, Hosahalli, Mandya Dist, Karnataka") == "Karnataka"
+    assert extract_state_from_address("Pune, MH, India") == "Maharashtra"
+    assert extract_state_from_address("#12, Hosahalli, Mandya Dist") is None
+    assert extract_state_from_address(None) is None
+
+
+def test_infer_state_for_district():
+    assert infer_state_for_district("Mandya") == "Karnataka"
+    assert infer_state_for_district("Bengaluru North") == "Karnataka"
+    assert infer_state_for_district("Mysore") == "Karnataka"
+    assert infer_state_for_district("Hyderabad") == "Telangana"
+    assert infer_state_for_district("Vizag") == "Andhra Pradesh"
+    assert infer_state_for_district("Trichy") == "Tamil Nadu"
+    assert infer_state_for_district("Pune") == "Maharashtra"
+    assert infer_state_for_district("Kochi") == "Kerala"
+    assert infer_state_for_district("Unknownville") is None
+    assert infer_state_for_district(None) is None
+
+
 def test_village():
     a = normalize_village("Hosakote Village")
     b = normalize_village("Hoskote")
@@ -267,6 +298,18 @@ def test_normalize_school_record():
     assert n["education"]["ordinal"] == 10
     assert n["enrollment"]["status"] == "completed" and n["enrollment"]["exit_date"] == "2024-03-28"
     assert n["enrollment"]["program_data"]["attendance_pct"] == 88.5
+
+
+def test_normalize_record_with_state():
+    out = normalize_record({
+        "portal_record_id": "SKL10001", "full_name": "Asha Devi", "address": "12 MG Road, Mysuru, KA",
+    }, "SD")
+    assert out["normalized"]["district"] == "Mysuru"
+    assert out["normalized"]["state"] == "Karnataka"
+    out2 = normalize_record({
+        "portal_record_id": "SCH-100001", "full_name": "Ravi Kumar", "district": "Mandya", "state": "karnataka",
+    }, "SA")
+    assert out2["normalized"]["state"] == "Karnataka"
 
 
 def test_normalize_hiring_age_only_and_aadhaar_never_stored():

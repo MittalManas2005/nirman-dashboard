@@ -32,13 +32,14 @@ const NAMES: Record<string, string> = {
 export default function AdminDashboard() {
   const [program, setProgram] = useState("");
   const [district, setDistrict] = useState("");
+  const [stateFilter, setStateFilter] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const q = useQuery({
-    queryKey: ["dashboard-admin", program, district, from, to],
+    queryKey: ["dashboard-admin", program, district, stateFilter, from, to],
     queryFn: () =>
       api<any>("/api/dashboard/admin", {
-        query: { program, district, date_from: from, date_to: to },
+        query: { program, district, state: stateFilter, date_from: from, date_to: to },
       }),
     placeholderData: keepPreviousData,
     refetchInterval: 15000,
@@ -68,12 +69,16 @@ export default function AdminDashboard() {
           </select>
           <select className="input w-full md:w-40" value={district} onChange={(e) => setDistrict(e.target.value)} aria-label="District filter">
             <option value="">All districts</option>
-            {d.districts.map((x: string) => <option key={x}>{x}</option>)}
+            {(d.districts || []).map((x: string) => <option key={x}>{x}</option>)}
+          </select>
+          <select className="input w-full md:w-40" value={stateFilter} onChange={(e) => setStateFilter(e.target.value)} aria-label="State filter">
+            <option value="">All states</option>
+            {(d.states || []).map((x: string) => <option key={x}>{x}</option>)}
           </select>
           <label className="text-xs text-slate-500 w-full sm:w-auto">From<input type="date" className="input" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
           <label className="text-xs text-slate-500 w-full sm:w-auto">To<input type="date" className="input" value={to} onChange={(e) => setTo(e.target.value)} /></label>
-          {(program || district || from || to) && (
-            <button className="btn-secondary" onClick={() => { setProgram(""); setDistrict(""); setFrom(""); setTo(""); }}>Clear</button>
+          {(program || district || stateFilter || from || to) && (
+            <button className="btn-secondary" onClick={() => { setProgram(""); setDistrict(""); setStateFilter(""); setFrom(""); setTo(""); }}>Clear</button>
           )}
         </div>
       </div>
